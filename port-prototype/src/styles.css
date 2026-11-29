@@ -155,8 +155,6 @@ a { color: var(--accent); }
 .tl-selected { font-size: 13px; }
 .tl-body { display: grid; grid-template-columns: 112px 1fr; gap: 8px; }
 .tl-rowlabels { display: grid; grid-template-rows: 18px 34px 34px; font-size: 11.5px; color: var(--muted); }
-.tl-rowlabels span:first-child { grid-row: 2; align-self: center; }
-.tl-rowlabels span:last-child { grid-row: 3; align-self: center; }
 .tl-track { position: relative; height: 86px; margin-right: 10px; }
 .tl-month { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line); }
 .tl-month span { position: absolute; top: 0; left: 4px; font-size: 11px; color: var(--muted); white-space: nowrap; }
@@ -291,3 +289,58 @@ textarea { resize: vertical; }
 .pc-field { display: flex; gap: 6px; align-items: center; }
 .pc-field select { width: auto; padding: 3px 6px; background: #1E2730; color: var(--stage-ink); border-color: #3A4652; }
 .pc-check input { width: 15px; height: 15px; accent-color: var(--marker); }
+
+/* Place grouping */
+.list-note { color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+.groupby { display: flex; align-items: center; gap: 10px; }
+.seg-small button { font-size: 12.5px; padding: 4px 10px; }
+.place { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
+.place-h { font-size: 14px; display: flex; align-items: center; gap: 6px; }
+.place-h .count { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.subgroup { display: grid; gap: 6px; padding-left: 10px; border-left: 2px solid var(--line); }
+.sub-h { font-size: 12px; font-weight: 600; color: var(--muted); display: flex; gap: 6px; align-items: center; text-transform: uppercase; letter-spacing: .05em; }
+.freq { font-size: 12.5px; font-weight: 600; }
+.subgroup ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ci-top { align-items: center; }
+.empty { padding-left: 2px; }
+.not-checked-note { border-top: 1px solid var(--line); padding-top: 12px; }
+
+/* Compare picker */
+.compare { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; }
+.compare-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 14px; background: #161D24; color: var(--stage-ink); font-size: 13px; border-bottom: 1px solid #26313B; }
+.compare-pick label { display: flex; gap: 6px; align-items: center; }
+.compare-pick select { width: auto; padding: 4px 6px; background: #1E2730; color: var(--stage-ink); border-color: #3A4652; }
+.compare-info { color: #A9B6C2; }
+.warn-text { color: var(--marker); }
+
+/* Review panel extras */
+.btn-block { width: 100%; margin-top: 4px; }
+.rel-list, .src-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.rel-btn { display: inline-flex; gap: 4px; align-items: center; text-align: left; font-size: 13px; }
+.src-list li { display: grid; gap: 1px; font-size: 13px; }
+
+/* Through time extras */
+.strip-options { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+.strip-tile.in-window .strip-img { outline: 2px dashed var(--marker); }
+.strip-inwin { background: #1E2730; color: var(--marker); border: 1px solid var(--marker); top: auto; bottom: 6px; }
+.pc-dot.win { box-shadow: 0 0 0 2px var(--marker); }
+
+/* Timeline changes row */
+.tl-rowlabels { grid-template-rows: 18px 26px 34px 34px; }
+.tl-rowlabels .rl-changes { grid-row: 2; align-self: center; font-weight: 600; color: var(--ink); }
+.tl-rowlabels .rl-matched { grid-row: 3; align-self: center; }
+.tl-rowlabels .rl-other { grid-row: 4; align-self: center; }
+.tl-track { height: 112px; }
+.tl-row-changes { top: 18px; height: 26px; }
+.tl-row-matched { top: 44px; }
+.tl-row-other { top: 78px; }
+.tl-window { top: 14px; }
+.tl-stack { position: absolute; top: 2px; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1px 6px 1px 3px; z-index: 3; }
+.tl-chg { width: 20px; height: 20px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; display: grid; place-items: center; border-radius: 4px; }
+.tl-chg:hover { background: var(--accent-soft); }
+.tl-chg.on { color: var(--accent); background: var(--accent-soft); }
+.tl-stack-n { font: 600 11.5px var(--mono); color: var(--muted); margin-left: 2px; }
+.lg-note { flex-basis: 100%; }
+
+.seg button { white-space: nowrap; }
+@media (max-width: 1360px) { .with-review .stage-hint { display: none; } }

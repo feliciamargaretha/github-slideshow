@@ -53,3 +53,29 @@ export function dataLimits(meta: CaptureFile) {
   )
   return limits
 }
+
+import type { Candidate, CandidateFile } from './types'
+
+export const LAST_WITHOUT = 'Last seen without it'
+export const FIRST_WITH = 'First seen with it'
+
+function inside(pt: [number, number], poly: [number, number][]) {
+  let ins = false
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i], [xj, yj] = poly[j]
+    if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < ((xj - xi) * (pt[1] - yi)) / (yj - yi) + xi) ins = !ins
+  }
+  return ins
+}
+
+export const OTHER_PLACE = { id: 'other', name: 'Other areas' }
+
+export function placeOf(c: Candidate, cands: CandidateFile) {
+  const centre: [number, number] = [(c.box[0] + c.box[2]) / 2, (c.box[1] + c.box[3]) / 2]
+  return cands.places.find(p => inside(centre, p.polygon)) ?? OTHER_PLACE
+}
+
+/** Changes whose time windows overlap, by capture date. */
+export function overlaps(a: { b: string; a: string }, b: { b: string; a: string }) {
+  return a.b < b.a && b.b < a.a
+}

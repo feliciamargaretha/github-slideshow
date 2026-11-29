@@ -14,11 +14,13 @@ interface Props {
   startId: string
   onOpen: (id: string) => void
   onFrame?: (id: string) => void
+  inWindow: (date: string) => boolean
+  roleOf: (c: Capture) => string
 }
 
 const SPEEDS = [{ label: 'Slow', ms: 2500 }, { label: 'Normal', ms: 1500 }, { label: 'Fast', ms: 800 }]
 
-export default function Player({ frames, excluded, view, setView, cands, change, startId, onOpen, onFrame }: Props) {
+export default function Player({ frames, excluded, view, setView, cands, change, startId, onOpen, onFrame, inWindow, roleOf }: Props) {
   const startIdx = Math.max(0, frames.findIndex(f => f.id === startId))
   const [idx, setIdx] = useState(startIdx)
   const [playing, setPlaying] = useState(false)
@@ -32,7 +34,8 @@ export default function Player({ frames, excluded, view, setView, cands, change,
   const next = frames[i + 1]
   const gap = prev ? daysBetween(prev.date, f.date) : 0
   const excludedBetween = prev ? excluded.filter(e => e.date > prev.date && e.date < f.date) : []
-  const role = change ? (f.id === change.before ? 'Before' : f.id === change.after ? 'After' : '') : ''
+  const role = roleOf(f)
+  const inWin = inWindow(f.date)
 
   // Keep frame in range if the list changes
   useEffect(() => { if (idx > frames.length - 1) setIdx(frames.length - 1) }, [frames.length, idx])
@@ -79,7 +82,8 @@ export default function Player({ frames, excluded, view, setView, cands, change,
         caption={<>
           <strong>Image: {fmtDate(f.date)}.</strong>
           <span className="muted-dark">{i + 1} of {frames.length}</span>
-          {role && <span className="tag tag-role">{role} image of {change!.id}</span>}
+          {role && <span className="tag tag-role">{role}, {change!.id}</span>}
+          {inWin && <span className="tag tag-role">Inside change window of {change!.id}</span>}
           {!f.matched_geometry && <span className="tag tag-warn on-dark"><span aria-hidden="true">◇ </span>Different viewing geometry</span>}
         </>}
       >
@@ -103,9 +107,9 @@ export default function Player({ frames, excluded, view, setView, cands, change,
         <ol className="pc-dots" aria-label="Jump to image">
           {frames.map((fr, n) => (
             <li key={fr.id}>
-              <button type="button" className={`pc-dot${n === i ? ' on' : ''}${fr.matched_geometry ? '' : ' other'}`}
+              <button type="button" className={`pc-dot${n === i ? ' on' : ''}${fr.matched_geometry ? '' : ' other'}${roleOf(fr) || inWindow(fr.date) ? ' win' : ''}`}
                 onClick={() => go(n)} aria-current={n === i ? 'true' : undefined}
-                aria-label={`${fmtDate(fr.date)}${fr.matched_geometry ? '' : ', different viewing geometry'}`} title={`${fmtDate(fr.date)}: ${geometryText(fr)}`} />
+                aria-label={`${fmtDate(fr.date)}${fr.matched_geometry ? '' : ', different viewing geometry'}${roleOf(fr) ? ', ' + roleOf(fr) : ''}`} title={`${fmtDate(fr.date)}: ${geometryText(fr)}`} />
             </li>
           ))}
         </ol>

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import type { CandidateFile, CaptureFile, Review } from './types'
-import { daysBetween, fmtDate } from './util'
+import { daysBetween, fmtDate, FIRST_WITH, LAST_WITHOUT, placeOf } from './util'
 
 interface Props {
   meta: CaptureFile
@@ -37,8 +37,9 @@ export default function Report({ meta, cands, reviews, limits, onClose }: Props)
     const b = capDate(c.before), a = capDate(c.after)
     lines.push(`${c.id}. ${c.title}`)
     lines.push(`Decision: ${r.decision === 'confirmed' ? 'Confirmed' : 'Unsure'}`)
-    lines.push(`Changed between ${fmtDate(b)} and ${fmtDate(a)} (${daysBetween(b, a)} days)`)
-    lines.push(`Evidence: ${c.seen} Before image ${fmtDate(b)}, after image ${fmtDate(a)}.`)
+    lines.push(`Place: ${placeOf(c, cands).name}`)
+    lines.push(`${LAST_WITHOUT}: ${fmtDate(b)}. ${FIRST_WITH}: ${fmtDate(a)}. Window of ${daysBetween(b, a)} days.`)
+    lines.push(`Evidence: ${c.seen}`)
     if (c.object_label) lines.push(`Object: ${c.object_label}`)
     lines.push(`Location: ${centre(c.box)}`)
     lines.push(`Cause: ${r.cause || 'Unknown'}`)
@@ -92,8 +93,10 @@ export default function Report({ meta, cands, reviews, limits, onClose }: Props)
                     <h4><span className="mono">{c.id}</span> {c.title}</h4>
                     <p><span className={`decision-chip ${r.decision}`}>{r.decision === 'confirmed' ? '✓ Confirmed' : '? Unsure'}</span></p>
                     <dl>
-                      <dt>Changed between</dt><dd>{fmtDate(b)} and {fmtDate(a)} ({daysBetween(b, a)} days)</dd>
-                      <dt>Evidence</dt><dd>{c.seen} Before image {fmtDate(b)}, after image {fmtDate(a)}.</dd>
+                      <dt>Place</dt><dd>{placeOf(c, cands).name}</dd>
+                      <dt>{LAST_WITHOUT}</dt><dd>{fmtDate(b)}</dd>
+                      <dt>{FIRST_WITH}</dt><dd>{fmtDate(a)} (window of {daysBetween(b, a)} days)</dd>
+                      <dt>Evidence</dt><dd>{c.seen}</dd>
                       {c.object_label && <><dt>Object</dt><dd>{c.object_label}</dd></>}
                       <dt>Location</dt><dd className="mono">{centre(c.box)}</dd>
                       <dt>Cause</dt><dd>{r.cause || 'Unknown'}</dd>

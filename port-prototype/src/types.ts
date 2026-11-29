@@ -44,6 +44,7 @@ export interface Candidate {
   id: string
   group: string
   title: string
+  kind: string
   object_label: string
   box: [number, number, number, number]
   seen: string
@@ -59,8 +60,12 @@ export interface CandidateFile {
   analysis_area: { label: string; description: string; polygon: [number, number][] }
   suggested_first?: { id: string; reason: string }
   groups: Group[]
+  places: Place[]
+  places_note: string
   candidates: Candidate[]
 }
+
+export interface Place { id: string; name: string; polygon: [number, number][] }
 
 export type Decision = 'confirmed' | 'rejected' | 'unsure'
 

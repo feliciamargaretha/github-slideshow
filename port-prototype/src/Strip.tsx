@@ -1,5 +1,6 @@
 import { Fragment, useState } from 'react'
-import type { Candidate, Capture, Excluded, View } from './types'
+import type { Candidate, CandidateFile, Capture, Excluded, View } from './types'
+import Player from './Player'
 import { IMG_SIZE } from './Viewer'
 import { daysBetween, fmtDate, geometryText } from './util'
 
@@ -10,16 +11,20 @@ interface Props {
   captures: Capture[]
   excluded: Excluded[]
   view: View
+  setView: (v: View) => void
+  cands: CandidateFile
   pixelM: number
   change?: Candidate
   selectedId: string
   onOpen: (id: string) => void
+  onFrame?: (id: string) => void
 }
 
 type Item = { kind: 'cap'; c: Capture } | { kind: 'excluded'; e: Excluded }
 
-export default function Strip({ captures, excluded, view, pixelM, change, selectedId, onOpen }: Props) {
+export default function Strip({ captures, excluded, view, setView, cands, pixelM, change, selectedId, onOpen, onFrame }: Props) {
   const [showOther, setShowOther] = useState(false)
+  const [layout, setLayout] = useState<'grid' | 'player'>('grid')
   const side = IMG_SIZE / view.zoom
   const x0 = view.cx - side / 2, y0 = view.cy - side / 2
   const s = TILE / side
@@ -35,15 +40,23 @@ export default function Strip({ captures, excluded, view, pixelM, change, select
   return (
     <div className="strip">
       <div className="strip-bar">
-        <p>
+        <div className="seg seg-dark" role="group" aria-label="Through time layout">
+          <button type="button" aria-pressed={layout === 'grid'} onClick={() => setLayout('grid')}>Grid</button>
+          <button type="button" aria-pressed={layout === 'player'} onClick={() => setLayout('player')}>Player</button>
+        </div>
+        <p className="strip-desc">
           <strong>Same area on every date, oldest first.</strong>{' '}
-          <span className="muted-dark">Area in view is about {Math.round(side * pixelM)} m across. Pan or zoom in Single image to change it.</span>
+          <span className="muted-dark">Area in view is about {Math.round(side * pixelM)} m across. {layout === 'grid' ? 'Pan or zoom in Single image to change it.' : 'Pan and zoom here too.'}</span>
         </p>
         <label className="strip-toggle">
           <input type="checkbox" checked={showOther} onChange={e => setShowOther(e.target.checked)} />
           Include {hiddenOther} images with different viewing geometry
         </label>
       </div>
+      {layout === 'player' ? (
+        <Player frames={shown} excluded={excluded} view={view} setView={setView} cands={cands} change={change}
+          startId={change ? change.before : selectedId} onOpen={onOpen} onFrame={onFrame} />
+      ) : (
       <ol className="strip-grid" aria-label="Images in date order">
         {items.map((it, i) => {
           const prev = items[i - 1]
@@ -100,6 +113,7 @@ export default function Strip({ captures, excluded, view, pixelM, change, select
           )
         })}
       </ol>
+      )}
     </div>
   )
 }

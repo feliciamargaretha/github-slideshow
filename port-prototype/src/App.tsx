@@ -120,13 +120,13 @@ function Workspace({ meta, cands }: { meta: CaptureFile; cands: CandidateFile })
               <button type="button" aria-pressed={compareMode === 'swipe'} onClick={() => setCompareMode('swipe')}>Swipe</button>
             </div>
           )}
-          <p className="stage-hint muted">{mode === 'strip' ? 'Select an image to open it.' : 'Drag to pan. Scroll or use + and − to zoom.'}</p>
+          <p className="stage-hint muted">{mode === 'strip' ? 'Step through dates or select one to open it.' : 'Drag to pan. Scroll or use + and − to zoom.'}</p>
         </div>
 
         <div className="stage">
           {mode === 'strip' ? (
-            <Strip captures={caps} excluded={meta.excluded} view={view} pixelM={meta.grid.pixel_m} change={change}
-              selectedId={captureSel} onOpen={id => { setCaptureSel(id); setMode('single') }} />
+            <Strip captures={caps} excluded={meta.excluded} view={view} setView={setView} cands={cands} pixelM={meta.grid.pixel_m} change={change}
+              selectedId={captureSel} onOpen={id => { setCaptureSel(id); setMode('single') }} onFrame={setCaptureSel} />
           ) : mode === 'single' || !change ? (
             <Viewer
               layers={[{ src: capture.image }]}

@@ -33,3 +33,16 @@ python3 -I scripts/prepare_images.py
 Umbra Synthetic Aperture Radar (SAR) Open Data was accessed on 2026-11-29 from https://registry.opendata.aws/umbra-open-data.
 
 Imagery by Umbra Lab, Inc., licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Images were cropped, aligned, rescaled and speckle filtered for this prototype.
+
+## Context events test branch
+
+This branch adds three test versions of context events, switched with "Test version" above the timeline:
+
+* A. Automatic: weather alerts appear on the timeline by themselves.
+* B. Suggested: weather alerts in a change's window are offered; the analyst adds or dismisses them.
+* C. Analyst added: the analyst records events with a required source.
+
+`python3 -I scripts/fetch_context.py` rebuilds `public/data/context.json` from two public sources:
+National Weather Service Los Angeles office alerts (via the Iowa Environmental Mesonet archive), kept for the
+harbour marine zone PZZ655 and Los Angeles County Beaches CAZ366, and NOAA NCEI daily summaries for
+Long Beach Daugherty Airport. Both are US government data. Context is never linked to changes.

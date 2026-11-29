@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import type { CandidateFile, CaptureFile, Review } from './types'
+import type { ContextVersion, TrackEvent } from './context'
 import { daysBetween, fmtDate, FIRST_WITH, LAST_WITHOUT, placeOf } from './util'
 
 interface Props {
@@ -8,9 +9,10 @@ interface Props {
   reviews: Record<string, Review>
   limits: string[]
   onClose: () => void
+  context?: { version: ContextVersion; events: TrackEvent[]; fetched: string }
 }
 
-export default function Report({ meta, cands, reviews, limits, onClose }: Props) {
+export default function Report({ meta, cands, reviews, limits, onClose, context }: Props) {
   const [copied, setCopied] = useState<'idle' | 'done' | 'manual'>('idle')
   const textRef = useRef<HTMLTextAreaElement>(null)
   const capDate = (id: string) => meta.captures.find(c => c.id === id)?.date ?? id
@@ -46,6 +48,17 @@ export default function Report({ meta, cands, reviews, limits, onClose }: Props)
     lines.push(`Note: ${r.note?.trim() || 'None'}`)
     lines.push('')
   })
+  // Context: automatic alerts are only listed inside finding windows, so the report is not flooded
+  const ctxEvents = !context ? [] : context.version === 'automatic'
+    ? context.events.filter(ev => findings.some(({ c }) => ev.start <= capDate(c.after) && ev.end >= capDate(c.before)))
+    : context.events
+  const evRange = (ev: TrackEvent) => ev.start === ev.end ? fmtDate(ev.start) : `${fmtDate(ev.start)} to ${fmtDate(ev.end)}`
+  if (context) {
+    lines.push(context.version === 'automatic' ? 'Weather alerts during finding windows (not linked to findings)' : 'Context events (not linked to findings)')
+    if (!ctxEvents.length) lines.push('None.')
+    ctxEvents.forEach(ev => lines.push(`* ${evRange(ev)}: ${ev.label}. Source: ${ev.url ?? ev.source}`))
+    lines.push('')
+  }
   lines.push('Data limits')
   limits.forEach(l => lines.push(`* ${l}`))
   lines.push('')
@@ -107,6 +120,15 @@ export default function Report({ meta, cands, reviews, limits, onClose }: Props)
               })}
             </section>
             <section>
+              {context && (
+                <>
+                  <h3>{context.version === 'automatic' ? 'Weather alerts during finding windows' : 'Context events'}</h3>
+                  <p className="small muted">Not linked to the findings. Shown for background only.</p>
+                  {ctxEvents.length === 0 ? <p className="small muted">None.</p> : (
+                    <ul className="limits">{ctxEvents.map(ev => <li key={ev.id}>{evRange(ev)}: {ev.url ? <a href={ev.url} target="_blank" rel="noreferrer">{ev.label}</a> : ev.label}<span className="muted">. Source: {ev.source}</span></li>)}</ul>
+                  )}
+                </>
+              )}
               <h3>Data limits</h3>
               <ul className="limits">{limits.map(l => <li key={l}>{l}</li>)}</ul>
               <h3>Source</h3>

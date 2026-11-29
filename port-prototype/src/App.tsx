@@ -10,6 +10,10 @@ import ChangeList from './ChangeList'
 import ReviewPanel from './ReviewPanel'
 import Compare from './Compare'
 import VisibilityNotice from './VisibilityNotice'
+import ContextPanel from './ContextPanel'
+import ContextForm from './ContextForm'
+import type { AnalystEvent, ContextFile, TrackEvent } from './context'
+import { loadContextState, saveContextState, VERSIONS } from './context'
 
 const STORE_KEY = 'port-review-decisions-v1'
 const FULL: View = { zoom: 1, cx: IMG_SIZE / 2, cy: IMG_SIZE / 2 }
@@ -21,6 +25,7 @@ function loadReviews(): Record<string, Review> {
 export default function App() {
   const [meta, setMeta] = useState<CaptureFile | null>(null)
   const [cands, setCands] = useState<CandidateFile | null>(null)
+  const [ctx, setCtx] = useState<ContextFile | null>(null)
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -29,17 +34,18 @@ export default function App() {
         m.captures.forEach(cap => { cap.id = captureId(cap.datetime) })
         setMeta(m); setCands(c)
       })
+      .then(() => fetch('data/context.json').then(r => r.json()).then(setCtx).catch(() => setCtx(null)))
       .catch(() => setError('The image list could not be loaded. Check that the data folder was published with the page.'))
   }, [])
 
   if (error) return <main className="fatal" role="alert">{error}</main>
   if (!meta || !cands) return <main className="fatal" role="status">Loading port data</main>
-  return <Workspace meta={meta} cands={cands} />
+  return <Workspace meta={meta} cands={cands} ctx={ctx} />
 }
 
 export type Mode = 'single' | 'compare' | 'strip'
 
-function Workspace({ meta, cands }: { meta: CaptureFile; cands: CandidateFile }) {
+function Workspace({ meta, cands, ctx }: { meta: CaptureFile; cands: CandidateFile; ctx: ContextFile | null }) {
   const caps = meta.captures
   const matched = useMemo(() => caps.filter(c => c.matched_geometry), [caps])
   const capById = useMemo(() => Object.fromEntries(caps.map(c => [c.id, c])), [caps])
@@ -55,6 +61,21 @@ function Workspace({ meta, cands }: { meta: CaptureFile; cands: CandidateFile })
   const [reviews, setReviews] = useState<Record<string, Review>>(loadReviews)
   const [showLimits, setShowLimits] = useState(false)
   const [showReport, setShowReport] = useState(false)
+  const [ctxState, setCtxState] = useState(loadContextState)
+  const [formFor, setFormFor] = useState<{ start: string; end: string; change?: string } | null>(null)
+  useEffect(() => saveContextState(ctxState), [ctxState])
+  const version = ctxState.version
+  const setSuggestion = (id: string, v: 'added' | 'dismissed' | undefined) =>
+    setCtxState(s => { const next = { ...s.suggestions }; if (v) next[id] = v; else delete next[id]; return { ...s, suggestions: next } })
+  const addEvent = (e: AnalystEvent) => { setCtxState(s => ({ ...s, events: [...s.events, e] })); setFormFor(null) }
+  const deleteEvent = (id: string) => setCtxState(s => ({ ...s, events: s.events.filter(e => e.id !== id) }))
+
+  // What the context track on the timeline shows, per test version
+  const track: TrackEvent[] = !ctx ? [] : version === 'automatic'
+    ? ctx.alerts.map(a => ({ id: a.id, start: a.start, end: a.end, label: a.type, source: a.source, url: a.url, origin: 'feed' as const }))
+    : version === 'suggested'
+      ? ctx.alerts.filter(a => ctxState.suggestions[a.id] === 'added').map(a => ({ id: a.id, start: a.start, end: a.end, label: a.type, source: a.source, url: a.url, origin: 'accepted' as const }))
+      : ctxState.events.map(e => ({ id: e.id, start: e.start, end: e.end, label: e.what, source: e.source, origin: 'analyst' as const }))
 
   useEffect(() => { try { localStorage.setItem(STORE_KEY, JSON.stringify(reviews)) } catch { /* storage unavailable */ } }, [reviews])
 
@@ -180,7 +201,16 @@ function Workspace({ meta, cands }: { meta: CaptureFile; cands: CandidateFile })
         </div>
 
         <Timeline captures={caps} excluded={meta.excluded} selectedId={captureSel} onSelect={showSingle}
-          change={change} cands={cands} reviews={reviews} onSelectChange={selectChange} />
+          change={change} cands={cands} reviews={reviews} onSelectChange={selectChange}
+          context={ctx ? { version, switcher: (
+            <label className="test-switch" title={VERSIONS.find(v => v.id === version)?.hint}>
+              <span className="test-tag">Test version</span>
+              <span className="sr-only">Context events version</span>
+              <select value={version} onChange={e => setCtxState(s => ({ ...s, version: e.target.value as typeof version }))}>
+                {VERSIONS.map(v => <option key={v.id} value={v.id}>Context: {v.label}</option>)}
+              </select>
+            </label>
+            ), events: track, onAdd: version === 'analyst' ? () => setFormFor({ start: caps[0].date, end: '' }) : undefined } : undefined} />
 
         <footer className="attribution">
           <span className="attribution-text">{meta.attribution}</span>
@@ -192,12 +222,21 @@ function Workspace({ meta, cands }: { meta: CaptureFile; cands: CandidateFile })
         <aside className="review" aria-label={`Review ${change.id}`}>
           <ReviewPanel change={change} capById={capById} cands={cands} review={review(change.id)}
             onChange={p => updateReview(change.id, p)} onClose={closeChange}
-            onShowCapture={showSingle} onThroughTime={placeThroughTime} onSelectChange={selectChange} />
+            onShowCapture={showSingle} onThroughTime={placeThroughTime} onSelectChange={selectChange}
+            context={ctx ? (
+              <ContextPanel version={version} ctx={ctx} change={change} from={capById[change.before].date} to={capById[change.after].date}
+                events={ctxState.events} suggestions={ctxState.suggestions} setSuggestion={setSuggestion}
+                onAddEvent={() => setFormFor({ start: capById[change.before].date, end: capById[change.after].date, change: change.id })}
+                onDeleteEvent={deleteEvent} />
+            ) : undefined} />
         </aside>
       )}
 
       <p className="narrow-note" role="note">This prototype is designed for desktop screens 1280 pixels wide or more.</p>
-      {showReport && <Report meta={meta} cands={cands} reviews={reviews} limits={limits} onClose={() => setShowReport(false)} />}
+      {showReport && <Report meta={meta} cands={cands} reviews={reviews} limits={limits} onClose={() => setShowReport(false)}
+        context={ctx ? { version, events: track, fetched: ctx.fetched } : undefined} />}
+      {formFor && <ContextForm min={caps[0].date} max={caps[caps.length - 1].date} initial={formFor} candidates={cands.candidates}
+        onSave={addEvent} onCancel={() => setFormFor(null)} />}
     </div>
   )
 }

@@ -1,0 +1,2693 @@
+{
+ "fetched": "2026-11-29",
+ "note": "Real records from public sources. Not linked to any change in the images.",
+ "alerts": [
+  {
+   "id": "nws-FGY-2-2025",
+   "type": "Dense Fog Advisory",
+   "start": "2025-01-01",
+   "end": "2025-01-01",
+   "zones": [
+    "Los Angeles County Beaches"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=FG&significance=Y&eventid=0002"
+  },
+  {
+   "id": "nws-FGY-3-2025",
+   "type": "Dense Fog Advisory",
+   "start": "2025-01-03",
+   "end": "2025-01-03",
+   "zones": [
+    "Los Angeles County Beaches"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=FG&significance=Y&eventid=0003"
+  },
+  {
+   "id": "nws-GLW-1-2025",
+   "type": "Gale Warning",
+   "start": "2025-01-07",
+   "end": "2025-01-08",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=GL&significance=W&eventid=0001"
+  },
+  {
+   "id": "nws-HWW-1-2025",
+   "type": "High Wind Warning",
+   "start": "2025-01-08",
+   "end": "2025-01-08",
+   "zones": [
+    "Los Angeles County Beaches"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=HW&significance=W&eventid=0001"
+  },
+  {
+   "id": "nws-SRW-1-2025",
+   "type": "Storm Warning",
+   "start": "2025-01-08",
+   "end": "2025-01-09",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SR&significance=W&eventid=0001"
+  },
+  {
+   "id": "nws-SCY-5-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-01-09",
+   "end": "2025-01-10",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0005"
+  },
+  {
+   "id": "nws-SCY-6-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-01-11",
+   "end": "2025-01-13",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0006"
+  },
+  {
+   "id": "nws-GLW-2-2025",
+   "type": "Gale Warning",
+   "start": "2025-01-13",
+   "end": "2025-01-14",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=GL&significance=W&eventid=0002"
+  },
+  {
+   "id": "nws-SCY-7-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-01-14",
+   "end": "2025-01-15",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0007"
+  },
+  {
+   "id": "nws-GLW-3-2025",
+   "type": "Gale Warning",
+   "start": "2025-01-15",
+   "end": "2025-01-15",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=GL&significance=W&eventid=0003"
+  },
+  {
+   "id": "nws-GLW-4-2025",
+   "type": "Gale Warning",
+   "start": "2025-01-20",
+   "end": "2025-01-21",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=GL&significance=W&eventid=0004"
+  },
+  {
+   "id": "nws-SCY-12-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-01-21",
+   "end": "2025-01-22",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0012"
+  },
+  {
+   "id": "nws-SCY-13-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-01-22",
+   "end": "2025-01-22",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0013"
+  },
+  {
+   "id": "nws-GLW-5-2025",
+   "type": "Gale Warning",
+   "start": "2025-01-22",
+   "end": "2025-01-23",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=GL&significance=W&eventid=0005"
+  },
+  {
+   "id": "nws-SCY-15-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-01-23",
+   "end": "2025-01-24",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0015"
+  },
+  {
+   "id": "nws-MAW-3-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-01-26",
+   "end": "2025-01-26",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0003"
+  },
+  {
+   "id": "nws-MAW-4-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-01-27",
+   "end": "2025-01-27",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0004"
+  },
+  {
+   "id": "nws-MAW-5-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-01-27",
+   "end": "2025-01-27",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0005"
+  },
+  {
+   "id": "nws-MAW-6-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-01-27",
+   "end": "2025-01-27",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0006"
+  },
+  {
+   "id": "nws-MAW-7-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-01-27",
+   "end": "2025-01-27",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0007"
+  },
+  {
+   "id": "nws-MAW-8-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-01-27",
+   "end": "2025-01-27",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0008"
+  },
+  {
+   "id": "nws-MAW-9-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-01-27",
+   "end": "2025-01-27",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0009"
+  },
+  {
+   "id": "nws-MAW-10-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-01-27",
+   "end": "2025-01-27",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0010"
+  },
+  {
+   "id": "nws-MAW-11-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-01-27",
+   "end": "2025-01-27",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0011"
+  },
+  {
+   "id": "nws-MAW-12-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-01-27",
+   "end": "2025-01-27",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0012"
+  },
+  {
+   "id": "nws-MAW-13-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-01-27",
+   "end": "2025-01-27",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0013"
+  },
+  {
+   "id": "nws-MAW-14-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-01-27",
+   "end": "2025-01-27",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0014"
+  },
+  {
+   "id": "nws-FGY-6-2025",
+   "type": "Dense Fog Advisory",
+   "start": "2025-02-03",
+   "end": "2025-02-03",
+   "zones": [
+    "Los Angeles County Beaches"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=FG&significance=Y&eventid=0006"
+  },
+  {
+   "id": "nws-SCY-22-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-02-06",
+   "end": "2025-02-07",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0022"
+  },
+  {
+   "id": "nws-SCY-24-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-02-11",
+   "end": "2025-02-12",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0024"
+  },
+  {
+   "id": "nws-SCY-25-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-02-12",
+   "end": "2025-02-13",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0025"
+  },
+  {
+   "id": "nws-SCY-28-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-02-13",
+   "end": "2025-02-14",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0028"
+  },
+  {
+   "id": "nws-MAW-15-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-02-13",
+   "end": "2025-02-14",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0015"
+  },
+  {
+   "id": "nws-SUY-7-2025",
+   "type": "High Surf Advisory",
+   "start": "2025-02-14",
+   "end": "2025-02-15",
+   "zones": [
+    "Los Angeles County Beaches"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SU&significance=Y&eventid=0007"
+  },
+  {
+   "id": "nws-SCY-29-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-02-14",
+   "end": "2025-02-15",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0029"
+  },
+  {
+   "id": "nws-SUY-8-2025",
+   "type": "High Surf Advisory",
+   "start": "2025-02-18",
+   "end": "2025-02-18",
+   "zones": [
+    "Los Angeles County Beaches"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SU&significance=Y&eventid=0008"
+  },
+  {
+   "id": "nws-FGY-8-2025",
+   "type": "Dense Fog Advisory",
+   "start": "2025-02-20",
+   "end": "2025-02-20",
+   "zones": [
+    "Los Angeles County Beaches"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=FG&significance=Y&eventid=0008"
+  },
+  {
+   "id": "nws-SCY-30-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-02-21",
+   "end": "2025-02-21",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0030"
+  },
+  {
+   "id": "nws-SCY-32-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-02-21",
+   "end": "2025-02-21",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0032"
+  },
+  {
+   "id": "nws-FGY-9-2025",
+   "type": "Dense Fog Advisory",
+   "start": "2025-02-22",
+   "end": "2025-02-22",
+   "zones": [
+    "Los Angeles County Beaches"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=FG&significance=Y&eventid=0009"
+  },
+  {
+   "id": "nws-FGY-10-2025",
+   "type": "Dense Fog Advisory",
+   "start": "2025-02-26",
+   "end": "2025-02-26",
+   "zones": [
+    "Los Angeles County Beaches"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=FG&significance=Y&eventid=0010"
+  },
+  {
+   "id": "nws-FGY-11-2025",
+   "type": "Dense Fog Advisory",
+   "start": "2025-02-27",
+   "end": "2025-02-27",
+   "zones": [
+    "Los Angeles County Beaches"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=FG&significance=Y&eventid=0011"
+  },
+  {
+   "id": "nws-SCY-37-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-02-27",
+   "end": "2025-02-27",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0037"
+  },
+  {
+   "id": "nws-SCY-39-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-03-02",
+   "end": "2025-03-04",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0039"
+  },
+  {
+   "id": "nws-WIY-27-2025",
+   "type": "Wind Advisory",
+   "start": "2025-03-02",
+   "end": "2025-03-04",
+   "zones": [
+    "Los Angeles County Beaches"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=WI&significance=Y&eventid=0027"
+  },
+  {
+   "id": "nws-GLW-13-2025",
+   "type": "Gale Warning",
+   "start": "2025-03-02",
+   "end": "2025-03-04",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=GL&significance=W&eventid=0013"
+  },
+  {
+   "id": "nws-SUY-10-2025",
+   "type": "High Surf Advisory",
+   "start": "2025-03-03",
+   "end": "2025-03-04",
+   "zones": [
+    "Los Angeles County Beaches"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SU&significance=Y&eventid=0010"
+  },
+  {
+   "id": "nws-SCY-40-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-03-05",
+   "end": "2025-03-08",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0040"
+  },
+  {
+   "id": "nws-WIY-28-2025",
+   "type": "Wind Advisory",
+   "start": "2025-03-06",
+   "end": "2025-03-06",
+   "zones": [
+    "Los Angeles County Beaches"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=WI&significance=Y&eventid=0028"
+  },
+  {
+   "id": "nws-SCY-42-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-03-11",
+   "end": "2025-03-12",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0042"
+  },
+  {
+   "id": "nws-SCY-43-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-03-12",
+   "end": "2025-03-13",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0043"
+  },
+  {
+   "id": "nws-MAW-22-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-03-13",
+   "end": "2025-03-13",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0022"
+  },
+  {
+   "id": "nws-MAW-23-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-03-13",
+   "end": "2025-03-13",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0023"
+  },
+  {
+   "id": "nws-MAW-24-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-03-13",
+   "end": "2025-03-13",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0024"
+  },
+  {
+   "id": "nws-MAW-25-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-03-13",
+   "end": "2025-03-13",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0025"
+  },
+  {
+   "id": "nws-SUY-12-2025",
+   "type": "High Surf Advisory",
+   "start": "2025-03-13",
+   "end": "2025-03-14",
+   "zones": [
+    "Los Angeles County Beaches"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SU&significance=Y&eventid=0012"
+  },
+  {
+   "id": "nws-GLW-15-2025",
+   "type": "Gale Warning",
+   "start": "2025-03-13",
+   "end": "2025-03-14",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=GL&significance=W&eventid=0015"
+  },
+  {
+   "id": "nws-WIY-31-2025",
+   "type": "Wind Advisory",
+   "start": "2025-03-13",
+   "end": "2025-03-14",
+   "zones": [
+    "Los Angeles County Beaches"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=WI&significance=Y&eventid=0031"
+  },
+  {
+   "id": "nws-SCY-46-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-03-14",
+   "end": "2025-03-16",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0046"
+  },
+  {
+   "id": "nws-WIY-33-2025",
+   "type": "Wind Advisory",
+   "start": "2025-03-17",
+   "end": "2025-03-18",
+   "zones": [
+    "Los Angeles County Beaches"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=WI&significance=Y&eventid=0033"
+  },
+  {
+   "id": "nws-GLW-16-2025",
+   "type": "Gale Warning",
+   "start": "2025-03-17",
+   "end": "2025-03-18",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=GL&significance=W&eventid=0016"
+  },
+  {
+   "id": "nws-SCY-48-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-03-18",
+   "end": "2025-03-19",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0048"
+  },
+  {
+   "id": "nws-SUY-14-2025",
+   "type": "High Surf Advisory",
+   "start": "2025-03-27",
+   "end": "2025-03-29",
+   "zones": [
+    "Los Angeles County Beaches"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SU&significance=Y&eventid=0014"
+  },
+  {
+   "id": "nws-SCY-54-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-03-28",
+   "end": "2025-03-30",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0054"
+  },
+  {
+   "id": "nws-SCY-58-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-04-01",
+   "end": "2025-04-01",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0058"
+  },
+  {
+   "id": "nws-WIY-38-2025",
+   "type": "Wind Advisory",
+   "start": "2025-04-01",
+   "end": "2025-04-03",
+   "zones": [
+    "Los Angeles County Beaches"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=WI&significance=Y&eventid=0038"
+  },
+  {
+   "id": "nws-GLW-19-2025",
+   "type": "Gale Warning",
+   "start": "2025-04-01",
+   "end": "2025-04-03",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=GL&significance=W&eventid=0019"
+  },
+  {
+   "id": "nws-SUY-15-2025",
+   "type": "High Surf Advisory",
+   "start": "2025-04-01",
+   "end": "2025-04-03",
+   "zones": [
+    "Los Angeles County Beaches"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SU&significance=Y&eventid=0015"
+  },
+  {
+   "id": "nws-SCY-60-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-04-03",
+   "end": "2025-04-03",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0060"
+  },
+  {
+   "id": "nws-SCY-62-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-04-05",
+   "end": "2025-04-06",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0062"
+  },
+  {
+   "id": "nws-SCY-73-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-05-03",
+   "end": "2025-05-04",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0073"
+  },
+  {
+   "id": "nws-SUY-18-2025",
+   "type": "High Surf Advisory",
+   "start": "2025-05-04",
+   "end": "2025-05-05",
+   "zones": [
+    "Los Angeles County Beaches"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SU&significance=Y&eventid=0018"
+  },
+  {
+   "id": "nws-SCY-76-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-05-07",
+   "end": "2025-05-08",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0076"
+  },
+  {
+   "id": "nws-SCY-79-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-05-12",
+   "end": "2025-05-14",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0079"
+  },
+  {
+   "id": "nws-SCY-81-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-05-18",
+   "end": "2025-05-18",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0081"
+  },
+  {
+   "id": "nws-MAW-26-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-06-03",
+   "end": "2025-06-03",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0026"
+  },
+  {
+   "id": "nws-SCY-101-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-06-20",
+   "end": "2025-06-21",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0101"
+  },
+  {
+   "id": "nws-SCY-102-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-06-21",
+   "end": "2025-06-22",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0102"
+  },
+  {
+   "id": "nws-SCY-115-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-07-08",
+   "end": "2025-07-09",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0115"
+  },
+  {
+   "id": "nws-SCY-121-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-07-24",
+   "end": "2025-07-25",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0121"
+  },
+  {
+   "id": "nws-SCY-142-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-09-02",
+   "end": "2025-09-09",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0142"
+  },
+  {
+   "id": "nws-SCY-145-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-09-09",
+   "end": "2025-09-10",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0145"
+  },
+  {
+   "id": "nws-SCY-150-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-09-17",
+   "end": "2025-09-18",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0150"
+  },
+  {
+   "id": "nws-SCY-157-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-10-03",
+   "end": "2025-10-04",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0157"
+  },
+  {
+   "id": "nws-SCY-158-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-10-04",
+   "end": "2025-10-04",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0158"
+  },
+  {
+   "id": "nws-SCY-161-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-10-09",
+   "end": "2025-10-10",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0161"
+  },
+  {
+   "id": "nws-SCY-160-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-10-11",
+   "end": "2025-10-12",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0160"
+  },
+  {
+   "id": "nws-GLW-46-2025",
+   "type": "Gale Warning",
+   "start": "2025-10-13",
+   "end": "2025-10-14",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=GL&significance=W&eventid=0046"
+  },
+  {
+   "id": "nws-MAW-48-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-10-14",
+   "end": "2025-10-14",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0048"
+  },
+  {
+   "id": "nws-MAW-49-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-10-14",
+   "end": "2025-10-14",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0049"
+  },
+  {
+   "id": "nws-MAW-50-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-10-14",
+   "end": "2025-10-14",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0050"
+  },
+  {
+   "id": "nws-MAW-51-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-10-14",
+   "end": "2025-10-14",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0051"
+  },
+  {
+   "id": "nws-MAW-52-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-10-14",
+   "end": "2025-10-14",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0052"
+  },
+  {
+   "id": "nws-SCY-163-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-10-14",
+   "end": "2025-10-14",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0163"
+  },
+  {
+   "id": "nws-MAW-53-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-10-14",
+   "end": "2025-10-14",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0053"
+  },
+  {
+   "id": "nws-MAW-55-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-10-14",
+   "end": "2025-10-14",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0055"
+  },
+  {
+   "id": "nws-MAW-56-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-10-14",
+   "end": "2025-10-14",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0056"
+  },
+  {
+   "id": "nws-MAW-57-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-10-15",
+   "end": "2025-10-15",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0057"
+  },
+  {
+   "id": "nws-MAW-58-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-10-15",
+   "end": "2025-10-15",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0058"
+  },
+  {
+   "id": "nws-MAW-59-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-10-15",
+   "end": "2025-10-15",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0059"
+  },
+  {
+   "id": "nws-MAW-60-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-10-15",
+   "end": "2025-10-15",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0060"
+  },
+  {
+   "id": "nws-MAW-61-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-10-15",
+   "end": "2025-10-15",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0061"
+  },
+  {
+   "id": "nws-MAW-62-2025",
+   "type": "Special Marine Warning",
+   "start": "2025-10-15",
+   "end": "2025-10-15",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=MA&significance=W&eventid=0062"
+  },
+  {
+   "id": "nws-SCY-167-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-10-22",
+   "end": "2025-10-23",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0167"
+  },
+  {
+   "id": "nws-SCY-168-2025",
+   "type": "Small Craft Advisory",
+   "start": "2025-10-23",
+   "end": "2025-10-23",
+   "zones": [
+    "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands"
+   ],
+   "source": "National Weather Service, Los Angeles office",
+   "url": "https://mesonet.agron.iastate.edu/vtec/?year=2025&wfo=KLOX&phenomena=SC&significance=Y&eventid=0168"
+  }
+ ],
+ "weather": {
+  "station": "LONG BEACH DAUGHERTY AIRPORT, CA US",
+  "source": "NOAA NCEI daily summaries",
+  "url": "https://www.ncei.noaa.gov/cdo-web/",
+  "units": {
+   "rain": "mm",
+   "gust": "m/s (fastest 2 minute wind)"
+  },
+  "days": [
+   {
+    "date": "2025-01-01",
+    "rain": 0.0,
+    "gust": 4.0
+   },
+   {
+    "date": "2025-01-02",
+    "rain": 0.0,
+    "gust": 3.6
+   },
+   {
+    "date": "2025-01-03",
+    "rain": 0.0,
+    "gust": 4.5
+   },
+   {
+    "date": "2025-01-04",
+    "rain": 0.0,
+    "gust": 3.6
+   },
+   {
+    "date": "2025-01-05",
+    "rain": 0.0,
+    "gust": 4.0
+   },
+   {
+    "date": "2025-01-06",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-01-07",
+    "rain": 0.0,
+    "gust": 12.5
+   },
+   {
+    "date": "2025-01-08",
+    "rain": 0.0,
+    "gust": 7.6
+   },
+   {
+    "date": "2025-01-09",
+    "rain": 0.0,
+    "gust": 4.5
+   },
+   {
+    "date": "2025-01-10",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-01-11",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-01-12",
+    "rain": 0.0,
+    "gust": 4.5
+   },
+   {
+    "date": "2025-01-13",
+    "rain": 0.0,
+    "gust": 9.8
+   },
+   {
+    "date": "2025-01-14",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-01-15",
+    "rain": 0.0,
+    "gust": 8.1
+   },
+   {
+    "date": "2025-01-16",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-01-17",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-01-18",
+    "rain": 0.0,
+    "gust": 4.0
+   },
+   {
+    "date": "2025-01-19",
+    "rain": 0.0,
+    "gust": 4.5
+   },
+   {
+    "date": "2025-01-20",
+    "rain": 0.0,
+    "gust": 11.2
+   },
+   {
+    "date": "2025-01-21",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-01-22",
+    "rain": 0.0,
+    "gust": 4.5
+   },
+   {
+    "date": "2025-01-23",
+    "rain": 0.0,
+    "gust": 8.9
+   },
+   {
+    "date": "2025-01-24",
+    "rain": 0.0,
+    "gust": 4.5
+   },
+   {
+    "date": "2025-01-25",
+    "rain": 0.8,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-01-26",
+    "rain": 11.7,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-01-27",
+    "rain": 2.8,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-01-28",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-01-29",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-01-30",
+    "rain": 0.0,
+    "gust": 3.6
+   },
+   {
+    "date": "2025-01-31",
+    "rain": 0.0,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-02-01",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-02-02",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-02-03",
+    "rain": 0.0,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-02-04",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-02-05",
+    "rain": 3.0,
+    "gust": 4.0
+   },
+   {
+    "date": "2025-02-06",
+    "rain": 5.6,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-02-07",
+    "rain": 14.5,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-02-08",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-02-09",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-02-10",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-02-11",
+    "rain": 0.0,
+    "gust": 7.6
+   },
+   {
+    "date": "2025-02-12",
+    "rain": 6.1,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-02-13",
+    "rain": 38.9,
+    "gust": 8.1
+   },
+   {
+    "date": "2025-02-14",
+    "rain": 2.3,
+    "gust": 10.3
+   },
+   {
+    "date": "2025-02-15",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-02-16",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-02-17",
+    "rain": 0.0,
+    "gust": 4.0
+   },
+   {
+    "date": "2025-02-18",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-02-19",
+    "rain": 0.0,
+    "gust": 4.5
+   },
+   {
+    "date": "2025-02-20",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-02-21",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-02-22",
+    "rain": 0.0,
+    "gust": 4.5
+   },
+   {
+    "date": "2025-02-23",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-02-24",
+    "rain": 0.0,
+    "gust": 7.6
+   },
+   {
+    "date": "2025-02-25",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-02-26",
+    "rain": 0.0,
+    "gust": 4.0
+   },
+   {
+    "date": "2025-02-27",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-02-28",
+    "rain": 0.0,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-03-01",
+    "rain": 0.0,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-03-02",
+    "rain": 0.0,
+    "gust": 10.7
+   },
+   {
+    "date": "2025-03-03",
+    "rain": 0.0,
+    "gust": 9.4
+   },
+   {
+    "date": "2025-03-04",
+    "rain": 0.0,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-03-05",
+    "rain": 7.4,
+    "gust": 7.6
+   },
+   {
+    "date": "2025-03-06",
+    "rain": 3.0,
+    "gust": 10.7
+   },
+   {
+    "date": "2025-03-07",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-03-08",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-03-09",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-03-10",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-03-11",
+    "rain": 0.5,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-03-12",
+    "rain": 2.3,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-03-13",
+    "rain": 16.5,
+    "gust": 13.0
+   },
+   {
+    "date": "2025-03-14",
+    "rain": 2.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-03-15",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-03-16",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-03-17",
+    "rain": 0.0,
+    "gust": 11.2
+   },
+   {
+    "date": "2025-03-18",
+    "rain": 0.0,
+    "gust": 9.8
+   },
+   {
+    "date": "2025-03-19",
+    "rain": 0.0,
+    "gust": 7.6
+   },
+   {
+    "date": "2025-03-20",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-03-21",
+    "rain": 0.0,
+    "gust": 7.6
+   },
+   {
+    "date": "2025-03-22",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-03-23",
+    "rain": 0.0,
+    "gust": 3.6
+   },
+   {
+    "date": "2025-03-24",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-03-25",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-03-26",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-03-27",
+    "rain": 0.0,
+    "gust": 7.6
+   },
+   {
+    "date": "2025-03-28",
+    "rain": 0.0,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-03-29",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-03-30",
+    "rain": 1.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-03-31",
+    "rain": 1.5,
+    "gust": 8.9
+   },
+   {
+    "date": "2025-04-01",
+    "rain": 0.0,
+    "gust": 12.5
+   },
+   {
+    "date": "2025-04-02",
+    "rain": 0.0,
+    "gust": 11.2
+   },
+   {
+    "date": "2025-04-03",
+    "rain": 0.0,
+    "gust": 8.9
+   },
+   {
+    "date": "2025-04-04",
+    "rain": 0.0,
+    "gust": 9.4
+   },
+   {
+    "date": "2025-04-05",
+    "rain": 0.0,
+    "gust": 7.6
+   },
+   {
+    "date": "2025-04-06",
+    "rain": 0.0,
+    "gust": 7.6
+   },
+   {
+    "date": "2025-04-07",
+    "rain": 0.0,
+    "gust": 4.5
+   },
+   {
+    "date": "2025-04-08",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-04-09",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-04-10",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-04-11",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-04-12",
+    "rain": 0.0,
+    "gust": 4.5
+   },
+   {
+    "date": "2025-04-13",
+    "rain": 0.0,
+    "gust": 4.5
+   },
+   {
+    "date": "2025-04-14",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-04-15",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-04-16",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-04-17",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-04-18",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-04-19",
+    "rain": 0.0,
+    "gust": 8.1
+   },
+   {
+    "date": "2025-04-20",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-04-21",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-04-22",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-04-23",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-04-24",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-04-25",
+    "rain": 0.0,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-04-26",
+    "rain": 5.6,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-04-27",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-04-28",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-04-29",
+    "rain": 0.0,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-04-30",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-05-01",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-05-02",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-05-03",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-05-04",
+    "rain": 0.0,
+    "gust": 7.6
+   },
+   {
+    "date": "2025-05-05",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-05-06",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-05-07",
+    "rain": 0.0,
+    "gust": 8.1
+   },
+   {
+    "date": "2025-05-08",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-05-09",
+    "rain": 0.0,
+    "gust": 8.9
+   },
+   {
+    "date": "2025-05-10",
+    "rain": 0.0,
+    "gust": 8.9
+   },
+   {
+    "date": "2025-05-11",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-05-12",
+    "rain": 0.0,
+    "gust": 7.6
+   },
+   {
+    "date": "2025-05-13",
+    "rain": 0.0,
+    "gust": 7.6
+   },
+   {
+    "date": "2025-05-14",
+    "rain": 0.0,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-05-15",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-05-16",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-05-17",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-05-18",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-05-19",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-05-20",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-05-21",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-05-22",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-05-23",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-05-24",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-05-25",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-05-26",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-05-27",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-05-28",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-05-29",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-05-30",
+    "rain": 0.0,
+    "gust": 7.6
+   },
+   {
+    "date": "2025-05-31",
+    "rain": 0.0,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-06-01",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-06-02",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-06-03",
+    "rain": 0.3,
+    "gust": 8.1
+   },
+   {
+    "date": "2025-06-04",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-06-05",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-06-06",
+    "rain": 0.0,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-06-07",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-06-08",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-06-09",
+    "rain": 0.0,
+    "gust": 4.0
+   },
+   {
+    "date": "2025-06-10",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-06-11",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-06-12",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-06-13",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-06-14",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-06-15",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-06-16",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-06-17",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-06-18",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-06-19",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-06-20",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-06-21",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-06-22",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-06-23",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-06-24",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-06-25",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-06-26",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-06-27",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-06-28",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-06-29",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-06-30",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-07-01",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-07-02",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-07-03",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-07-04",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-07-05",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-07-06",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-07-07",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-07-08",
+    "rain": 0.0,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-07-09",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-07-10",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-07-11",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-07-12",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-07-13",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-07-14",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-07-15",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-07-16",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-07-17",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-07-18",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-07-19",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-07-20",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-07-21",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-07-22",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-07-23",
+    "rain": 0.0,
+    "gust": 7.6
+   },
+   {
+    "date": "2025-07-24",
+    "rain": 0.0,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-07-25",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-07-26",
+    "rain": 0.0,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-07-27",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-07-28",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-07-29",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-07-30",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-07-31",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-08-01",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-08-02",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-08-03",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-08-04",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-08-05",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-08-06",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-08-07",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-08-08",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-08-09",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-08-10",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-08-11",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-08-12",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-08-13",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-08-14",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-08-15",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-08-16",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-08-17",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-08-18",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-08-19",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-08-20",
+    "rain": 0.0,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-08-21",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-08-22",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-08-23",
+    "rain": 0.0,
+    "gust": 8.9
+   },
+   {
+    "date": "2025-08-24",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-08-25",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-08-26",
+    "rain": 0.0,
+    "gust": 4.5
+   },
+   {
+    "date": "2025-08-27",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-08-28",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-08-29",
+    "rain": 0.0,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-08-30",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-08-31",
+    "rain": 0.0,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-09-01",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-09-02",
+    "rain": 0.0,
+    "gust": 7.6
+   },
+   {
+    "date": "2025-09-03",
+    "rain": 0.0,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-09-04",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-09-05",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-09-06",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-09-07",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-09-08",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-09-09",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-09-10",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-09-11",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-09-12",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-09-13",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-09-14",
+    "rain": 0.0,
+    "gust": 4.5
+   },
+   {
+    "date": "2025-09-15",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-09-16",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-09-17",
+    "rain": 0.0,
+    "gust": 8.0
+   },
+   {
+    "date": "2025-09-18",
+    "rain": 0.8,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-09-19",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-09-20",
+    "rain": 0.0,
+    "gust": 7.6
+   },
+   {
+    "date": "2025-09-21",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-09-22",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-09-23",
+    "rain": 0.0,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-09-24",
+    "rain": 0.0,
+    "gust": 7.6
+   },
+   {
+    "date": "2025-09-25",
+    "rain": 0.0,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-09-26",
+    "rain": 0.0,
+    "gust": 4.5
+   },
+   {
+    "date": "2025-09-27",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-09-28",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-09-29",
+    "rain": 0.0,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-09-30",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-10-01",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-10-02",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-10-03",
+    "rain": 0.0,
+    "gust": 8.0
+   },
+   {
+    "date": "2025-10-04",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-10-05",
+    "rain": 0.0,
+    "gust": 4.5
+   },
+   {
+    "date": "2025-10-06",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-10-07",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-10-08",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-10-09",
+    "rain": 0.0,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-10-10",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-10-11",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-10-12",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-10-13",
+    "rain": 0.0,
+    "gust": 8.9
+   },
+   {
+    "date": "2025-10-14",
+    "rain": 23.4,
+    "gust": 8.9
+   },
+   {
+    "date": "2025-10-15",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-10-16",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-10-17",
+    "rain": 0.0,
+    "gust": 6.7
+   },
+   {
+    "date": "2025-10-18",
+    "rain": 0.0,
+    "gust": 5.8
+   },
+   {
+    "date": "2025-10-19",
+    "rain": 0.0,
+    "gust": 4.5
+   },
+   {
+    "date": "2025-10-20",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-10-21",
+    "rain": 0.0,
+    "gust": 8.0
+   },
+   {
+    "date": "2025-10-22",
+    "rain": 0.0,
+    "gust": 7.2
+   },
+   {
+    "date": "2025-10-23",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-10-24",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-10-25",
+    "rain": 0.0,
+    "gust": 5.4
+   },
+   {
+    "date": "2025-10-26",
+    "rain": 0.0,
+    "gust": 4.5
+   },
+   {
+    "date": "2025-10-27",
+    "rain": 0.0,
+    "gust": 4.5
+   },
+   {
+    "date": "2025-10-28",
+    "rain": 0.0,
+    "gust": 4.0
+   },
+   {
+    "date": "2025-10-29",
+    "rain": 0.0,
+    "gust": 6.3
+   },
+   {
+    "date": "2025-10-30",
+    "rain": 0.0,
+    "gust": 3.6
+   },
+   {
+    "date": "2025-10-31",
+    "rain": 0.0,
+    "gust": 4.0
+   }
+  ]
+ },
+ "alert_source_url": "https://mesonet.agron.iastate.edu/vtec/"
+}

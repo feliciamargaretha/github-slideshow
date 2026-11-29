@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { Candidate, CandidateFile, Capture, Decision, Review } from './types'
 import { ShapeIcon } from './Overlay'
 import { decisionLabel } from './ChangeList'
@@ -15,9 +16,10 @@ interface Props {
   onShowCapture: (id: string) => void
   onThroughTime: () => void
   onSelectChange: (id: string) => void
+  context?: ReactNode
 }
 
-export default function ReviewPanel({ change, capById, cands, review, onChange, onClose, onShowCapture, onThroughTime, onSelectChange }: Props) {
+export default function ReviewPanel({ change, capById, cands, review, onChange, onClose, onShowCapture, onThroughTime, onSelectChange, context }: Props) {
   const b = capById[change.before], a = capById[change.after]
   const group = cands.groups.find(g => g.id === change.group)
   const place = placeOf(change, cands)
@@ -89,6 +91,8 @@ export default function ReviewPanel({ change, capById, cands, review, onChange, 
           <ul className="rel-list">{samePlace.map(relItem)}</ul>
         </section>
       )}
+
+      {context}
 
       <section>
         <h3>Check other sources for this window</h3>

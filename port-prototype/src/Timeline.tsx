@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Candidate, CandidateFile, Capture, Excluded, Review } from './types'
+import type { ContextVersion, TrackEvent } from './context'
 import { ShapeIcon } from './Overlay'
 import { daysBetween, fmtDate, FIRST_WITH, geometryText, LAST_WITHOUT, monthName, placeOf, toDate } from './util'
 
@@ -12,11 +13,12 @@ interface Props {
   cands: CandidateFile
   reviews: Record<string, Review>
   onSelectChange: (id: string) => void
+  context?: { version: ContextVersion; switcher?: React.ReactNode; events: TrackEvent[]; onAdd?: () => void }
 }
 
 const GAP_DAYS = 30
 
-export default function Timeline({ captures, excluded, selectedId, onSelect, change, cands, reviews, onSelectChange }: Props) {
+export default function Timeline({ captures, excluded, selectedId, onSelect, change, cands, reviews, onSelectChange, context }: Props) {
   const first = toDate(captures[0].date)
   const last = toDate(captures[captures.length - 1].date)
   const start = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), 1))
@@ -103,12 +105,14 @@ export default function Timeline({ captures, excluded, selectedId, onSelect, cha
           Showing <strong>{selected ? fmtDate(selected.date) : ''}</strong>
           {selected && <span className="muted"> · {geometryText(selected)}{!selected.matched_geometry && <span className="tag tag-warn"><span aria-hidden="true">◇ </span>Different viewing geometry</span>}</span>}
         </p>
+        {context?.switcher}
       </div>
       <div className="tl-body">
         <div className="tl-rowlabels" aria-hidden="true">
           <span className="rl-changes">Changes found</span>
           <span className="rl-matched">Matched</span>
           <span className="rl-other">Different geometry</span>
+          {context && <span className="rl-context">{context.version === 'automatic' ? 'Weather alerts' : 'Context'}</span>}
         </div>
         <div className="tl-track" ref={trackRef}>
           {months.map(m => (
@@ -156,6 +160,23 @@ export default function Timeline({ captures, excluded, selectedId, onSelect, cha
             <div className="tl-line" />
             {lanes(other).map(mark)}
           </div>
+          {context && (
+            <div className={`tl-row tl-row-context v-${context.version}`}>
+              <div className="tl-line" />
+              {context.version === 'automatic' && <p className="sr-only">{context.events.length} weather alerts drawn here. The review panel lists the ones in a selected change's window.</p>}
+              {context.events.map(ev => {
+                const l = pct(ev.start), r = pct(ev.end) + (100 / ((end.getTime() - start.getTime()) / 86400000))
+                const common = { className: `tl-ctx o-${ev.origin}`, style: { left: `${l}%`, width: `${Math.max(0.35, r - l)}%` }, title: `${ev.label}, ${fmtDate(ev.start)}${ev.end !== ev.start ? ' to ' + fmtDate(ev.end) : ''}. Source: ${ev.source}` }
+                return context.version === 'automatic'
+                  ? <span key={ev.id} {...common} aria-hidden="true" />
+                  : <span key={ev.id} {...common} role="img" aria-label={common.title} tabIndex={0} />
+              })}
+              {context.version !== 'automatic' && context.events.length === 0 && (
+                <span className="tl-ctx-empty">{context.version === 'suggested' ? 'Nothing added yet. Open a change to see suggestions.' : 'No events yet.'}</span>
+              )}
+              {context.onAdd && <button type="button" className="tl-ctx-add" onClick={context.onAdd}>+ Add event</button>}
+            </div>
+          )}
         </div>
       </div>
       <ul className="tl-legend" aria-label="Timeline legend">
@@ -164,6 +185,7 @@ export default function Timeline({ captures, excluded, selectedId, onSelect, cha
         <li><span className="lg lg-excluded" aria-hidden="true">✕</span>Excluded ({excluded.length})</li>
         <li><span className="lg lg-gap" aria-hidden="true" />Gap over {GAP_DAYS} days</li>
         {change && <li><span className="lg lg-window" aria-hidden="true" />Window of {change.id}</li>}
+        {context && <li><span className={`lg lg-ctx o-${context.version === 'automatic' ? 'feed' : context.version === 'suggested' ? 'accepted' : 'analyst'}`} aria-hidden="true" />{context.version === 'automatic' ? `Weather alert (${context.events.length}), from the National Weather Service` : context.version === 'suggested' ? 'Weather alert you added' : 'Event you added, with source'}. Not linked to changes.</li>}
         <li className="lg-note">Changes found sit in the gap between the two matched images they fall in. Longer gaps can hold more changes. Outlined shapes are marked unsure. Rejected changes are left out.</li>
       </ul>
     </section>

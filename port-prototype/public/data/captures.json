@@ -1,0 +1,500 @@
+{
+ "port": "Port of Long Beach and Port of Los Angeles, California, United States",
+ "sensor": "Umbra spotlight SAR, X band, VV polarisation",
+ "product": "GEC (geocoded, ellipsoid corrected)",
+ "accessed": "2026-11-29",
+ "reference_date": "2025-01-09",
+ "grid": {
+  "crs": "EPSG:32611",
+  "pixel_m": 1.25,
+  "width": 3912,
+  "height": 3912,
+  "origin_x": 383090.0,
+  "origin_y": 3737090.0
+ },
+ "processing": {
+  "overview_level": 1,
+  "source_pixel_m": "about 0.2",
+  "read_pixel_m": "about 0.8",
+  "alignment": "whole image shift search against the reference capture",
+  "brightness": "land median matched to reference, then one fixed stretch and gamma 0.6 for all, then a 5 by 5 Lee speckle filter"
+ },
+ "attribution": "Umbra Synthetic Aperture Radar (SAR) Open Data was accessed on 2026-11-29 from https://registry.opendata.aws/umbra-open-data.",
+ "licence": "CC BY 4.0",
+ "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+ "producer": "Umbra Lab, Inc.",
+ "excluded": [
+  {
+   "date": "2025-03-23",
+   "datetime": "2025-03-23T18:39:32.800000Z",
+   "reason": "Image content does not match the stated location. It shows an inland area instead of the harbour, so it cannot be compared.",
+   "source_url": "https://umbra-open-data-catalog.s3.amazonaws.com/sar-data/tasks/Port%20of%20Long%20Beach%2C%20California%2C%20United%20States/a16dac49-b17e-4b25-b362-4cf30e971898/2025-03-23-18-39-27_UMBRA-10/2025-03-23-18-39-27_UMBRA-10_GEC.tif",
+   "matched_geometry": true,
+   "incidence": 38.0,
+   "azimuth": 80.0,
+   "orbit": "descending",
+   "look": "right"
+  }
+ ],
+ "captures": [
+  {
+   "stac_key": "sar-data/tasks/Port of Long Beach, California, United States/19be299e-45be-4afb-ba08-56b44d39f210/2025-01-09-18-05-21_UMBRA-07/2025-01-09-18-05-21_UMBRA-07.stac.v2.json",
+   "gec_key": "sar-data/tasks/Port of Long Beach, California, United States/19be299e-45be-4afb-ba08-56b44d39f210/2025-01-09-18-05-21_UMBRA-07/2025-01-09-18-05-21_UMBRA-07_GEC.tif",
+   "datetime": "2025-01-09T18:05:27Z",
+   "date": "2025-01-09",
+   "platform": "Umbra-07",
+   "orbit": "descending",
+   "look": "right",
+   "incidence": 42.3,
+   "azimuth": 84.4,
+   "mode": "SPOTLIGHT",
+   "polarization": [
+    "VV"
+   ],
+   "resolution_range_m": 0.35,
+   "resolution_azimuth_m": 0.18,
+   "matched_geometry": true,
+   "shift_m": [
+    0.0,
+    -0.0
+   ],
+   "match_score": 1.0,
+   "valid_fraction": 0.98,
+   "brightness_gain": 1.0,
+   "image": "images/2025-01-09_1805.webp",
+   "source_url": "https://umbra-open-data-catalog.s3.amazonaws.com/sar-data/tasks/Port%20of%20Long%20Beach%2C%20California%2C%20United%20States/19be299e-45be-4afb-ba08-56b44d39f210/2025-01-09-18-05-21_UMBRA-07/2025-01-09-18-05-21_UMBRA-07_GEC.tif"
+  },
+  {
+   "stac_key": "sar-data/tasks/Port of Long Beach, California, United States/2619f454-5271-4a4a-ad15-a79d301e88f4/2025-02-02-17-10-07_UMBRA-05/2025-02-02-17-10-07_UMBRA-05.stac.v2.json",
+   "gec_key": "sar-data/tasks/Port of Long Beach, California, United States/2619f454-5271-4a4a-ad15-a79d301e88f4/2025-02-02-17-10-07_UMBRA-05/2025-02-02-17-10-07_UMBRA-05_GEC.tif",
+   "datetime": "2025-02-02T17:10:12.299998Z",
+   "date": "2025-02-02",
+   "platform": "Umbra-05",
+   "orbit": "descending",
+   "look": "right",
+   "incidence": 39.8,
+   "azimuth": 85.7,
+   "mode": "SPOTLIGHT",
+   "polarization": [
+    "VV"
+   ],
+   "resolution_range_m": 0.35,
+   "resolution_azimuth_m": 0.18,
+   "matched_geometry": true,
+   "shift_m": [
+    -0.38,
+    -4.75
+   ],
+   "match_score": 0.688,
+   "valid_fraction": 0.988,
+   "brightness_gain": 1.151,
+   "image": "images/2025-02-02_1710.webp",
+   "source_url": "https://umbra-open-data-catalog.s3.amazonaws.com/sar-data/tasks/Port%20of%20Long%20Beach%2C%20California%2C%20United%20States/2619f454-5271-4a4a-ad15-a79d301e88f4/2025-02-02-17-10-07_UMBRA-05/2025-02-02-17-10-07_UMBRA-05_GEC.tif"
+  },
+  {
+   "stac_key": "sar-data/tasks/Port of Long Beach, California, United States/28ae573e-3c66-4043-b5b1-bcccc2a120e1/2025-02-22-05-40-27_UMBRA-08/2025-02-22-05-40-27_UMBRA-08.stac.v2.json",
+   "gec_key": "sar-data/tasks/Port of Long Beach, California, United States/28ae573e-3c66-4043-b5b1-bcccc2a120e1/2025-02-22-05-40-27_UMBRA-08/2025-02-22-05-40-27_UMBRA-08_GEC.tif",
+   "datetime": "2025-02-22T05:40:32.400000Z",
+   "date": "2025-02-22",
+   "platform": "Umbra-08",
+   "orbit": "ascending",
+   "look": "left",
+   "incidence": 43.3,
+   "azimuth": 90.6,
+   "mode": "SPOTLIGHT",
+   "polarization": [
+    "VV"
+   ],
+   "resolution_range_m": 0.35,
+   "resolution_azimuth_m": 0.18,
+   "matched_geometry": false,
+   "shift_m": [
+    -2.75,
+    -4.63
+   ],
+   "match_score": 0.663,
+   "valid_fraction": 1.0,
+   "brightness_gain": 1.199,
+   "image": "images/2025-02-22_0540.webp",
+   "source_url": "https://umbra-open-data-catalog.s3.amazonaws.com/sar-data/tasks/Port%20of%20Long%20Beach%2C%20California%2C%20United%20States/28ae573e-3c66-4043-b5b1-bcccc2a120e1/2025-02-22-05-40-27_UMBRA-08/2025-02-22-05-40-27_UMBRA-08_GEC.tif"
+  },
+  {
+   "stac_key": "sar-data/tasks/Port of Long Beach, California, United States/0fad1b55-c3bc-46e7-ade5-18361a2cebbb/2025-03-08-04-29-50_UMBRA-05/2025-03-08-04-29-50_UMBRA-05.stac.v2.json",
+   "gec_key": "sar-data/tasks/Port of Long Beach, California, United States/0fad1b55-c3bc-46e7-ade5-18361a2cebbb/2025-03-08-04-29-50_UMBRA-05/2025-03-08-04-29-50_UMBRA-05_GEC.tif",
+   "datetime": "2025-03-08T04:29:55.400000Z",
+   "date": "2025-03-08",
+   "platform": "Umbra-05",
+   "orbit": "ascending",
+   "look": "left",
+   "incidence": 42.5,
+   "azimuth": 90.2,
+   "mode": "SPOTLIGHT",
+   "polarization": [
+    "VV"
+   ],
+   "resolution_range_m": 0.35,
+   "resolution_azimuth_m": 0.18,
+   "matched_geometry": false,
+   "shift_m": [
+    -8.25,
+    -8.63
+   ],
+   "match_score": 0.652,
+   "valid_fraction": 1.0,
+   "brightness_gain": 1.244,
+   "image": "images/2025-03-08_0429.webp",
+   "source_url": "https://umbra-open-data-catalog.s3.amazonaws.com/sar-data/tasks/Port%20of%20Long%20Beach%2C%20California%2C%20United%20States/0fad1b55-c3bc-46e7-ade5-18361a2cebbb/2025-03-08-04-29-50_UMBRA-05/2025-03-08-04-29-50_UMBRA-05_GEC.tif"
+  },
+  {
+   "stac_key": "sar-data/tasks/Port of Long Beach, California, United States/8438881e-134f-4dff-bdc7-6f08c79c4b6b/2025-05-05-18-36-47_UMBRA-10/2025-05-05-18-36-47_UMBRA-10.stac.v2.json",
+   "gec_key": "sar-data/tasks/Port of Long Beach, California, United States/8438881e-134f-4dff-bdc7-6f08c79c4b6b/2025-05-05-18-36-47_UMBRA-10/2025-05-05-18-36-47_UMBRA-10_GEC.tif",
+   "datetime": "2025-05-05T18:36:52.800001Z",
+   "date": "2025-05-05",
+   "platform": "Umbra-10",
+   "orbit": "descending",
+   "look": "right",
+   "incidence": 44.6,
+   "azimuth": 94.6,
+   "mode": "SPOTLIGHT",
+   "polarization": [
+    "VV"
+   ],
+   "resolution_range_m": 0.35,
+   "resolution_azimuth_m": 0.18,
+   "matched_geometry": true,
+   "shift_m": [
+    -4.38,
+    -2.37
+   ],
+   "match_score": 0.587,
+   "valid_fraction": 0.977,
+   "brightness_gain": 1.28,
+   "image": "images/2025-05-05_1836.webp",
+   "source_url": "https://umbra-open-data-catalog.s3.amazonaws.com/sar-data/tasks/Port%20of%20Long%20Beach%2C%20California%2C%20United%20States/8438881e-134f-4dff-bdc7-6f08c79c4b6b/2025-05-05-18-36-47_UMBRA-10/2025-05-05-18-36-47_UMBRA-10_GEC.tif"
+  },
+  {
+   "stac_key": "sar-data/tasks/Port of Long Beach, California, United States/0bf9999d-1d68-44bc-b65a-289cd4b679fa/2025-05-16-05-43-44_UMBRA-08/2025-05-16-05-43-44_UMBRA-08.stac.v2.json",
+   "gec_key": "sar-data/tasks/Port of Long Beach, California, United States/0bf9999d-1d68-44bc-b65a-289cd4b679fa/2025-05-16-05-43-44_UMBRA-08/2025-05-16-05-43-44_UMBRA-08_GEC.tif",
+   "datetime": "2025-05-16T05:43:49.200000Z",
+   "date": "2025-05-16",
+   "platform": "Umbra-08",
+   "orbit": "ascending",
+   "look": "left",
+   "incidence": 44.4,
+   "azimuth": 84.1,
+   "mode": "SPOTLIGHT",
+   "polarization": [
+    "VV"
+   ],
+   "resolution_range_m": 0.35,
+   "resolution_azimuth_m": 0.18,
+   "matched_geometry": false,
+   "shift_m": [
+    -3.25,
+    -7.88
+   ],
+   "match_score": 0.612,
+   "valid_fraction": 0.977,
+   "brightness_gain": 1.336,
+   "image": "images/2025-05-16_0543.webp",
+   "source_url": "https://umbra-open-data-catalog.s3.amazonaws.com/sar-data/tasks/Port%20of%20Long%20Beach%2C%20California%2C%20United%20States/0bf9999d-1d68-44bc-b65a-289cd4b679fa/2025-05-16-05-43-44_UMBRA-08/2025-05-16-05-43-44_UMBRA-08_GEC.tif"
+  },
+  {
+   "stac_key": "sar-data/tasks/Port of Long Beach, California, United States/57f41ddc-965d-4031-9343-1bdc69a7f003/2025-06-10-05-48-43_UMBRA-08/2025-06-10-05-48-43_UMBRA-08.stac.v2.json",
+   "gec_key": "sar-data/tasks/Port of Long Beach, California, United States/57f41ddc-965d-4031-9343-1bdc69a7f003/2025-06-10-05-48-43_UMBRA-08/2025-06-10-05-48-43_UMBRA-08_GEC.tif",
+   "datetime": "2025-06-10T05:48:48Z",
+   "date": "2025-06-10",
+   "platform": "Umbra-08",
+   "orbit": "ascending",
+   "look": "left",
+   "incidence": 39.0,
+   "azimuth": 90.4,
+   "mode": "SPOTLIGHT",
+   "polarization": [
+    "VV"
+   ],
+   "resolution_range_m": 0.35,
+   "resolution_azimuth_m": 0.18,
+   "matched_geometry": false,
+   "shift_m": [
+    -2.87,
+    -4.0
+   ],
+   "match_score": 0.627,
+   "valid_fraction": 1.0,
+   "brightness_gain": 1.313,
+   "image": "images/2025-06-10_0548.webp",
+   "source_url": "https://umbra-open-data-catalog.s3.amazonaws.com/sar-data/tasks/Port%20of%20Long%20Beach%2C%20California%2C%20United%20States/57f41ddc-965d-4031-9343-1bdc69a7f003/2025-06-10-05-48-43_UMBRA-08/2025-06-10-05-48-43_UMBRA-08_GEC.tif"
+  },
+  {
+   "stac_key": "sar-data/tasks/Port of Long Beach, California, United States/ed958543-dd33-4f95-84ec-bf281c41cfad/2025-06-25-18-41-07_UMBRA-09/2025-06-25-18-41-07_UMBRA-09.stac.v2.json",
+   "gec_key": "sar-data/tasks/Port of Long Beach, California, United States/ed958543-dd33-4f95-84ec-bf281c41cfad/2025-06-25-18-41-07_UMBRA-09/2025-06-25-18-41-07_UMBRA-09_GEC.tif",
+   "datetime": "2025-06-25T18:41:12.800000Z",
+   "date": "2025-06-25",
+   "platform": "Umbra-09",
+   "orbit": "descending",
+   "look": "right",
+   "incidence": 43.2,
+   "azimuth": 87.4,
+   "mode": "SPOTLIGHT",
+   "polarization": [
+    "VV"
+   ],
+   "resolution_range_m": 0.35,
+   "resolution_azimuth_m": 0.18,
+   "matched_geometry": true,
+   "shift_m": [
+    -2.75,
+    -0.0
+   ],
+   "match_score": 0.593,
+   "valid_fraction": 0.998,
+   "brightness_gain": 1.217,
+   "image": "images/2025-06-25_1841.webp",
+   "source_url": "https://umbra-open-data-catalog.s3.amazonaws.com/sar-data/tasks/Port%20of%20Long%20Beach%2C%20California%2C%20United%20States/ed958543-dd33-4f95-84ec-bf281c41cfad/2025-06-25-18-41-07_UMBRA-09/2025-06-25-18-41-07_UMBRA-09_GEC.tif"
+  },
+  {
+   "stac_key": "sar-data/tasks/Port of Long Beach, California, United States/b80907f6-42ae-4b2a-bafa-05ea1e7aab01/2025-07-15-17-19-15_UMBRA-05/2025-07-15-17-19-15_UMBRA-05.stac.v2.json",
+   "gec_key": "sar-data/tasks/Port of Long Beach, California, United States/b80907f6-42ae-4b2a-bafa-05ea1e7aab01/2025-07-15-17-19-15_UMBRA-05/2025-07-15-17-19-15_UMBRA-05_GEC.tif",
+   "datetime": "2025-07-15T17:19:19.900000Z",
+   "date": "2025-07-15",
+   "platform": "Umbra-05",
+   "orbit": "descending",
+   "look": "right",
+   "incidence": 42.6,
+   "azimuth": 84.9,
+   "mode": "SPOTLIGHT",
+   "polarization": [
+    "VV"
+   ],
+   "resolution_range_m": 0.35,
+   "resolution_azimuth_m": 0.18,
+   "matched_geometry": true,
+   "shift_m": [
+    -3.5,
+    -1.12
+   ],
+   "match_score": 0.676,
+   "valid_fraction": 0.983,
+   "brightness_gain": 1.064,
+   "image": "images/2025-07-15_1719.webp",
+   "source_url": "https://umbra-open-data-catalog.s3.amazonaws.com/sar-data/tasks/Port%20of%20Long%20Beach%2C%20California%2C%20United%20States/b80907f6-42ae-4b2a-bafa-05ea1e7aab01/2025-07-15-17-19-15_UMBRA-05/2025-07-15-17-19-15_UMBRA-05_GEC.tif"
+  },
+  {
+   "stac_key": "sar-data/tasks/Port of Long Beach, California, United States/8c3af01a-fc26-4609-a09c-5985291830c8/2025-08-03-17-22-24_UMBRA-05/2025-08-03-17-22-24_UMBRA-05.stac.v2.json",
+   "gec_key": "sar-data/tasks/Port of Long Beach, California, United States/8c3af01a-fc26-4609-a09c-5985291830c8/2025-08-03-17-22-24_UMBRA-05/2025-08-03-17-22-24_UMBRA-05_GEC.tif",
+   "datetime": "2025-08-03T17:22:28.799998Z",
+   "date": "2025-08-03",
+   "platform": "Umbra-05",
+   "orbit": "descending",
+   "look": "right",
+   "incidence": 40.5,
+   "azimuth": 85.2,
+   "mode": "SPOTLIGHT",
+   "polarization": [
+    "VV"
+   ],
+   "resolution_range_m": 0.35,
+   "resolution_azimuth_m": 0.18,
+   "matched_geometry": true,
+   "shift_m": [
+    2.62,
+    -0.0
+   ],
+   "match_score": 0.663,
+   "valid_fraction": 0.985,
+   "brightness_gain": 1.133,
+   "image": "images/2025-08-03_1722.webp",
+   "source_url": "https://umbra-open-data-catalog.s3.amazonaws.com/sar-data/tasks/Port%20of%20Long%20Beach%2C%20California%2C%20United%20States/8c3af01a-fc26-4609-a09c-5985291830c8/2025-08-03-17-22-24_UMBRA-05/2025-08-03-17-22-24_UMBRA-05_GEC.tif"
+  },
+  {
+   "stac_key": "sar-data/tasks/Port of Long Beach, California, United States/b3fc028c-62a9-4d89-b2df-ad7ae29248f5/2025-09-02-17-38-37_UMBRA-07/2025-09-02-17-38-37_UMBRA-07.stac.v2.json",
+   "gec_key": "sar-data/tasks/Port of Long Beach, California, United States/b3fc028c-62a9-4d89-b2df-ad7ae29248f5/2025-09-02-17-38-37_UMBRA-07/2025-09-02-17-38-37_UMBRA-07_GEC.tif",
+   "datetime": "2025-09-02T17:38:37.700000Z",
+   "date": "2025-09-02",
+   "platform": "Umbra-07",
+   "orbit": "descending",
+   "look": "right",
+   "incidence": 39.5,
+   "azimuth": 90.5,
+   "mode": "SPOTLIGHT",
+   "polarization": [
+    "VV"
+   ],
+   "resolution_range_m": 0.35,
+   "resolution_azimuth_m": 0.18,
+   "matched_geometry": true,
+   "shift_m": [
+    2.25,
+    0.87
+   ],
+   "match_score": 0.647,
+   "valid_fraction": 1.0,
+   "brightness_gain": 1.257,
+   "image": "images/2025-09-02_1738.webp",
+   "source_url": "https://umbra-open-data-catalog.s3.amazonaws.com/sar-data/tasks/Port%20of%20Long%20Beach%2C%20California%2C%20United%20States/b3fc028c-62a9-4d89-b2df-ad7ae29248f5/2025-09-02-17-38-37_UMBRA-07/2025-09-02-17-38-37_UMBRA-07_GEC.tif"
+  },
+  {
+   "stac_key": "sar-data/tasks/Port of Long Beach, California, United States/3dafa1d9-f11f-42d7-97c4-8f8b35ad288c/2025-09-10-18-47-51_UMBRA-10/2025-09-10-18-47-51_UMBRA-10.stac.v2.json",
+   "gec_key": "sar-data/tasks/Port of Long Beach, California, United States/3dafa1d9-f11f-42d7-97c4-8f8b35ad288c/2025-09-10-18-47-51_UMBRA-10/2025-09-10-18-47-51_UMBRA-10_GEC.tif",
+   "datetime": "2025-09-10T18:47:51.500000Z",
+   "date": "2025-09-10",
+   "platform": "Umbra-10",
+   "orbit": "descending",
+   "look": "right",
+   "incidence": 40.3,
+   "azimuth": 93.0,
+   "mode": "SPOTLIGHT",
+   "polarization": [
+    "VV"
+   ],
+   "resolution_range_m": 0.35,
+   "resolution_azimuth_m": 0.18,
+   "matched_geometry": true,
+   "shift_m": [
+    1.5,
+    1.25
+   ],
+   "match_score": 0.628,
+   "valid_fraction": 0.988,
+   "brightness_gain": 1.303,
+   "image": "images/2025-09-10_1847.webp",
+   "source_url": "https://umbra-open-data-catalog.s3.amazonaws.com/sar-data/tasks/Port%20of%20Long%20Beach%2C%20California%2C%20United%20States/3dafa1d9-f11f-42d7-97c4-8f8b35ad288c/2025-09-10-18-47-51_UMBRA-10/2025-09-10-18-47-51_UMBRA-10_GEC.tif"
+  },
+  {
+   "stac_key": "sar-data/tasks/Port of Long Beach, California, United States/c0f4cd51-5672-48fc-a8fe-1624c8052e1e/2025-10-05-06-09-09_UMBRA-10/2025-10-05-06-09-09_UMBRA-10.stac.v2.json",
+   "gec_key": "sar-data/tasks/Port of Long Beach, California, United States/c0f4cd51-5672-48fc-a8fe-1624c8052e1e/2025-10-05-06-09-09_UMBRA-10/2025-10-05-06-09-09_UMBRA-10_GEC.tif",
+   "datetime": "2025-10-05T06:09:09.700000Z",
+   "date": "2025-10-05",
+   "platform": "Umbra-10",
+   "orbit": "ascending",
+   "look": "left",
+   "incidence": 39.3,
+   "azimuth": 90.0,
+   "mode": "SPOTLIGHT",
+   "polarization": [
+    "VV"
+   ],
+   "resolution_range_m": 0.35,
+   "resolution_azimuth_m": 0.18,
+   "matched_geometry": false,
+   "shift_m": [
+    4.88,
+    -9.5
+   ],
+   "match_score": 0.629,
+   "valid_fraction": 1.0,
+   "brightness_gain": 1.305,
+   "image": "images/2025-10-05_0609.webp",
+   "source_url": "https://umbra-open-data-catalog.s3.amazonaws.com/sar-data/tasks/Port%20of%20Long%20Beach%2C%20California%2C%20United%20States/c0f4cd51-5672-48fc-a8fe-1624c8052e1e/2025-10-05-06-09-09_UMBRA-10/2025-10-05-06-09-09_UMBRA-10_GEC.tif"
+  },
+  {
+   "stac_key": "sar-data/tasks/Port of Long Beach, California, United States/b6878627-65cd-4705-8aaa-b08142c07423/2025-10-17-04-54-25_UMBRA-05/2025-10-17-04-54-25_UMBRA-05.stac.v2.json",
+   "gec_key": "sar-data/tasks/Port of Long Beach, California, United States/b6878627-65cd-4705-8aaa-b08142c07423/2025-10-17-04-54-25_UMBRA-05/2025-10-17-04-54-25_UMBRA-05_GEC.tif",
+   "datetime": "2025-10-17T04:54:25.500000Z",
+   "date": "2025-10-17",
+   "platform": "Umbra-05",
+   "orbit": "ascending",
+   "look": "left",
+   "incidence": 43.6,
+   "azimuth": 91.3,
+   "mode": "SPOTLIGHT",
+   "polarization": [
+    "VV"
+   ],
+   "resolution_range_m": 0.35,
+   "resolution_azimuth_m": 0.18,
+   "matched_geometry": false,
+   "shift_m": [
+    -9.88,
+    34.0
+   ],
+   "match_score": 0.636,
+   "valid_fraction": 0.997,
+   "brightness_gain": 1.202,
+   "image": "images/2025-10-17_0454.webp",
+   "source_url": "https://umbra-open-data-catalog.s3.amazonaws.com/sar-data/tasks/Port%20of%20Long%20Beach%2C%20California%2C%20United%20States/b6878627-65cd-4705-8aaa-b08142c07423/2025-10-17-04-54-25_UMBRA-05/2025-10-17-04-54-25_UMBRA-05_GEC.tif"
+  },
+  {
+   "stac_key": "sar-data/tasks/Port of Long Beach, California, United States/73fb83b9-ac9f-4cbc-8f49-77d9ea13dfc3/2025-10-21-18-45-08_UMBRA-08/2025-10-21-18-45-08_UMBRA-08.stac.v2.json",
+   "gec_key": "sar-data/tasks/Port of Long Beach, California, United States/73fb83b9-ac9f-4cbc-8f49-77d9ea13dfc3/2025-10-21-18-45-08_UMBRA-08/2025-10-21-18-45-08_UMBRA-08_GEC.tif",
+   "datetime": "2025-10-21T18:45:08.100000Z",
+   "date": "2025-10-21",
+   "platform": "Umbra-08",
+   "orbit": "descending",
+   "look": "right",
+   "incidence": 36.1,
+   "azimuth": 92.5,
+   "mode": "SPOTLIGHT",
+   "polarization": [
+    "VV"
+   ],
+   "resolution_range_m": 0.35,
+   "resolution_azimuth_m": 0.18,
+   "matched_geometry": true,
+   "shift_m": [
+    -2.5,
+    0.13
+   ],
+   "match_score": 0.632,
+   "valid_fraction": 0.991,
+   "brightness_gain": 1.164,
+   "image": "images/2025-10-21_1845.webp",
+   "source_url": "https://umbra-open-data-catalog.s3.amazonaws.com/sar-data/tasks/Port%20of%20Long%20Beach%2C%20California%2C%20United%20States/73fb83b9-ac9f-4cbc-8f49-77d9ea13dfc3/2025-10-21-18-45-08_UMBRA-08/2025-10-21-18-45-08_UMBRA-08_GEC.tif"
+  },
+  {
+   "stac_key": "sar-data/tasks/Port of Long Beach, California, United States/54732750-4c31-406f-bc24-c13fe9e100c8/2025-10-23-18-41-37_UMBRA-08/2025-10-23-18-41-37_UMBRA-08.stac.v2.json",
+   "gec_key": "sar-data/tasks/Port of Long Beach, California, United States/54732750-4c31-406f-bc24-c13fe9e100c8/2025-10-23-18-41-37_UMBRA-08/2025-10-23-18-41-37_UMBRA-08_GEC.tif",
+   "datetime": "2025-10-23T18:41:37.600000Z",
+   "date": "2025-10-23",
+   "platform": "Umbra-08",
+   "orbit": "descending",
+   "look": "right",
+   "incidence": 44.5,
+   "azimuth": 89.0,
+   "mode": "SPOTLIGHT",
+   "polarization": [
+    "VV"
+   ],
+   "resolution_range_m": 0.35,
+   "resolution_azimuth_m": 0.18,
+   "matched_geometry": true,
+   "shift_m": [
+    0.5,
+    0.13
+   ],
+   "match_score": 0.654,
+   "valid_fraction": 1.0,
+   "brightness_gain": 1.134,
+   "image": "images/2025-10-23_1841.webp",
+   "source_url": "https://umbra-open-data-catalog.s3.amazonaws.com/sar-data/tasks/Port%20of%20Long%20Beach%2C%20California%2C%20United%20States/54732750-4c31-406f-bc24-c13fe9e100c8/2025-10-23-18-41-37_UMBRA-08/2025-10-23-18-41-37_UMBRA-08_GEC.tif"
+  },
+  {
+   "stac_key": "sar-data/tasks/Port of Long Beach, California, United States/1eea368f-bd4c-46af-93f4-62dd680ca90f/2025-10-29-04-58-12_UMBRA-05/2025-10-29-04-58-12_UMBRA-05.stac.v2.json",
+   "gec_key": "sar-data/tasks/Port of Long Beach, California, United States/1eea368f-bd4c-46af-93f4-62dd680ca90f/2025-10-29-04-58-12_UMBRA-05/2025-10-29-04-58-12_UMBRA-05_GEC.tif",
+   "datetime": "2025-10-29T04:58:12.200000Z",
+   "date": "2025-10-29",
+   "platform": "Umbra-05",
+   "orbit": "ascending",
+   "look": "left",
+   "incidence": 43.5,
+   "azimuth": 91.2,
+   "mode": "SPOTLIGHT",
+   "polarization": [
+    "VV"
+   ],
+   "resolution_range_m": 0.35,
+   "resolution_azimuth_m": 0.18,
+   "matched_geometry": false,
+   "shift_m": [
+    -3.5,
+    -2.37
+   ],
+   "match_score": 0.629,
+   "valid_fraction": 0.998,
+   "brightness_gain": 1.139,
+   "image": "images/2025-10-29_0458.webp",
+   "source_url": "https://umbra-open-data-catalog.s3.amazonaws.com/sar-data/tasks/Port%20of%20Long%20Beach%2C%20California%2C%20United%20States/1eea368f-bd4c-46af-93f4-62dd680ca90f/2025-10-29-04-58-12_UMBRA-05/2025-10-29-04-58-12_UMBRA-05_GEC.tif"
+  }
+ ]
+}

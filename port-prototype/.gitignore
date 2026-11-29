@@ -1,0 +1,6 @@
+node_modules
+dist
+# Downsampled copies of the original radar files. Originals stay in the Umbra bucket.
+data/raw/
+data/samples/
+*.local

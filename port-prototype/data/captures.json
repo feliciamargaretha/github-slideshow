@@ -1,0 +1,27 @@
+{
+ "port": "Port of Long Beach and Port of Los Angeles, California, United States",
+ "source_task_folder": "sar-data/tasks/Port of Long Beach, California, United States/",
+ "bucket": "https://umbra-open-data-catalog.s3.amazonaws.com/",
+ "reference_date": "2025-01-09",
+ "matched_geometry": {
+  "orbit": "descending",
+  "look": "right",
+  "incidence_min": 35,
+  "incidence_max": 46,
+  "azimuth_min": 78,
+  "azimuth_max": 97
+ },
+ "include_other_geometry": {
+  "orbit": "ascending",
+  "look": "left",
+  "incidence_min": 38,
+  "incidence_max": 46,
+  "azimuth_min": 80,
+  "azimuth_max": 97
+ },
+ "period_start": "2025-01-01",
+ "period_end": "2025-10-31",
+ "exclude": {
+  "2025-03-23": "Image content does not match the stated location. It shows an inland area instead of the harbour, so it cannot be compared."
+ }
+}

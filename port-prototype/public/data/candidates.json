@@ -1,0 +1,71 @@
+{
+  "status": "Manually prepared example, not verified",
+  "prepared_by": "Prepared by eye from the processed images. No automated detection was used. Waiting for your approval.",
+  "how_to_edit": "Edit this file to add, remove or change candidates. Boxes are in image pixels on the 3912 by 3912 grid, 1.25 m per pixel. Capture ids match public/data/captures.json.",
+  "analysis_area": {
+    "label": "Analysis area",
+    "description": "West and central harbour, inspected by eye. The east terminal, the city to the north and the outer water to the south east were not inspected.",
+    "polygon": [[200, 950], [2650, 950], [2650, 2450], [2350, 3950], [200, 3950]]
+  },
+  "suggested_first": {
+    "id": "C1",
+    "reason": "It is the most persistent change in this set. The object is in the same place in five matched images in a row (25 Jun to 10 Sep) and absent from every matched image before that."
+  },
+  "groups": [
+    {"id": "objects", "label": "Object appeared or left", "shape": "circle"},
+    {"id": "quay", "label": "Objects alongside quay", "shape": "square"},
+    {"id": "yard", "label": "Storage yard surface", "shape": "diamond"}
+  ],
+  "candidates": [
+    {
+      "id": "C1", "group": "objects",
+      "title": "Large object appeared beside the causeway",
+      "object_label": "Unclassified object",
+      "box": [1470, 1975, 1580, 2120],
+      "seen": "A large rectangular bright object with a regular grid pattern sits in the water beside the causeway. It is roughly 90 m by 150 m, measured by eye. A much smaller bright object was at almost the same spot from January to May.",
+      "before": "2025-05-05T1836", "after": "2025-06-25T1841",
+      "window_note": "An image from 10 Jun with a different viewing geometry shows nothing here, which suggests the object arrived after 10 Jun. Treat that with care because the viewing angle differs.",
+      "visible_in": ["2025-06-25T1841", "2025-07-15T1719", "2025-08-03T1722", "2025-09-02T1738", "2025-09-10T1847", "2025-10-05T0609"]
+    },
+    {
+      "id": "C2", "group": "objects",
+      "title": "Large object no longer beside the causeway",
+      "object_label": "Unclassified object",
+      "box": [1470, 1975, 1580, 2120],
+      "seen": "The large grid patterned object seen from 25 Jun is gone. A small bright object is back at almost the same spot.",
+      "before": "2025-09-10T1847", "after": "2025-10-21T1845",
+      "window_note": "Images with a different viewing geometry still show the object on 5 Oct and not on 17 Oct, which suggests it left between those dates.",
+      "visible_in": ["2025-10-17T0454", "2025-10-21T1845", "2025-10-23T1841", "2025-10-29T0458"]
+    },
+    {
+      "id": "Q1", "group": "quay",
+      "title": "Long bright shape missing from central north quay",
+      "object_label": "Unclassified object",
+      "box": [1650, 1170, 2150, 1420],
+      "seen": "On 2 Sep a long bright shape lies along the central section of the north quay. On 10 Sep this section shows crane like shapes but no long bright shape. A similar shape is back on 21 Oct, partly in a different position.",
+      "before": "2025-09-02T1738", "after": "2025-09-10T1847",
+      "window_note": "Objects at a quay normally come and go. One image without the shape does not show a disruption.",
+      "visible_in": ["2025-09-10T1847"]
+    },
+    {
+      "id": "S1", "group": "yard",
+      "title": "Storage blocks look less filled, west of south yard",
+      "object_label": "",
+      "box": [850, 3430, 1200, 3660],
+      "seen": "Several storage blocks show patchy, lower brightness with dark gaps. On 9 Jan the same blocks look evenly bright. Bright texture here usually comes from stacked objects, but the images cannot confirm what they are.",
+      "before": "2025-01-09T1805", "after": "2025-02-02T1710",
+      "window_note": "The blocks look full again on 5 May. Nothing is known about what happened in between.",
+      "visible_in": ["2025-02-02T1710"]
+    },
+    {
+      "id": "S2", "group": "yard",
+      "title": "Storage blocks look less filled again, west of south yard",
+      "object_label": "",
+      "box": [850, 3430, 1200, 3660],
+      "seen": "The same blocks show patchy, lower brightness again. Two days later, on 23 Oct, they look partly filled.",
+      "before": "2025-09-10T1847", "after": "2025-10-21T1845",
+      "window_note": "The before and after images are 41 days apart, so the blocks may have emptied and filled more than once.",
+      "visible_in": ["2025-10-21T1845"]
+    }
+  ]
+}

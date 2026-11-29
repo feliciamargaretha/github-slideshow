@@ -5,6 +5,7 @@ import Viewer, { IMG_SIZE, viewForBox } from './Viewer'
 import Overlay, { ShapeIcon } from './Overlay'
 import Timeline from './Timeline'
 import Report from './Report'
+import Strip from './Strip'
 
 const STORE_KEY = 'port-review-decisions-v1'
 const CAUSES = ['Unknown', 'Normal port operations', 'Construction or works', 'Weather or sea state', 'Equipment or vessel problem', 'Other, see note']
@@ -38,7 +39,7 @@ function Workspace({ meta, cands }: { meta: CaptureFile; cands: CandidateFile })
   const capById = useMemo(() => Object.fromEntries(caps.map(c => [c.id, c])), [caps])
   const [captureSel, setCaptureSel] = useState(caps.find(c => c.matched_geometry)?.id ?? caps[0].id)
   const [changeSel, setChangeSel] = useState<string | undefined>()
-  const [mode, setMode] = useState<'single' | 'compare'>('single')
+  const [mode, setMode] = useState<'single' | 'compare' | 'strip'>('single')
   const [compareMode, setCompareMode] = useState<'side' | 'swipe'>('side')
   const [swipe, setSwipe] = useState(50)
   const [view, setView] = useState<View>(FULL)
@@ -62,7 +63,7 @@ function Workspace({ meta, cands }: { meta: CaptureFile; cands: CandidateFile })
     setView(viewForBox(c.box))
   }, [cands])
 
-  const closeChange = () => { setChangeSel(undefined); setMode('single') }
+  const closeChange = () => { setChangeSel(undefined); if (mode === 'compare') setMode('single') }
   const review = (id: string): Review => reviews[id] ?? { cause: 'Unknown', note: '' }
   const updateReview = (id: string, patch: Partial<Review>) => setReviews(r => ({ ...r, [id]: { ...review(id), ...patch } }))
 
@@ -111,6 +112,7 @@ function Workspace({ meta, cands }: { meta: CaptureFile; cands: CandidateFile })
             <button type="button" aria-pressed={mode === 'single'} onClick={() => setMode('single')}>Single image</button>
             <button type="button" aria-pressed={mode === 'compare'} disabled={!change} onClick={() => setMode('compare')}
               title={change ? undefined : 'Select a candidate change first'}>Before and after</button>
+            <button type="button" aria-pressed={mode === 'strip'} onClick={() => setMode('strip')}>Through time</button>
           </div>
           {mode === 'compare' && change && (
             <div className="seg" role="group" aria-label="Comparison mode">
@@ -118,11 +120,14 @@ function Workspace({ meta, cands }: { meta: CaptureFile; cands: CandidateFile })
               <button type="button" aria-pressed={compareMode === 'swipe'} onClick={() => setCompareMode('swipe')}>Swipe</button>
             </div>
           )}
-          <p className="stage-hint muted">Drag to pan. Scroll or use + and − to zoom.</p>
+          <p className="stage-hint muted">{mode === 'strip' ? 'Select an image to open it.' : 'Drag to pan. Scroll or use + and − to zoom.'}</p>
         </div>
 
         <div className="stage">
-          {mode === 'single' || !change ? (
+          {mode === 'strip' ? (
+            <Strip captures={caps} excluded={meta.excluded} view={view} pixelM={meta.grid.pixel_m} change={change}
+              selectedId={captureSel} onOpen={id => { setCaptureSel(id); setMode('single') }} />
+          ) : mode === 'single' || !change ? (
             <Viewer
               layers={[{ src: capture.image }]}
               alt={`Radar image from ${fmtDate(capture.date)}`}

@@ -13,7 +13,7 @@
    COLOUR monochrome: white card on pale grey ground, near-black ink, two greys; night inverts
    TYPE Space Grotesk for the title, Inter for text
    LAYOUT title and tabs on one row, full-width chart, legend footer; tabs drop under the title below 600px */
-:root{color-scheme:light dark;--bg:light-dark(#eeeeee,#050505);--card:light-dark(#ffffff,#121212);--ink:light-dark(#0b0b0b,#f2f2f2);--muted:light-dark(#6e6e6e,#9a9a9a);--line:light-dark(#e4e4e4,#262626);--soft:light-dark(#f4f4f4,#1b1b1b);--tile:light-dark(#707070,#929292);--hi:light-dark(#ff6a00,#ff8a3d);--k0:light-dark(#ff6a00,#ff8a3d);--k1:light-dark(#0072b2,#56b4e9);--k2:light-dark(#009e73,#2ec4a0)}
+:root{color-scheme:light dark;--bg:light-dark(#eeeeee,#050505);--card:light-dark(#ffffff,#121212);--ink:light-dark(#0b0b0b,#f2f2f2);--muted:light-dark(#6e6e6e,#9a9a9a);--line:light-dark(#e4e4e4,#262626);--soft:light-dark(#f4f4f4,#1b1b1b);--tile:light-dark(#707070,#929292);--hi:light-dark(#000000,#ffffff);--k0:light-dark(#ff5f00,#ff7a1f);--k1:light-dark(#2b62ff,#4f86ff);--k2:light-dark(#00c08a,#14dca0)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -44,7 +44,7 @@ h1{font:700 clamp(26px,3.2vw,34px)/1.05 "Space Grotesk",Inter,sans-serif;letter-
 .legend span{display:inline-flex;gap:8px;align-items:center}
 .legend .end{margin-left:auto}
 .sw{width:10px;height:10px;background:var(--tile)}
-/* categories: hidden in grey until the light falls on a bar; then orange, blue and bluish green (colour-blind safe set) */
+/* categories: hidden in grey until the light falls on a bar; then vivid orange, electric blue and bright green, equally saturated */
 .k0{background:var(--k0)}
 .k1{background:var(--k1)}
 .k2{background:var(--k2)}
@@ -317,9 +317,9 @@ function draw() {
 
   const h0 = hover >= 0 && !empty ? hover * slot : -1;
   if (h0 >= 0) {
-    // A beam of light falling from the top: strong at the top edge, fading out toward the baseline.
+    // A neutral beam of light falling from the top (no hue, so it never competes with the category colours).
     const lg = ctx.createLinearGradient(0, T, 0, B), rgb = hi.match(/[\d.]+/g).slice(0, 3).join(',');
-    lg.addColorStop(0, `rgba(${rgb},.42)`); lg.addColorStop(.55, `rgba(${rgb},.12)`); lg.addColorStop(1, `rgba(${rgb},0)`);
+    lg.addColorStop(0, `rgba(${rgb},.11)`); lg.addColorStop(.55, `rgba(${rgb},.04)`); lg.addColorStop(1, `rgba(${rgb},0)`);
     ctx.fillStyle = lg; ctx.fillRect(colX(h0) - 4, T, bw * cs - 2 + 8, B - T);
   }
 

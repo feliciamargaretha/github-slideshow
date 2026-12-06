@@ -162,7 +162,7 @@ function transition(intro) {
     const old = byCol[c].sort((a, b) => b.y - a.y); // bottom first
     const lagC = barOf(c) * .012 + jit[barOf(c)];
     const drop = Math.max(0, old.length - n), rise = Math.max(0, n - old.length);
-    const dur = Math.min(.9, .38 + rise * cs / 700);
+    const gapT = Math.min(.035, .65 / Math.max(1, rise)); // time between drops in one tile column
     // Shrinking: the bottom squares sink through the baseline and turn to dust; the rest slide down after them.
     old.forEach((p, k) => {
       const lag = lagC + rnd() * .05;
@@ -174,14 +174,13 @@ function transition(intro) {
         if (Math.abs(ty - p.y) < .5) { p.y = ty; p.mode = 'rest'; }
         else if (ty > p.y) { p.mode = 'fall'; p.vy = 0; p.wait = lag; }
         else { p.mode = 'lift'; p.y0 = p.y; p.k = 0; p.dur = .4; p.wait = lag; }
-        if (rise) { p.ty = rowY(k + rise); p.mode = 'lift'; p.y0 = p.y; p.k = 0; p.dur = dur; p.wait = lagC; }
       }
       next.push(p);
     });
-    // Growing: new squares rise out of the baseline and push the existing bar up with them.
-    for (let j = 0; j < rise; j++) {
-      const ty = rowY(j), y0 = ty + rise * cs;
-      next.push({c, ty, y: y0, y0, k: 0, dur, vy: 0, mode: 'lift', wait: intro ? barOf(c) * .025 : lagC});
+    // Growing: new tiles drop one by one from above the chart and land on top of the bar, lowest first.
+    for (let k = old.length; k < n; k++) {
+      next.push({c, ty: rowY(k), y: T - cs * 2 - rnd() * cs * 3, vy: 0, mode: 'fall', drop: 1,
+        wait: (intro ? barOf(c) * .02 : lagC) + (k - old.length) * gapT + rnd() * .012});
     }
   });
   P = next;
@@ -209,7 +208,11 @@ function step(now) {
     if (p.mode === 'fall') {
       p.vy += G * dt; p.y += p.vy * dt;
       if (p.ty === null) { if (p.y >= B) dissolve(p); }
-      else if (p.y >= p.ty) { p.y = p.ty; p.mode = 'rest'; }
+      else if (p.y >= p.ty) {
+        p.y = p.ty;
+        if (p.drop === 1 && p.vy > 300) { p.drop = 2; p.vy *= -.14; } // small bounce as it lands
+        else { p.mode = 'rest'; p.drop = 0; }
+      }
     } else {
       p.k = Math.min(1, p.k + dt / p.dur);
       p.y = p.y0 + (p.ty - p.y0) * (1 - (1 - p.k) ** 3);
@@ -268,8 +271,9 @@ function draw() {
     ctx.fillStyle = lg; ctx.fillRect(colX(h0) - 4, T, bw * cs - 2 + 8, B - T);
   }
 
-  ctx.save(); ctx.beginPath(); ctx.rect(x0 - 1, 0, cols * cs + 2, B); ctx.clip();
+  ctx.save(); ctx.beginPath(); ctx.rect(x0 - 1, T - 2, cols * cs + 2, B - T + 2); ctx.clip();
   for (const p of P) {
+    if (p.drop && p.wait > 0) continue; // queued tiles stay hidden until they start to fall
     ctx.globalAlpha = p.a ?? 1;
     ctx.fillStyle = p.c >= h0 && p.c < h0 + bw && h0 >= 0 ? hi : tile;
     ctx.fillRect(colX(p.c), Math.round(p.y), sz, sz);

@@ -13,7 +13,7 @@
    COLOUR monochrome: white card on pale grey ground, near-black ink, two greys; night inverts
    TYPE Space Grotesk for the title, Inter for text
    LAYOUT title and tabs on one row, full-width chart, legend footer; tabs drop under the title below 600px */
-:root{color-scheme:light dark;--bg:light-dark(#eeeeee,#050505);--card:light-dark(#ffffff,#121212);--ink:light-dark(#0b0b0b,#f2f2f2);--muted:light-dark(#6e6e6e,#9a9a9a);--line:light-dark(#e4e4e4,#262626);--soft:light-dark(#f4f4f4,#1b1b1b);--tile:light-dark(#707070,#929292);--hi:light-dark(#ff6a00,#ff8a3d);--k0:light-dark(#2b5cff,#5a8cff);--k1:light-dark(#e8288f,#ff4fa8);--k2:light-dark(#00b884,#1fdca2)}
+:root{color-scheme:light dark;--bg:light-dark(#eeeeee,#050505);--card:light-dark(#ffffff,#121212);--ink:light-dark(#0b0b0b,#f2f2f2);--muted:light-dark(#6e6e6e,#9a9a9a);--line:light-dark(#e4e4e4,#262626);--soft:light-dark(#f4f4f4,#1b1b1b);--tile:light-dark(#707070,#929292);--hi:light-dark(#ff6a00,#ff8a3d);--k0:var(--ink);--k1:light-dark(#8c8c8c,#7c7c7c);--k2:var(--card)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -30,9 +30,9 @@ h1{font:700 clamp(26px,3.2vw,34px)/1.05 "Space Grotesk",Inter,sans-serif;letter-
 .tab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .fig{position:relative;cursor:pointer;height:calc((clamp(280px,38vw,400px) - 42px) * 1.5 + 42px);margin-top:28px;color:var(--ink);touch-action:pan-y}
 .fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.tip{position:absolute;top:6px;pointer-events:none;background:var(--ink);color:var(--card);border-radius:6px;padding:6px 10px;font-size:13px;line-height:1.35;white-space:nowrap;opacity:0;transition:opacity .12s}
+.tip{position:absolute;top:6px;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 14px rgb(0 0 0/.08);border-radius:6px;padding:6px 10px;font-size:13px;line-height:1.35;white-space:nowrap;opacity:0;transition:opacity .12s}
 .tip b{display:block;font:600 15px "Space Grotesk",Inter,sans-serif}
-.tip .rows{display:grid;grid-template-columns:auto auto auto;gap:2px 8px;margin-top:6px;padding-top:6px;border-top:1px solid color-mix(in srgb,var(--card) 25%,transparent);align-items:center}
+.tip .rows{display:grid;grid-template-columns:auto auto auto;gap:2px 8px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line);align-items:center}
 .tip .rows i{width:9px;height:9px}
 
 .tip .rows em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
@@ -44,10 +44,11 @@ h1{font:700 clamp(26px,3.2vw,34px)/1.05 "Space Grotesk",Inter,sans-serif;letter-
 .legend span{display:inline-flex;gap:8px;align-items:center}
 .legend .end{margin-left:auto}
 .sw{width:10px;height:10px;background:var(--tile)}
-/* categories: hidden in grey until the light falls on a bar; then electric blue, hot pink and bright green (never the orange of the light) */
+/* categories: hidden in grey until the orange light falls on a bar; then black, grey, and white with an outline.
+   The light is the only colour; what it reveals stays monochrome. (Inverted in dark mode.) */
 .k0{background:var(--k0)}
 .k1{background:var(--k1)}
-.k2{background:var(--k2)}
+.k2{background:var(--k2);box-shadow:inset 0 0 0 1px var(--ink)}
 .lg{display:inline-flex;gap:8px;align-items:center;font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:6px;padding:4px 8px;margin:-5px -9px;cursor:pointer}
 .lg:hover{border-color:var(--line)}
 .lg[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
@@ -325,6 +326,7 @@ function draw() {
   }
 
   ctx.save(); ctx.beginPath(); ctx.rect(x0 - 1, T - 2, cols * cs + 2, B - T + 2); ctx.clip();
+  const box = {}; // per bar: extent of the revealed white band, for its outline
   for (const p of P) {
     if (p.drop && p.wait > 0) continue; // queued tiles stay hidden until they start to fall
     // Falling tiles are a soft streak that is nearly invisible at the top and gains tone on the way down;
@@ -338,7 +340,7 @@ function draw() {
     }
     const inSel = (sel >= 0 && p.c >= sel * slot && p.c < sel * slot + bw) || (h0 >= 0 && p.c >= h0 && p.c < h0 + bw);
     const isHov = h0 >= 0 && p.c >= h0 && p.c < h0 + bw, k = p.k ?? 0;
-    // other bars fade back when one is selected; the hovered bar shows its categories as orange tints
+    // other bars fade back when one is selected
     const base = (p.a ?? 1) * (inSel ? 1 : 1 - .72 * dimA) * (catFocus >= 0 && k !== catFocus ? .14 : 1);
     ctx.globalAlpha = base; ctx.fillStyle = tile;
     tileAt(colX(p.c), Math.round(p.y), k);
@@ -347,7 +349,17 @@ function draw() {
     let lit = 0;
     if (hb) { const top = rowY(hb - 1), span = B - top; lit = Math.max(0, Math.min(1, (rev[b] * (span + WASH) - (p.y - top)) / WASH)); }
     if (catFocus === k) lit = Math.max(lit, catRev);
-    if (lit > 0) { ctx.globalAlpha = base * lit; ctx.fillStyle = kc[k]; tileAt(colX(p.c), Math.round(p.y), k); }
+    if (lit > 0) {
+      ctx.globalAlpha = base * lit; ctx.fillStyle = kc[k]; tileAt(colX(p.c), Math.round(p.y), k);
+      if (k === 2) { const y = Math.round(p.y), e = box[b] || (box[b] = {t: y, b: y + sz, a: 0}); e.t = Math.min(e.t, y); e.b = Math.max(e.b, y + sz); e.a = Math.max(e.a, base * lit); }
+    }
+  }
+  // the white band gets a thin outline so it holds its shape against the card
+  ctx.lineWidth = 1; ctx.strokeStyle = ink;
+  for (const b in box) {
+    const e = box[b];
+    ctx.globalAlpha = e.a;
+    ctx.strokeRect(colX(b * slot) - 1.5, e.t - 1.5, bw * cs - (cs - sz) + 3, e.b - e.t + 3);
   }
   ctx.globalAlpha = 1; ctx.fillStyle = tile;
   for (const g of grains) { ctx.globalAlpha = Math.max(0, 1 - g.t / g.life); ctx.fillRect(g.x, g.y, g.s, g.s); }

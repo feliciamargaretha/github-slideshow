@@ -364,7 +364,7 @@ export function mountWorkspace(app) {
   function englishList(s) {
     const box = h('div', { class: 'explain' });
     for (const se of s.sentences) {
-      const p = h('p', { class: 'sentence', 'data-sid': se.id }, ...sentenceBody(se), askLink(s, se));
+      const p = h('p', { class: 'sentence', 'data-sid': se.id }, ...sentenceBody(se));
       if (se.lines.length) {
         const cap = h('span', { class: 'lines-cap', tabindex: '0' }, linesLabel(se.lines));
         const on = () => { p.classList.add('hot'); hoverLines(se.lines); };
@@ -373,6 +373,9 @@ export function mountWorkspace(app) {
         cap.addEventListener('focus', on); cap.addEventListener('blur', off);
         p.append(cap);
       }
+      // "Ask" comes last, so the line label sits right after the sentence with no gap
+      const ask = askLink(s, se);
+      if (ask) p.append(ask);
       box.append(p);
     }
     return box;

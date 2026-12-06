@@ -13,7 +13,7 @@
    COLOUR monochrome: white card on pale grey ground, near-black ink, two greys; night inverts
    TYPE Space Grotesk for the title, Inter for text
    LAYOUT title and tabs on one row, full-width chart, legend footer; tabs drop under the title below 600px */
-:root{color-scheme:light dark;--bg:light-dark(#eeeeee,#050505);--card:light-dark(#ffffff,#121212);--ink:light-dark(#0b0b0b,#f2f2f2);--muted:light-dark(#6e6e6e,#9a9a9a);--line:light-dark(#e4e4e4,#262626);--soft:light-dark(#f4f4f4,#1b1b1b);--tile:light-dark(#707070,#929292);--hi:light-dark(#ff6a00,#ff8a3d);--c0:light-dark(#4d4d4d,#e2e2e2);--c1:light-dark(#8f8f8f,#9c9c9c);--c2:light-dark(#c6c6c6,#5e5e5e)}
+:root{color-scheme:light dark;--bg:light-dark(#eeeeee,#050505);--card:light-dark(#ffffff,#121212);--ink:light-dark(#0b0b0b,#f2f2f2);--muted:light-dark(#6e6e6e,#9a9a9a);--line:light-dark(#e4e4e4,#262626);--soft:light-dark(#f4f4f4,#1b1b1b);--tile:light-dark(#707070,#929292);--hi:light-dark(#ff6a00,#ff8a3d);--c0:light-dark(#262626,#f0f0f0);--c1:light-dark(#5c5c5c,#b0b0b0);--c2:light-dark(#8c8c8c,#727272)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -33,7 +33,7 @@ h1{font:700 clamp(26px,3.2vw,34px)/1.05 "Space Grotesk",Inter,sans-serif;letter-
 .tip{position:absolute;top:6px;pointer-events:none;background:var(--ink);color:var(--card);border-radius:6px;padding:6px 10px;font-size:13px;line-height:1.35;white-space:nowrap;opacity:0;transition:opacity .12s}
 .tip b{display:block;font:600 15px "Space Grotesk",Inter,sans-serif}
 .tip .rows{display:grid;grid-template-columns:auto auto auto;gap:2px 8px;margin-top:6px;padding-top:6px;border-top:1px solid color-mix(in srgb,var(--card) 25%,transparent);align-items:center}
-.tip .rows i{width:8px;height:8px;outline:1px solid color-mix(in srgb,var(--card) 45%,transparent)}
+.tip .rows i{width:9px;height:9px;--sc:var(--card)}
 .tip .rows em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
 .empty{position:absolute;inset:0 0 28px 48px;display:grid;place-content:center;text-align:center;opacity:0;transition:opacity .4s;pointer-events:none;padding:16px}
 .empty.on{opacity:1;transition-delay:.9s}
@@ -43,6 +43,12 @@ h1{font:700 clamp(26px,3.2vw,34px)/1.05 "Space Grotesk",Inter,sans-serif;letter-
 .legend span{display:inline-flex;gap:8px;align-items:center}
 .legend .end{margin-left:auto}
 .sw{width:10px;height:10px;background:var(--tile)}
+/* category marks: solid squares, horizontal dashes, dots - the same shapes the tiles use */
+.k0{background:var(--sc)}
+.k1{background:repeating-linear-gradient(to bottom,transparent 0 1px,var(--sc) 1px 2.5px,transparent 2.5px 3.5px)}
+.k2{background:radial-gradient(circle,var(--sc) 0 .9px,transparent 1.1px) 0 0/3.5px 3.5px}
+.fig:focus-visible{outline:2px solid var(--ink);outline-offset:6px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sw.hi{background:var(--hi)}
 .sw.gap{background:radial-gradient(var(--muted) 1px,transparent 1.5px) 0 0/4px 4px;outline:1px solid var(--line)}
 .probe{position:absolute;width:0;height:0;overflow:hidden}
@@ -57,9 +63,12 @@ h1{font:700 clamp(26px,3.2vw,34px)/1.05 "Space Grotesk",Inter,sans-serif;letter-
     <div class="tabs" role="tablist" aria-label="Metric" id="tabs"></div>
   </header>
 
-  <div class="fig" id="fig" role="tabpanel">
+  <div class="fig" id="fig" role="tabpanel" tabindex="0" aria-describedby="figHelp">
     <canvas id="cv" role="img"></canvas>
-    <div class="tip" id="tip"></div>
+    <div class="tip" id="tip" aria-hidden="true"></div>
+    <p class="sr" id="figHelp">Use the left and right arrow keys to read each day. Press Enter to select a day.</p>
+    <p class="sr" id="live" aria-live="polite"></p>
+    <table class="sr" id="tbl"></table>
     <div class="empty" id="empty"><strong>No data yet</strong><span id="emptyTxt"></span></div>
   </div>
 
@@ -258,6 +267,13 @@ function step(now) {
 
 // ---------- drawing ----------
 const colorOf = id => getComputedStyle($(id)).color;
+// Category is shown by shape as well as tone, so it never relies on colour alone.
+function tileAt(x, y, k) {
+  const m = Math.floor(sz / 2);
+  if (k === 1) ctx.fillRect(x, y + m, sz, 1);          // dash
+  else if (k === 2) ctx.fillRect(x + m, y + m, 1, 1);  // dot
+  else ctx.fillRect(x, y, sz, sz);                     // solid
+}
 function draw() {
   const cat = ['pC0', 'pC1', 'pC2'].map(colorOf), hiA = [1, .62, .34];
   const tile = colorOf('pTile'), hi = colorOf('pHi'), ink = colorOf('pInk'), muted = colorOf('pMuted'), line = colorOf('pLine'), card = colorOf('pCard');
@@ -305,8 +321,8 @@ function draw() {
     if (p.drop && p.mode === 'fall') {
       const f = Math.max(0, Math.min(1, (p.y - p.y0) / (p.ty - p.y0))), a = .04 + .36 * f * f;
       ctx.fillStyle = cat[p.k ?? 0];
-      for (let t = 3; t >= 1; t--) { ctx.globalAlpha = a * (1 - t / 4) * .6; ctx.fillRect(colX(p.c), Math.round(p.y - t * Math.min(sz * 1.5, p.vy * .008)), sz, sz); }
-      ctx.globalAlpha = a; ctx.fillRect(colX(p.c), Math.round(p.y), sz, sz);
+      for (let t = 3; t >= 1; t--) { ctx.globalAlpha = a * (1 - t / 4) * .6; tileAt(colX(p.c), Math.round(p.y - t * Math.min(sz * 1.5, p.vy * .008)), p.k ?? 0); }
+      ctx.globalAlpha = a; tileAt(colX(p.c), Math.round(p.y), p.k ?? 0);
       continue;
     }
     const inSel = (sel >= 0 && p.c >= sel * slot && p.c < sel * slot + bw) || (h0 >= 0 && p.c >= h0 && p.c < h0 + bw);
@@ -314,7 +330,7 @@ function draw() {
     // other bars fade back when one is selected; the hovered bar shows its categories as orange tints
     ctx.globalAlpha = (p.a ?? 1) * (inSel ? 1 : 1 - .72 * dimA) * (isHov ? hiA[k] : 1);
     ctx.fillStyle = isHov ? hi : cat[k];
-    ctx.fillRect(colX(p.c), Math.round(p.y), sz, sz);
+    tileAt(colX(p.c), Math.round(p.y), k);
   }
   ctx.globalAlpha = 1; ctx.fillStyle = tile;
   for (const g of grains) { ctx.globalAlpha = Math.max(0, 1 - g.t / g.life); ctx.fillRect(g.x, g.y, g.s, g.s); }
@@ -339,10 +355,15 @@ function gapRun(a, b, muted, card) {
 function copy() {
   const v = views[cur], has = v.data.some(n => n != null);
   $('lgUnit').textContent = v.unit + ':';
-  $('lgCats').innerHTML = v.cats.map((c, k) => `<span><i class="sw" style="background:var(--c${k})"></i>${c}</span>`).reverse().join('');
+  $('lgCats').innerHTML = v.cats.map((c, k) => `<span><i class="sw k${k}" style="--sc:var(--c${k})"></i>${c}</span>`).reverse().join('');
   $('lgScale').textContent = has ? `1 square ≈ ${short(geo.max / rows)}` : '';
   $('emptyTxt').textContent = v.empty || '';
   const known = v.data.filter(n => n != null);
+  // Hidden table: the full breakdown for screen readers.
+  const t = $('tbl'); t.textContent = '';
+  t.createCaption().textContent = `${v.unit} by ${v.cats.join(', ')}`;
+  const hr = t.insertRow(); ['Day', 'Total', ...v.cats].forEach(h => { const th = document.createElement('th'); th.scope = 'col'; th.textContent = h; hr.append(th); });
+  days.forEach((d, i) => { const tr = t.insertRow(); [f1.format(d), v.data[i] == null ? 'No data' : num(v.data[i]), ...v.cats.map((_, k) => v.parts[i] ? num(v.parts[i][k]) : '')].forEach(x => tr.insertCell().textContent = x); });
   cv.setAttribute('aria-label', `${v.unit}, ${f0.format(days[0])} to ${f0.format(days[N - 1])}. ` + (known.length ? `Ranges from ${num(Math.min(...known))} to ${num(Math.max(...known))}; ${N - known.length} days without data.` : 'No data.'));
 }
 
@@ -378,7 +399,7 @@ function showTip(i) {
     // breakdown, top category first to match the stack
     const rows = document.createElement('div'); rows.className = 'rows';
     V.cats.map((c, k) => [c, k]).reverse().forEach(([c, k]) => {
-      const sw = document.createElement('i'); sw.style.background = `var(--c${k})`;
+      const sw = document.createElement('i'); sw.className = 'k' + k;
       const name = document.createElement('span'); name.textContent = c;
       const val = document.createElement('em'); val.textContent = num(V.parts[i][k]);
       rows.append(sw, name, val);
@@ -398,6 +419,25 @@ fig.addEventListener('click', e => {
   const i = barAt(e);
   sel = i < 0 || i === sel || views[cur].data.every(v => v == null) ? -1 : i;
   kick();
+});
+// Keyboard: arrows move through the days like hovering, Enter or Space selects, Escape clears.
+const say = i => {
+  const V = views[cur], v = V.data[i];
+  $('live').textContent = `${f1.format(days[i])}. ` + (v == null ? 'No data.' : `${num(v)} total. ` + V.cats.map((c, k) => `${c} ${num(V.parts[i][k])}`).join(', ') + '.') + (sel === i ? ' Selected.' : '');
+};
+fig.addEventListener('focus', () => { if (views[cur].data.every(v => v == null)) { $('live').textContent = 'No data yet.'; return; } if (hover < 0) { hover = sel >= 0 ? sel : N - 1; showTip(hover); say(hover); kick(); } });
+fig.addEventListener('blur', () => { hover = -1; if (sel >= 0) showTip(sel); else tip.style.opacity = 0; kick(); });
+fig.addEventListener('keydown', e => {
+  if (views[cur].data.every(v => v == null)) return;
+  const k = {ArrowRight: 1, ArrowLeft: -1, ArrowUp: 1, ArrowDown: -1}[e.key];
+  let i = hover < 0 ? N - 1 : hover;
+  if (k) i = Math.max(0, Math.min(N - 1, i + k));
+  else if (e.key === 'Home') i = 0;
+  else if (e.key === 'End') i = N - 1;
+  else if (e.key === 'Enter' || e.key === ' ') sel = sel === i ? -1 : i;
+  else return;
+  e.preventDefault();
+  hover = i; showTip(i); say(i); kick();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && sel >= 0) { sel = -1; if (hover < 0) tip.style.opacity = 0; kick(); } });
 

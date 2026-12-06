@@ -162,7 +162,7 @@ function transition(intro) {
     const old = byCol[c].sort((a, b) => b.y - a.y); // bottom first
     const lagC = barOf(c) * .012 + jit[barOf(c)];
     const drop = Math.max(0, old.length - n), rise = Math.max(0, n - old.length);
-    const gapT = Math.min(.012, .25 / Math.max(1, rise)); // time between drops in one tile column
+    const gapT = Math.min(.022, .45 / Math.max(1, rise)); // time between drops in one tile column
     // Shrinking: the bottom squares sink through the baseline and turn to dust; the rest slide down after them.
     old.forEach((p, k) => {
       const lag = lagC + rnd() * .05;
@@ -179,8 +179,9 @@ function transition(intro) {
     });
     // Growing: new tiles drop one by one from above the chart and land on top of the bar, lowest first.
     for (let k = old.length; k < n; k++) {
-      next.push({c, ty: rowY(k), y: T - cs * 2 - rnd() * cs * 3, vy: 900, mode: 'fall', drop: 1,
-        wait: (intro ? barOf(c) * .012 : lagC * .6) + (k - old.length) * gapT + rnd() * .008});
+      const y0 = T - cs * 2 - rnd() * cs * 3;
+      next.push({c, ty: rowY(k), y: y0, y0, vy: 450, mode: 'fall', drop: 1,
+        wait: (intro ? barOf(c) * .016 : lagC * .8) + (k - old.length) * gapT + rnd() * .01});
     }
   });
   P = next;
@@ -274,7 +275,8 @@ function draw() {
   ctx.save(); ctx.beginPath(); ctx.rect(x0 - 1, T - 2, cols * cs + 2, B - T + 2); ctx.clip();
   for (const p of P) {
     if (p.drop && p.wait > 0) continue; // queued tiles stay hidden until they start to fall
-    ctx.globalAlpha = p.a ?? 1;
+    // Falling tiles start faint and darken as they near the bar, so they read apart from settled tiles.
+    ctx.globalAlpha = p.drop && p.mode === 'fall' ? .15 + .6 * Math.max(0, Math.min(1, (p.y - p.y0) / (p.ty - p.y0))) : p.a ?? 1;
     ctx.fillStyle = p.c >= h0 && p.c < h0 + bw && h0 >= 0 ? hi : tile;
     ctx.fillRect(colX(p.c), Math.round(p.y), sz, sz);
   }

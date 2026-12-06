@@ -8,11 +8,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a B2B dashboard organism, quiet and exact
-   IDEA an hourglass: data is sand, and when it runs out it falls and is gone
-   PICTURE a line chart built from tiny squares that settle, fall and dissolve between views
+   IDEA an hourglass: every bar is a pile of sand that drains through the baseline when data runs out
+   PICTURE a daily bar chart built from tiny squares that pour in, sink and dissolve between views
    COLOUR monochrome: white card on pale grey ground, near-black ink, two greys; night inverts
-   TYPE Space Grotesk for figures, Inter for text
-   LAYOUT title and tabs across the top, figures and copy row, full-width chart, legend footer; stacks below 600px */
+   TYPE Space Grotesk for the title, Inter for text
+   LAYOUT title and tabs on one row, full-width chart, legend footer; tabs drop under the title below 600px */
 :root{color-scheme:light dark;--bg:light-dark(#eeeeee,#050505);--card:light-dark(#ffffff,#121212);--ink:light-dark(#0b0b0b,#f2f2f2);--muted:light-dark(#6e6e6e,#9a9a9a);--line:light-dark(#e4e4e4,#262626);--soft:light-dark(#f4f4f4,#1b1b1b)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -21,78 +21,49 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(20px,4vw,56px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 .card{max-width:1120px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px)}
-.top{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-start;justify-content:space-between}
-h1{font:700 clamp(26px,3.2vw,34px)/1.05 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
-.sub{margin:0;color:var(--muted);font-size:15px}
+.top{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between}
+h1{font:700 clamp(26px,3.2vw,34px)/1.05 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0}
 .tabs{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--soft);overflow-x:auto;max-width:100%}
 .tab{flex:none;font:500 15px/1 Inter,sans-serif;color:var(--muted);background:none;border:0;border-radius:7px;padding:0 16px;min-height:44px;cursor:pointer}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected=true]{background:var(--ink);color:var(--card)}
-.tab:focus-visible,.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.stats{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 40px;align-items:end;margin:28px 0 8px}
-.big{font:700 clamp(44px,6vw,64px)/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.03em;white-space:nowrap}
-.unit{font-size:14px;color:var(--muted);margin-top:8px}
-.chg{display:inline-flex;gap:6px;align-items:center;font-weight:600;font-size:15px;white-space:nowrap}
-.chg i{display:inline-block;width:0;height:0;border:6px solid transparent}
-.chg.up i{border-bottom:9px solid var(--ink);border-top:0}
-.chg.down i{border-top:9px solid var(--ink);border-bottom:0}
-.chg.none{color:var(--muted)}
-.note{margin:6px 0 0;max-width:62ch;color:var(--ink);font-size:15px}
-.fig{position:relative;height:clamp(260px,36vw,360px);margin-top:16px;color:var(--ink);touch-action:pan-y}
+.tab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.fig{position:relative;height:clamp(280px,38vw,400px);margin-top:28px;color:var(--ink);touch-action:pan-y}
 .fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tip{position:absolute;top:6px;pointer-events:none;background:var(--ink);color:var(--card);border-radius:6px;padding:6px 10px;font-size:13px;line-height:1.35;white-space:nowrap;opacity:0;transition:opacity .12s}
 .tip b{display:block;font:600 15px "Space Grotesk",Inter,sans-serif}
-.empty{position:absolute;inset:0 0 28px 48px;display:grid;place-content:center;text-align:center;opacity:0;transition:opacity .5s;pointer-events:none;padding:16px}
+.empty{position:absolute;inset:0 0 28px 48px;display:grid;place-content:center;text-align:center;opacity:0;transition:opacity .4s;pointer-events:none;padding:16px}
 .empty.on{opacity:1;transition-delay:.9s}
 .empty strong{font:700 22px/1.1 "Space Grotesk",Inter,sans-serif}
 .empty span{color:var(--muted);font-size:15px;max-width:36ch;margin-top:6px}
-.foot{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:18px;padding-top:16px;font-size:14px;color:var(--muted)}
-.legend{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;border-top:1px solid var(--line);margin-top:18px;padding-top:16px;font-size:14px;color:var(--muted)}
 .legend span{display:inline-flex;gap:8px;align-items:center}
+.legend .end{margin-left:auto}
 .sw{width:10px;height:10px;background:var(--ink)}
 .sw.gap{background:radial-gradient(var(--muted) 1px,transparent 1.5px) 0 0/4px 4px;outline:1px solid var(--line)}
-.btn{font:500 15px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--ink);border-radius:8px;padding:0 16px;min-height:44px;cursor:pointer}
-.btn:hover{background:var(--soft)}
-.btn[aria-pressed=true]{background:var(--ink);color:var(--card)}
 .probe{position:absolute;width:0;height:0;overflow:hidden}
-@media(max-width:600px){.stats{grid-template-columns:minmax(0,1fr);gap:4px}.top{display:grid}.foot{display:grid}.btn{width:100%}}
+@media(max-width:600px){.top{display:grid}.legend .end{margin-left:0}}
 </style>
 </head>
 <body>
 <main class="band">
 <article class="card" aria-labelledby="t">
   <header class="top">
-    <div>
-      <h1 id="t">Workspace usage</h1>
-      <p class="sub" id="range">Daily totals for the last 30 days</p>
-    </div>
+    <h1 id="t">Workspace usage</h1>
     <div class="tabs" role="tablist" aria-label="Metric" id="tabs"></div>
   </header>
 
-  <section class="stats" aria-live="polite">
-    <div>
-      <div class="big" id="val">–</div>
-      <div class="unit" id="unit">Daily average, last 7 days</div>
-    </div>
-    <div>
-      <div class="chg" id="chg"></div>
-      <p class="note" id="note"></p>
-    </div>
-  </section>
-
-  <div class="fig" id="fig">
+  <div class="fig" id="fig" role="tabpanel">
     <canvas id="cv" role="img"></canvas>
     <div class="tip" id="tip"></div>
     <div class="empty" id="empty"><strong>No data yet</strong><span id="emptyTxt"></span></div>
   </div>
 
-  <footer class="foot">
-    <div class="legend">
-      <span><i class="sw"></i>Recorded</span>
-      <span><i class="sw gap"></i>No data</span>
-      <span>Sample data</span>
-    </div>
-    <button class="btn" id="loss" aria-pressed="false">Simulate data loss</button>
+  <footer class="legend">
+    <span><i class="sw"></i><span id="lgUnit">Recorded</span></span>
+    <span><i class="sw gap"></i>No data</span>
+    <span id="lgScale"></span>
+    <span class="end">Sample data</span>
   </footer>
 </article>
 </main>
@@ -109,124 +80,109 @@ const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 const wk = d => d.getDay() === 0 || d.getDay() === 6;
 
 const views = [
-  {label: 'API calls', unit: 'requests a day',
-   data: days.map((d, i) => Math.round(128000 + i * 1400 + (i >= 12 ? 16000 : 0) - (wk(d) ? 38000 : 0) + (rnd() - .5) * 14000)),
-   note: 'Weekday traffic keeps climbing and weekends dip as usual. The step up from Nov 18 follows the bulk export endpoint going live.'},
-  {label: 'Active users', unit: 'people a day',
-   data: days.map((d, i) => i >= 15 && i <= 19 ? null : Math.round(2180 + i * 9 - (wk(d) ? 640 : 0) + (rnd() - .5) * 160)),
-   note: 'Tracking was paused Nov 21 to 25 during the warehouse migration. Those days have no data, which is not the same as zero users.'},
-  {label: 'Sync errors', unit: 'errors a day',
-   data: days.map((d, i) => Math.round((i === 22 ? 300 : i === 23 ? 150 : 34) + (rnd() - .5) * 18)),
-   note: 'One spike on Nov 28, when a CRM token expired. Errors were back to normal the day after it was reconnected.'},
-  {label: 'Webhooks', unit: 'deliveries a day',
+  {label: 'API calls', unit: 'Requests a day',
+   data: days.map((d, i) => Math.round(128000 + i * 1400 + (i >= 12 ? 16000 : 0) - (wk(d) ? 38000 : 0) + (rnd() - .5) * 14000))},
+  {label: 'Active users', unit: 'Active users a day',
+   data: days.map((d, i) => i >= 15 && i <= 19 ? null : Math.round(2180 + i * 9 - (wk(d) ? 640 : 0) + (rnd() - .5) * 160))},
+  {label: 'Sync errors', unit: 'Sync errors a day',
+   data: days.map((d, i) => Math.round((i === 22 ? 300 : i === 23 ? 150 : 34) + (rnd() - .5) * 18))},
+  {label: 'Webhooks', unit: 'Webhook deliveries a day',
    data: days.map(() => null),
-   note: 'No webhook endpoint is connected yet, so there are no deliveries to chart.'}
+   empty: 'No webhook endpoint is connected yet, so there are no deliveries to show.'}
 ];
 
 const f0 = new Intl.DateTimeFormat('en-US', {month: 'short', day: 'numeric'});
 const f1 = new Intl.DateTimeFormat('en-US', {weekday: 'short', month: 'short', day: 'numeric'});
 const num = v => v.toLocaleString('en-US');
-const short = v => v >= 1e6 ? (v / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : v >= 1e3 ? (v / 1e3).toFixed(v >= 1e4 ? 0 : 1).replace(/\.0$/, '') + 'k' : String(v);
-const niceMax = m => { if (!m) return 1; const t = m * 1.12, p = 10 ** Math.floor(Math.log10(t)); for (const k of [1, 2, 2.5, 5, 10]) if (k * p >= t) return k * p; return 10 * p; };
+const short = v => v >= 1e6 ? (v / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : v >= 1e3 ? (v / 1e3).toFixed(v >= 1e4 ? 0 : 1).replace(/\.0$/, '') + 'k' : String(Math.round(v));
+const niceMax = m => { if (!m) return 1; const t = m * 1.08, p = 10 ** Math.floor(Math.log10(t)); for (const k of [1, 2, 2.5, 5, 10]) if (k * p >= t) return k * p; return 10 * p; };
 
 // ---------- dom ----------
 const $ = id => document.getElementById(id);
-const fig = $('fig'), cv = $('cv'), ctx = cv.getContext('2d'), tip = $('tip');
-const tabs = $('tabs'), lossBtn = $('loss');
-$('range').textContent = `Daily totals, ${f0.format(days[0])} to ${f0.format(days[N - 1])}, ${end.getFullYear()}`;
-tabs.innerHTML = views.map((v, i) => `<button class="tab" role="tab" id="tab${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${v.label}</button>`).join('');
-
+const fig = $('fig'), cv = $('cv'), ctx = cv.getContext('2d'), tip = $('tip'), tabs = $('tabs');
+tabs.innerHTML = views.map((v, i) => `<button class="tab" role="tab" id="tab${i}" aria-controls="fig" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${v.label}</button>`).join('');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-let cur = 0, loss = false, hover = -1;
+let cur = 0, hover = -1;
 
-const series = () => views[cur].data.map((v, i) => loss && i >= N - 7 ? null : v);
-
-// ---------- geometry ----------
-let W = 0, H = 0, L = 48, R = 8, T = 14, B = 0, cs = 6, sz = 5, cols = 0, rows = 0;
+// ---------- geometry: a grid of squares, each bar a few squares wide ----------
+let W = 0, H = 0, L = 48, R = 4, T = 14, B = 0, cs = 6, sz = 5, cols = 0, rows = 0, slot = 3, bw = 2, x0 = 0;
 function layout() {
   W = fig.clientWidth; H = fig.clientHeight;
   const dpr = devicePixelRatio || 1;
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  cs = W < 520 ? 5 : 6; sz = cs - 1;
   L = W < 520 ? 38 : 48;
   B = H - 28;
-  cols = Math.floor((W - L - R) / cs);
+  slot = W < 520 ? 2 : 4;             // squares per bar slot: bar + 1 square of gap
+  bw = slot - 1;
+  cs = Math.max(3, Math.min(8, Math.floor((W - L - R) / (N * slot)))); sz = cs - 1;
+  cols = slot * N;
+  x0 = L + Math.floor(((W - L - R) - cols * cs) / 2);
   rows = Math.floor((B - T) / cs);
 }
-const colX = c => L + c * cs;
+const colX = c => x0 + c * cs;
 const rowY = r => B - (r + 1) * cs + 1;
+const barOf = c => Math.floor(c / slot);
 
-// Turn a data series into stacks of grid cells, one stack per column.
-function cellsFor(d) {
-  const max = niceMax(Math.max(0, ...views[cur].data.filter(v => v != null)));
-  const h = [];
-  for (let c = 0; c < cols; c++) {
-    const t = c / (cols - 1) * (N - 1), i = Math.floor(t), f = t - i;
-    const a = d[i], b = d[Math.min(N - 1, i + 1)];
-    if (a == null || (f > 0 && b == null)) { h.push(null); continue; }
-    const v = f > 0 ? a + (b - a) * f : a;
-    h.push(Math.round(v / max * (rows - 1)));
-  }
-  return {max, h, stacks: h.map((r, c) => {
-    if (r == null) return [];
-    let lo = r, hi = r;
-    for (const n of [h[c - 1], h[c + 1]]) {
-      if (n == null) continue;
-      if (n > r) hi = Math.max(hi, Math.floor((r + n) / 2));
-      if (n < r) lo = Math.min(lo, Math.ceil((r + n) / 2));
-    }
-    const s = []; for (let k = lo; k <= hi; k++) s.push(k); return s;
-  })};
+function build(d) {
+  const max = niceMax(Math.max(0, ...d.filter(v => v != null)));
+  const h = d.map(v => v == null ? null : v > 0 ? Math.max(1, Math.round(v / max * rows)) : 0);
+  const stacks = [];
+  for (let c = 0; c < cols; c++) stacks.push(c % slot < bw && h[barOf(c)] ? h[barOf(c)] : 0);
+  return {max, h, stacks};
 }
 
 // ---------- particles ----------
-const G = 2600;
-let P = [], grains = [], geo = null, gapA = 0, gapTarget = 0, running = false;
+const G = 2400;
+let P = [], grains = [], geo = null, gapA = 0, running = false;
 
 function snap() {
-  geo = cellsFor(series());
+  geo = build(views[cur].data);
   P = [];
-  geo.stacks.forEach((s, c) => s.forEach(r => P.push({c, ty: rowY(r), y: rowY(r), vy: 0, mode: 'rest', wait: 0})));
-  grains = []; gapA = gapTarget = 1;
+  geo.stacks.forEach((n, c) => { for (let r = 0; r < n; r++) P.push({c, ty: rowY(r), y: rowY(r), vy: 0, mode: 'rest', wait: 0}); });
+  grains = []; gapA = 1;
+  $('empty').classList.toggle('on', views[cur].data.every(v => v == null));
 }
 
 function transition(intro) {
   if (reduce.matches) { snap(); draw(); return; }
-  const prevGap = gapA;
-  geo = cellsFor(series());
+  geo = build(views[cur].data);
   const byCol = Array.from({length: cols}, () => []);
-  for (const p of P) if (p.mode !== 'gone' && p.ty !== null) byCol[p.c].push(p);
   const next = [];
-  for (const p of P) if (p.ty === null && p.mode !== 'gone') next.push(p); // already falling to dust
-  geo.stacks.forEach((s, c) => {
-    const old = byCol[c].sort((a, b) => b.ty - a.ty); // bottom first
-    const want = s.slice(); // rows ascending = bottom first
+  for (const p of P) (p.ty === null ? next : byCol[p.c]).push(p);
+  geo.stacks.forEach((n, c) => {
+    const old = byCol[c].sort((a, b) => b.y - a.y); // bottom first
+    const lagC = barOf(c) * .012 + rnd() * .04;
+    const drop = Math.max(0, old.length - n);
+    // Shrinking: the bottom squares sink through the baseline and turn to dust; the rest slide down after them.
     old.forEach((p, k) => {
-      const lag = rnd() * .18 + c * .0035;
-      if (k < want.length) {
-        const ty = rowY(want[k]);
-        if (Math.abs(ty - p.y) < .5) { p.ty = ty; p.y = ty; p.mode = 'rest'; }
-        else if (ty > p.y) { p.ty = ty; p.mode = 'fall'; p.vy = 0; p.wait = lag; }
-        else { p.ty = ty; p.mode = 'lift'; p.y0 = p.y; p.k = 0; p.dur = .45 + rnd() * .2; p.wait = lag; }
-      } else { p.ty = null; p.mode = 'fall'; p.vy = rnd() * 40; p.wait = lag; }
+      const lag = lagC + rnd() * .05;
+      if (k < drop) { p.ty = null; p.mode = 'fall'; p.vy = 0; p.wait = lag; }
+      else {
+        const ty = rowY(k - drop);
+        p.ty = ty;
+        if (Math.abs(ty - p.y) < .5) { p.y = ty; p.mode = 'rest'; }
+        else if (ty > p.y) { p.mode = 'fall'; p.vy = 0; p.wait = lag; }
+        else { p.mode = 'lift'; p.y0 = p.y; p.k = 0; p.dur = .4; p.wait = lag; }
+      }
       next.push(p);
     });
-    for (let k = old.length; k < want.length; k++) {
-      const ty = rowY(want[k]);
-      next.push({c, ty, y: ty - (B - T) * (.55 + rnd() * .25) - (intro ? rnd() * 60 : 0), vy: 0, mode: 'fall', wait: (intro ? c * .006 : c * .003) + rnd() * .15});
+    // Growing: new squares pour in from above, lowest first.
+    for (let k = old.length; k < n; k++) {
+      const ty = rowY(k);
+      next.push({c, ty, y: ty - (B - T) * .5, vy: 0, mode: 'fall', wait: (intro ? barOf(c) * .02 : lagC) + (k - old.length) * .018 + rnd() * .03});
     }
   });
   P = next;
-  gapA = Math.min(prevGap, 0); gapTarget = 1;
-  $('empty').classList.toggle('on', series().every(v => v == null));
+  gapA = 0;
+  $('empty').classList.toggle('on', views[cur].data.every(v => v == null));
   kick();
 }
 
 function dissolve(p) {
-  const x = colX(p.c), y = B - sz, h = sz / 2;
-  for (let k = 0; k < 4; k++) grains.push({x: x + (k % 2) * h, y: y + (k > 1 ? h : 0), s: h, vx: (rnd() - .5) * 110, vy: -rnd() * 90, t: 0, life: .45 + rnd() * .35});
-  for (let k = 0; k < 4; k++) grains.push({x: x + rnd() * sz, y: B - 2, s: 1.2, vx: (rnd() - .5) * 160, vy: -rnd() * 140, t: 0, life: .5 + rnd() * .5});
+  const x = colX(p.c), h = sz / 2;
+  for (let k = 0; k < 2; k++) grains.push({x: x + k * h, y: B - h, s: h, vx: (rnd() - .5) * 90, vy: -40 - rnd() * 80, t: 0, life: .35 + rnd() * .3});
+  for (let k = 0; k < 3; k++) grains.push({x: x + rnd() * sz, y: B - 2, s: 1.2, vx: (rnd() - .5) * 150, vy: -60 - rnd() * 150, t: 0, life: .4 + rnd() * .5});
   p.mode = 'gone';
 }
 
@@ -236,14 +192,14 @@ function step(now) {
   const dt = Math.min(.033, (now - last) / 1000); last = now;
   let busy = false;
   for (const p of P) {
-    if (p.mode === 'rest' || p.mode === 'gone') continue;
+    if (p.mode === 'rest') continue;
     busy = true;
     if (p.wait > 0) { p.wait -= dt; continue; }
     if (p.mode === 'fall') {
       p.vy += G * dt; p.y += p.vy * dt;
-      const dest = p.ty === null ? B - sz : p.ty;
-      if (p.y >= dest) { if (p.ty === null) dissolve(p); else { p.y = p.ty; p.mode = 'rest'; } }
-    } else if (p.mode === 'lift') {
+      if (p.ty === null) { if (p.y >= B) dissolve(p); }
+      else if (p.y >= p.ty) { p.y = p.ty; p.mode = 'rest'; }
+    } else {
       p.k = Math.min(1, p.k + dt / p.dur);
       p.y = p.y0 + (p.ty - p.y0) * (1 - (1 - p.k) ** 3);
       if (p.k >= 1) p.mode = 'rest';
@@ -251,12 +207,12 @@ function step(now) {
   }
   P = P.filter(p => p.mode !== 'gone');
   for (const g of grains) {
-    g.t += dt; g.vy += G * .45 * dt; g.x += g.vx * dt; g.y += g.vy * dt;
-    if (g.y > B - g.s) { g.y = B - g.s; g.vy *= -.25; g.vx *= .86; }
+    g.t += dt; g.vy += G * .4 * dt; g.x += g.vx * dt; g.y += g.vy * dt;
+    if (g.y > B - g.s) { g.y = B - g.s; g.vy *= -.25; g.vx *= .85; }
   }
   grains = grains.filter(g => g.t < g.life);
   if (grains.length) busy = true;
-  if (gapA < gapTarget) { gapA = Math.min(gapTarget, gapA + dt * 1.6); busy = true; }
+  if (gapA < 1) { gapA = Math.min(1, gapA + dt * 1.5); busy = true; }
   draw();
   if (busy) requestAnimationFrame(step); else running = false;
 }
@@ -267,42 +223,34 @@ function draw() {
   const ink = colorOf('pInk'), muted = colorOf('pMuted'), line = colorOf('pLine'), card = colorOf('pCard');
   ctx.clearRect(0, 0, W, H);
   ctx.font = '12px Inter, system-ui, sans-serif';
-  const d = series(), empty = d.every(v => v == null);
+  const d = views[cur].data, empty = d.every(v => v == null);
 
-  // grid + y labels
   ctx.textBaseline = 'middle'; ctx.textAlign = 'right';
-  for (const f of [0, .5, 1]) {
-    const y = Math.round(B - f * (rows - 1) * cs) + .5;
-    ctx.fillStyle = line; ctx.fillRect(L, y, cols * cs, 1);
-    if (!empty) { ctx.fillStyle = muted; ctx.fillText(short(Math.round(geo.max * f)), L - 8, y); }
+  for (const f of [0, .25, .5, .75, 1]) {
+    const y = Math.round(B - f * rows * cs) + .5;
+    ctx.fillStyle = line; ctx.fillRect(x0, y, cols * cs, 1);
+    if (!empty && f % .5 === 0) { ctx.fillStyle = muted; ctx.fillText(short(geo.max * f), x0 - 8, y); }
   }
-  // x labels
   ctx.textBaseline = 'alphabetic'; ctx.fillStyle = muted;
   const ticks = W < 520 ? [0, N - 1] : [0, 7, 14, 21, N - 1];
   for (const i of ticks) {
-    const x = colX(Math.round(i / (N - 1) * (cols - 1)));
+    const xs = colX(i * slot);
     ctx.textAlign = i === 0 ? 'left' : i === N - 1 ? 'right' : 'center';
-    ctx.fillText(f0.format(days[i]), i === N - 1 ? x + sz : x, H - 8);
+    ctx.fillText(f0.format(days[i]), i === 0 ? xs : i === N - 1 ? xs + bw * cs - 1 : xs + bw * cs / 2, H - 8);
   }
 
-  // no-data runs inside a series that has data
   if (!empty && gapA > 0) {
     let s = -1;
-    for (let c = 0; c <= cols; c++) {
-      const gap = c < cols && geo.h[c] == null;
-      if (gap && s < 0) s = c;
-      if (!gap && s >= 0) { gapRun(s, c - 1, muted, card); s = -1; }
+    for (let i = 0; i <= N; i++) {
+      const gap = i < N && d[i] == null;
+      if (gap && s < 0) s = i;
+      if (!gap && s >= 0) { gapRun(s, i - 1, muted, card); s = -1; }
     }
   }
 
-  // hover column
-  if (hover >= 0 && !empty) {
-    const c = Math.round(hover / (N - 1) * (cols - 1));
-    ctx.fillStyle = line; ctx.fillRect(colX(c) - 1, T, sz + 2, B - T);
-  }
+  if (hover >= 0 && !empty) { ctx.fillStyle = line; ctx.fillRect(colX(hover * slot) - 2, T, bw * cs + 3, B - T); }
 
-  // squares
-  ctx.save(); ctx.beginPath(); ctx.rect(L - 1, T - 4, cols * cs + 2, B - T + 6); ctx.clip();
+  ctx.save(); ctx.beginPath(); ctx.rect(x0 - 1, 0, cols * cs + 2, B); ctx.clip();
   ctx.fillStyle = ink;
   for (const p of P) ctx.fillRect(colX(p.c), Math.round(p.y), sz, sz);
   for (const g of grains) { ctx.globalAlpha = Math.max(0, 1 - g.t / g.life); ctx.fillRect(g.x, g.y, g.s, g.s); }
@@ -311,11 +259,11 @@ function draw() {
 
 function gapRun(a, b, muted, card) {
   ctx.globalAlpha = gapA * .55; ctx.fillStyle = muted;
-  for (let c = a; c <= b; c += 2) for (let r = 0; r < rows; r += 3) ctx.fillRect(colX(c) + 1, rowY(r) + 1, 2, 2);
+  for (let c = a * slot; c < (b + 1) * slot - 1; c += 2) for (let r = 0; r < rows; r += 3) ctx.fillRect(colX(c) + 1, rowY(r) + 1, 2, 2);
   ctx.globalAlpha = gapA;
-  const x0 = colX(a), x1 = colX(b) + sz, mid = (x0 + x1) / 2, y = T + (B - T) / 2;
+  const xa = colX(a * slot), xb = colX(b * slot + bw), mid = (xa + xb) / 2, y = T + (B - T) / 2;
   const w = ctx.measureText('No data').width + 14;
-  if (x1 - x0 > w) {
+  if (xb - xa > w) {
     ctx.fillStyle = card; ctx.fillRect(mid - w / 2, y - 11, w, 22);
     ctx.fillStyle = muted; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('No data', mid, y + 1);
@@ -323,26 +271,14 @@ function gapRun(a, b, muted, card) {
   ctx.globalAlpha = 1;
 }
 
-// ---------- copy + stats ----------
-function stats() {
-  const v = views[cur], d = series();
-  const avg = a => { const x = a.filter(n => n != null); return x.length ? x.reduce((s, n) => s + n, 0) / x.length : null; };
-  const now = avg(d.slice(N - 7)), prev = avg(d.slice(N - 14, N - 7));
-  $('val').textContent = now == null ? '–' : num(Math.round(now));
-  $('unit').textContent = `Daily average, last 7 days, in ${v.unit}`;
-  const chg = $('chg');
-  if (now == null || prev == null || !prev) {
-    chg.className = 'chg none';
-    chg.textContent = d.every(n => n == null) ? 'Nothing recorded in this period' : now == null ? 'No data for the last 7 days' : 'No earlier week to compare';
-  } else {
-    const p = (now - prev) / prev * 100;
-    chg.className = 'chg ' + (p >= 0 ? 'up' : 'down');
-    chg.innerHTML = '<i></i>';
-    chg.append(`${Math.abs(p).toFixed(1)}% ${p >= 0 ? 'up' : 'down'} on the previous 7 days`);
-  }
-  $('note').textContent = loss && d.some(n => n != null) ? 'Simulated: the last 7 days failed to load. Their blocks have fallen away instead of dropping to zero, so a gap never reads as a real decline.' : v.note;
-  $('emptyTxt').textContent = loss && v.data.some(n => n != null) ? 'Every recorded day in this view is missing. Restore the data to bring it back.' : v.note;
-  cv.setAttribute('aria-label', `${v.label}, daily, ${f0.format(days[0])} to ${f0.format(days[N - 1])}. ` + (now == null ? 'No recent data.' : `Last 7 day average ${num(Math.round(now))} ${v.unit}.`));
+// ---------- copy ----------
+function copy() {
+  const v = views[cur], has = v.data.some(n => n != null);
+  $('lgUnit').textContent = v.unit;
+  $('lgScale').textContent = has ? `1 square ≈ ${short(geo.max / rows)}` : '';
+  $('emptyTxt').textContent = v.empty || '';
+  const known = v.data.filter(n => n != null);
+  cv.setAttribute('aria-label', `${v.unit}, ${f0.format(days[0])} to ${f0.format(days[N - 1])}. ` + (known.length ? `Ranges from ${num(Math.min(...known))} to ${num(Math.max(...known))}; ${N - known.length} days without data.` : 'No data.'));
 }
 
 function setView(i, focus) {
@@ -350,33 +286,27 @@ function setView(i, focus) {
   cur = i;
   [...tabs.children].forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
   if (focus) tabs.children[i].focus();
-  stats(); transition(false);
+  hover = -1; tip.style.opacity = 0;
+  transition(false); copy();
 }
-
 tabs.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) setView([...tabs.children].indexOf(b)); });
 tabs.addEventListener('keydown', e => {
   const k = {ArrowRight: 1, ArrowLeft: -1}[e.key];
   if (k) { e.preventDefault(); setView((cur + k + views.length) % views.length, true); }
 });
-lossBtn.addEventListener('click', () => {
-  loss = !loss;
-  lossBtn.setAttribute('aria-pressed', loss);
-  lossBtn.textContent = loss ? 'Restore data' : 'Simulate data loss';
-  stats(); transition(false);
-});
 
 // ---------- hover ----------
 function pick(e) {
   const r = fig.getBoundingClientRect(), x = e.clientX - r.left;
-  if (x < L || x > L + cols * cs || series().every(v => v == null)) { hover = -1; tip.style.opacity = 0; draw(); return; }
-  hover = Math.max(0, Math.min(N - 1, Math.round((x - L) / (cols * cs) * (N - 1))));
-  const v = series()[hover];
+  const i = Math.floor((x - x0) / (slot * cs));
+  if (i < 0 || i >= N || views[cur].data.every(v => v == null)) { hover = -1; tip.style.opacity = 0; if (!running) draw(); return; }
+  hover = i;
+  const v = views[cur].data[i];
   tip.innerHTML = '<b></b><span></span>';
   tip.firstChild.textContent = v == null ? 'No data' : num(v);
-  tip.lastChild.textContent = f1.format(days[hover]);
-  const cx = colX(Math.round(hover / (N - 1) * (cols - 1)));
-  const tw = tip.offsetWidth;
-  tip.style.left = Math.max(0, Math.min(W - tw, cx + 12 + tw > W ? cx - tw - 8 : cx + 12)) + 'px';
+  tip.lastChild.textContent = f1.format(days[i]);
+  const cx = colX(i * slot), tw = tip.offsetWidth;
+  tip.style.left = Math.max(0, Math.min(W - tw, cx + bw * cs + 8 + tw > W ? cx - tw - 8 : cx + bw * cs + 8)) + 'px';
   tip.style.opacity = 1;
   if (!running) draw();
 }
@@ -385,12 +315,13 @@ fig.addEventListener('pointerdown', pick);
 fig.addEventListener('pointerleave', () => { hover = -1; tip.style.opacity = 0; if (!running) draw(); });
 
 // ---------- boot ----------
-const ro = new ResizeObserver(() => { const w = fig.clientWidth; if (w === W && fig.clientHeight === H) return; layout(); if (geo) { snap(); draw(); } });
+const ro = new ResizeObserver(() => { if (fig.clientWidth === W && fig.clientHeight === H) return; layout(); if (geo) { snap(); copy(); draw(); } });
 ro.observe(fig);
 new MutationObserver(() => draw()).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => draw());
-layout(); stats();
-geo = cellsFor(series());
+layout();
+geo = build(views[0].data);
+copy();
 transition(true);
 document.fonts && document.fonts.ready.then(() => { if (!running) draw(); });
 }

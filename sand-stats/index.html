@@ -28,7 +28,7 @@ h1{font:700 clamp(26px,3.2vw,34px)/1.05 "Space Grotesk",Inter,sans-serif;letter-
 .tab:hover{color:var(--ink)}
 .tab[aria-selected=true]{background:var(--ink);color:var(--card)}
 .tab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.fig{position:relative;height:calc((clamp(280px,38vw,400px) - 42px) * 2.5 + 42px);margin-top:28px;color:var(--ink);touch-action:pan-y}
+.fig{position:relative;height:calc((clamp(280px,38vw,400px) - 42px) * 1.5 + 42px);margin-top:28px;color:var(--ink);touch-action:pan-y}
 .fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tip{position:absolute;top:6px;pointer-events:none;background:var(--ink);color:var(--card);border-radius:6px;padding:6px 10px;font-size:13px;line-height:1.35;white-space:nowrap;opacity:0;transition:opacity .12s}
 .tip b{display:block;font:600 15px "Space Grotesk",Inter,sans-serif}
@@ -96,8 +96,7 @@ const f0 = new Intl.DateTimeFormat('en-US', {month: 'short', day: 'numeric'});
 const f1 = new Intl.DateTimeFormat('en-US', {weekday: 'short', month: 'short', day: 'numeric'});
 const num = v => v.toLocaleString('en-US');
 const short = v => v >= 1e6 ? (v / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : v >= 1e3 ? (v / 1e3).toFixed(1).replace(/\.0$/, '') + 'k' : String(Math.round(v));
-const HEADROOM = 2.5; // axis top = 2.5x the old scale (200k -> 500k); the chart is 2.5x taller so bars keep their height
-const niceMax = m => { if (!m) return 1; const t = m * 1.08, p = 10 ** Math.floor(Math.log10(t)); for (const k of [1, 2, 2.5, 5, 10]) if (k * p >= t) return k * p; return 10 * p; };
+const HEADROOM = 1.5; // axis top sits about 1.5x above the tallest bar (300k for API calls)
 
 // ---------- dom ----------
 const $ = id => document.getElementById(id);
@@ -127,11 +126,17 @@ const rowY = r => B - r * cs - sz;
 const barOf = c => Math.floor(c / slot);
 
 function build(d) {
-  const max = niceMax(Math.max(0, ...d.filter(v => v != null))) * HEADROOM;
+  const m = Math.max(0, ...d.filter(v => v != null));
+  let max = 1, stepV = 1;
+  if (m) {
+    const t = m * HEADROOM, raw = t / 5, p = 10 ** Math.floor(Math.log10(raw));
+    stepV = [1, 2, 2.5, 5, 10].map(k => k * p).reduce((a, b) => Math.abs(b - raw) < Math.abs(a - raw) ? b : a);
+    max = Math.ceil(t / stepV) * stepV;
+  }
   const h = d.map(v => v == null ? null : v > 0 ? Math.max(1, Math.round(v / max * rows)) : 0);
   const stacks = [];
   for (let c = 0; c < cols; c++) stacks.push(c % slot < bw && h[barOf(c)] ? h[barOf(c)] : 0);
-  return {max, h, stacks};
+  return {max, stepV, h, stacks};
 }
 
 // ---------- particles ----------
@@ -150,12 +155,14 @@ function transition(intro) {
   if (reduce.matches) { snap(); draw(); return; }
   geo = build(views[cur].data);
   const byCol = Array.from({length: cols}, () => []);
+  const jit = Array.from({length: N}, () => rnd() * .04); // one delay per bar, so a bar moves as a whole
   const next = [];
   for (const p of P) (p.ty === null ? next : byCol[p.c]).push(p);
   geo.stacks.forEach((n, c) => {
     const old = byCol[c].sort((a, b) => b.y - a.y); // bottom first
-    const lagC = barOf(c) * .012 + rnd() * .04;
-    const drop = Math.max(0, old.length - n);
+    const lagC = barOf(c) * .012 + jit[barOf(c)];
+    const drop = Math.max(0, old.length - n), rise = Math.max(0, n - old.length);
+    const dur = Math.min(.9, .38 + rise * cs / 700);
     // Shrinking: the bottom squares sink through the baseline and turn to dust; the rest slide down after them.
     old.forEach((p, k) => {
       const lag = lagC + rnd() * .05;
@@ -167,13 +174,14 @@ function transition(intro) {
         if (Math.abs(ty - p.y) < .5) { p.y = ty; p.mode = 'rest'; }
         else if (ty > p.y) { p.mode = 'fall'; p.vy = 0; p.wait = lag; }
         else { p.mode = 'lift'; p.y0 = p.y; p.k = 0; p.dur = .4; p.wait = lag; }
+        if (rise) { p.ty = rowY(k + rise); p.mode = 'lift'; p.y0 = p.y; p.k = 0; p.dur = dur; p.wait = lagC; }
       }
       next.push(p);
     });
-    for (let k = old.length; k < n; k++) {
-      const ty = rowY(k);
-      // Growing: new squares stack onto the top of the existing bar, one row after another.
-      next.push({c, ty, y: ty, vy: 0, a: 0, mode: 'grow', wait: (intro ? barOf(c) * .015 : lagC * .5) + (k - old.length) * (intro ? .012 : .022)});
+    // Growing: new squares rise out of the baseline and push the existing bar up with them.
+    for (let j = 0; j < rise; j++) {
+      const ty = rowY(j), y0 = ty + rise * cs;
+      next.push({c, ty, y: y0, y0, k: 0, dur, vy: 0, mode: 'lift', wait: intro ? barOf(c) * .025 : lagC});
     }
   });
   P = next;
@@ -198,10 +206,7 @@ function step(now) {
     if (p.mode === 'rest') continue;
     busy = true;
     if (p.wait > 0) { p.wait -= dt; continue; }
-    if (p.mode === 'grow') {
-      p.a = Math.min(1, p.a + dt / .14);
-      if (p.a >= 1) p.mode = 'rest';
-    } else if (p.mode === 'fall') {
+    if (p.mode === 'fall') {
       p.vy += G * dt; p.y += p.vy * dt;
       if (p.ty === null) { if (p.y >= B) dissolve(p); }
       else if (p.y >= p.ty) { p.y = p.ty; p.mode = 'rest'; }
@@ -232,10 +237,11 @@ function draw() {
   const d = views[cur].data, empty = d.every(v => v == null);
 
   ctx.textBaseline = 'middle'; ctx.textAlign = 'right';
-  for (const f of [0, .2, .4, .6, .8, 1]) {
-    const y = Math.round(B - f * rows * cs) + .5;
+  const nT = empty ? 5 : Math.round(geo.max / geo.stepV);
+  for (let i = 0; i <= nT; i++) {
+    const y = Math.round(B - i / nT * rows * cs) + .5;
     ctx.fillStyle = line; ctx.fillRect(x0, y, cols * cs, 1);
-    if (!empty) { ctx.fillStyle = muted; ctx.fillText(short(geo.max * f), x0 - 8, y); }
+    if (!empty && (nT <= 6 || i % 2 === 0)) { ctx.fillStyle = muted; ctx.fillText(short(geo.stepV * i), x0 - 8, y); }
   }
   ctx.textBaseline = 'alphabetic'; ctx.fillStyle = muted;
   const ticks = W < 520 ? [0, N - 1] : [0, 7, 14, 21, N - 1];
@@ -255,7 +261,12 @@ function draw() {
   }
 
   const h0 = hover >= 0 && !empty ? hover * slot : -1;
-  if (h0 >= 0) { ctx.globalAlpha = .16; ctx.fillStyle = hi; ctx.fillRect(colX(h0) - 4, T, bw * cs - 2 + 8, B - T); ctx.globalAlpha = 1; }
+  if (h0 >= 0) {
+    // A beam of light falling from the top: strong at the top edge, fading out toward the baseline.
+    const lg = ctx.createLinearGradient(0, T, 0, B), rgb = hi.match(/[\d.]+/g).slice(0, 3).join(',');
+    lg.addColorStop(0, `rgba(${rgb},.42)`); lg.addColorStop(.55, `rgba(${rgb},.12)`); lg.addColorStop(1, `rgba(${rgb},0)`);
+    ctx.fillStyle = lg; ctx.fillRect(colX(h0) - 4, T, bw * cs - 2 + 8, B - T);
+  }
 
   ctx.save(); ctx.beginPath(); ctx.rect(x0 - 1, 0, cols * cs + 2, B); ctx.clip();
   for (const p of P) {

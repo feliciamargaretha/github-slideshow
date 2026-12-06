@@ -28,7 +28,7 @@ h1{font:700 clamp(26px,3.2vw,34px)/1.05 "Space Grotesk",Inter,sans-serif;letter-
 .tab:hover{color:var(--ink)}
 .tab[aria-selected=true]{background:var(--ink);color:var(--card)}
 .tab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.fig{position:relative;height:calc((clamp(280px,38vw,400px) - 42px) * 1.5 + 42px);margin-top:28px;color:var(--ink);touch-action:pan-y}
+.fig{position:relative;cursor:pointer;height:calc((clamp(280px,38vw,400px) - 42px) * 1.5 + 42px);margin-top:28px;color:var(--ink);touch-action:pan-y}
 .fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tip{position:absolute;top:6px;pointer-events:none;background:var(--ink);color:var(--card);border-radius:6px;padding:6px 10px;font-size:13px;line-height:1.35;white-space:nowrap;opacity:0;transition:opacity .12s}
 .tip b{display:block;font:600 15px "Space Grotesk",Inter,sans-serif}
@@ -103,7 +103,7 @@ const $ = id => document.getElementById(id);
 const fig = $('fig'), cv = $('cv'), ctx = cv.getContext('2d'), tip = $('tip'), tabs = $('tabs');
 tabs.innerHTML = views.map((v, i) => `<button class="tab" role="tab" id="tab${i}" aria-controls="fig" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${v.label}</button>`).join('');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-let cur = 0, hover = -1;
+let cur = 0, hover = -1, sel = -1, dimA = 0; // sel: clicked bar; dimA eases 0..1 as the other bars mute
 
 // ---------- geometry: a grid of squares, each bar a few squares wide ----------
 let W = 0, H = 0, L = 48, R = 4, T = 14, B = 0, cs = 6, sz = 5, cols = 0, rows = 0, slot = 3, bw = 2, x0 = 0;
@@ -232,6 +232,8 @@ function step(now) {
   grains = grains.filter(g => g.t < g.life);
   if (grains.length) busy = true;
   if (gapA < 1) { gapA = Math.min(1, gapA + dt * 1.5); busy = true; }
+  const dimT = sel >= 0 ? 1 : 0;
+  if (dimA !== dimT) { dimA = dimT ? Math.min(1, dimA + dt / .22) : Math.max(0, dimA - dt / .22); busy = true; }
   draw();
   if (busy) requestAnimationFrame(step); else running = false;
 }
@@ -288,7 +290,8 @@ function draw() {
       ctx.globalAlpha = a; ctx.fillRect(colX(p.c), Math.round(p.y), sz, sz);
       continue;
     }
-    ctx.globalAlpha = p.a ?? 1;
+    const inSel = (sel >= 0 && p.c >= sel * slot && p.c < sel * slot + bw) || (h0 >= 0 && p.c >= h0 && p.c < h0 + bw);
+    ctx.globalAlpha = (p.a ?? 1) * (inSel ? 1 : 1 - .72 * dimA); // other bars fade back when one is selected
     ctx.fillStyle = p.c >= h0 && p.c < h0 + bw && h0 >= 0 ? hi : tile;
     ctx.fillRect(colX(p.c), Math.round(p.y), sz, sz);
   }
@@ -326,7 +329,7 @@ function setView(i, focus) {
   cur = i;
   [...tabs.children].forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
   if (focus) tabs.children[i].focus();
-  hover = -1; tip.style.opacity = 0;
+  hover = -1; sel = -1; dimA = 0; tip.style.opacity = 0;
   transition(false); copy();
 }
 tabs.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) setView([...tabs.children].indexOf(b)); });
@@ -341,6 +344,10 @@ function pick(e) {
   const i = Math.floor((x - x0) / (slot * cs));
   if (i < 0 || i >= N || views[cur].data.every(v => v == null)) { hover = -1; tip.style.opacity = 0; if (!running) draw(); return; }
   hover = i;
+  showTip(i);
+  if (!running) draw();
+}
+function showTip(i) {
   const v = views[cur].data[i];
   tip.innerHTML = '<b></b><span></span>';
   tip.firstChild.textContent = v == null ? 'No data' : num(v);
@@ -348,11 +355,18 @@ function pick(e) {
   const cx = colX(i * slot), tw = tip.offsetWidth;
   tip.style.left = Math.max(0, Math.min(W - tw, cx + bw * cs + 8 + tw > W ? cx - tw - 8 : cx + bw * cs + 8)) + 'px';
   tip.style.opacity = 1;
-  if (!running) draw();
 }
+const barAt = e => { const i = Math.floor((e.clientX - fig.getBoundingClientRect().left - x0) / (slot * cs)); return i >= 0 && i < N ? i : -1; };
 fig.addEventListener('pointermove', pick);
 fig.addEventListener('pointerdown', pick);
-fig.addEventListener('pointerleave', () => { hover = -1; tip.style.opacity = 0; if (!running) draw(); });
+fig.addEventListener('pointerleave', () => { hover = -1; if (sel >= 0) showTip(sel); else tip.style.opacity = 0; if (!running) draw(); });
+// Click a bar to select it and mute the rest; click it again, click empty space or press Escape to clear.
+fig.addEventListener('click', e => {
+  const i = barAt(e);
+  sel = i < 0 || i === sel || views[cur].data.every(v => v == null) ? -1 : i;
+  kick();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sel >= 0) { sel = -1; if (hover < 0) tip.style.opacity = 0; kick(); } });
 
 // ---------- boot ----------
 const ro = new ResizeObserver(() => { if (fig.clientWidth === W && fig.clientHeight === H) return; layout(); if (geo) { snap(); copy(); draw(); } });

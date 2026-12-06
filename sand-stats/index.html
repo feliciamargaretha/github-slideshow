@@ -13,7 +13,7 @@
    COLOUR monochrome: white card on pale grey ground, near-black ink, two greys; night inverts
    TYPE Space Grotesk for the title, Inter for text
    LAYOUT title and tabs on one row, full-width chart, legend footer; tabs drop under the title below 600px */
-:root{color-scheme:light dark;--bg:light-dark(#eeeeee,#050505);--card:light-dark(#ffffff,#121212);--ink:light-dark(#0b0b0b,#f2f2f2);--muted:light-dark(#6e6e6e,#9a9a9a);--line:light-dark(#e4e4e4,#262626);--soft:light-dark(#f4f4f4,#1b1b1b);--tile:light-dark(#707070,#929292);--hi:light-dark(#ff6a00,#ff8a3d)}
+:root{color-scheme:light dark;--bg:light-dark(#eeeeee,#050505);--card:light-dark(#ffffff,#121212);--ink:light-dark(#0b0b0b,#f2f2f2);--muted:light-dark(#6e6e6e,#9a9a9a);--line:light-dark(#e4e4e4,#262626);--soft:light-dark(#f4f4f4,#1b1b1b);--tile:light-dark(#707070,#929292);--hi:light-dark(#ff6a00,#ff8a3d);--c0:light-dark(#4d4d4d,#e2e2e2);--c1:light-dark(#8f8f8f,#9c9c9c);--c2:light-dark(#c6c6c6,#5e5e5e)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -32,6 +32,9 @@ h1{font:700 clamp(26px,3.2vw,34px)/1.05 "Space Grotesk",Inter,sans-serif;letter-
 .fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tip{position:absolute;top:6px;pointer-events:none;background:var(--ink);color:var(--card);border-radius:6px;padding:6px 10px;font-size:13px;line-height:1.35;white-space:nowrap;opacity:0;transition:opacity .12s}
 .tip b{display:block;font:600 15px "Space Grotesk",Inter,sans-serif}
+.tip .rows{display:grid;grid-template-columns:auto auto auto;gap:2px 8px;margin-top:6px;padding-top:6px;border-top:1px solid color-mix(in srgb,var(--card) 25%,transparent);align-items:center}
+.tip .rows i{width:8px;height:8px;outline:1px solid color-mix(in srgb,var(--card) 45%,transparent)}
+.tip .rows em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
 .empty{position:absolute;inset:0 0 28px 48px;display:grid;place-content:center;text-align:center;opacity:0;transition:opacity .4s;pointer-events:none;padding:16px}
 .empty.on{opacity:1;transition-delay:.9s}
 .empty strong{font:700 22px/1.1 "Space Grotesk",Inter,sans-serif}
@@ -61,14 +64,15 @@ h1{font:700 clamp(26px,3.2vw,34px)/1.05 "Space Grotesk",Inter,sans-serif;letter-
   </div>
 
   <footer class="legend">
-    <span><i class="sw"></i><span id="lgUnit">Recorded</span></span>
+    <span id="lgUnit"></span>
+    <span id="lgCats" style="gap:16px;flex-wrap:wrap"></span>
     <span><i class="sw gap"></i>No data</span>
     <span id="lgScale"></span>
     <span class="end">Sample data</span>
   </footer>
 </article>
 </main>
-<i class="probe" id="pInk" style="color:var(--ink)"></i><i class="probe" id="pMuted" style="color:var(--muted)"></i><i class="probe" id="pLine" style="color:var(--line)"></i><i class="probe" id="pCard" style="color:var(--card)"></i><i class="probe" id="pTile" style="color:var(--tile)"></i><i class="probe" id="pHi" style="color:var(--hi)"></i>
+<i class="probe" id="pInk" style="color:var(--ink)"></i><i class="probe" id="pMuted" style="color:var(--muted)"></i><i class="probe" id="pLine" style="color:var(--line)"></i><i class="probe" id="pCard" style="color:var(--card)"></i><i class="probe" id="pTile" style="color:var(--tile)"></i><i class="probe" id="pHi" style="color:var(--hi)"></i><i class="probe" id="pC0" style="color:var(--c0)"></i><i class="probe" id="pC1" style="color:var(--c1)"></i><i class="probe" id="pC2" style="color:var(--c2)"></i>
 
 <script>
 {
@@ -91,6 +95,16 @@ const views = [
    data: days.map(() => null),
    empty: 'No webhook endpoint is connected yet, so there are no deliveries to show.'}
 ];
+// Each view splits its daily total into three categories, listed bottom of the bar first.
+const split = (v, i, fn) => views[v].data.map((t, d) => { if (t == null) return null; const s = fn(d); const a = Math.round(t * s[0]), b = Math.round(t * s[1]); return [a, b, t - a - b]; });
+views[0].cats = ['Read', 'Write', 'Export'];
+views[0].parts = split(0, 0, d => { const e = d >= 12 ? .13 : .03; const w = .27 + (rnd() - .5) * .04; return [1 - e - w, w, e]; });
+views[1].cats = ['Members', 'Guests', 'Admins'];
+views[1].parts = split(1, 0, () => { const g = .13 + (rnd() - .5) * .03; return [.8 - g / 3, g, .2 - g * 2 / 3]; });
+views[2].cats = ['Auth', 'Rate limit', 'Timeout'];
+views[2].parts = split(2, 0, d => d === 22 ? [.86, .08, .06] : d === 23 ? [.72, .16, .12] : [.22 + (rnd() - .5) * .08, .44, .34 - (rnd() - .5) * .08]);
+views[3].cats = ['Delivered', 'Retried', 'Failed'];
+views[3].parts = views[3].data.map(() => null);
 
 const f0 = new Intl.DateTimeFormat('en-US', {month: 'short', day: 'numeric'});
 const f1 = new Intl.DateTimeFormat('en-US', {weekday: 'short', month: 'short', day: 'numeric'});
@@ -124,6 +138,7 @@ function layout() {
 const colX = c => x0 + c * cs;
 const rowY = r => B - r * cs - sz;
 const barOf = c => Math.floor(c / slot);
+const catAt = (c, r) => { const cut = geo.cut[barOf(c)] || []; const k = cut.findIndex(x => r < x); return k < 0 ? cut.length : k; };
 
 function build(d) {
   const m = Math.max(0, ...d.filter(v => v != null));
@@ -136,7 +151,9 @@ function build(d) {
   const h = d.map(v => v == null ? null : v > 0 ? Math.max(1, Math.round(v / max * rows)) : 0);
   const stacks = [];
   for (let c = 0; c < cols; c++) stacks.push(c % slot < bw && h[barOf(c)] ? h[barOf(c)] : 0);
-  return {max, stepV, h, stacks};
+  const parts = views[cur].parts;
+  const cut = h.map((n, i) => { if (!n) return []; let c = 0; return parts[i].slice(0, -1).map(v => Math.min(n, Math.round((c += v) / max * rows))); });
+  return {max, stepV, h, stacks, cut};
 }
 
 // ---------- particles ----------
@@ -146,7 +163,7 @@ let P = [], grains = [], geo = null, gapA = 0, running = false;
 function snap() {
   geo = build(views[cur].data);
   P = [];
-  geo.stacks.forEach((n, c) => { for (let r = 0; r < n; r++) P.push({c, ty: rowY(r), y: rowY(r), vy: 0, mode: 'rest', wait: 0}); });
+  geo.stacks.forEach((n, c) => { for (let r = 0; r < n; r++) P.push({c, k: catAt(c, r), ty: rowY(r), y: rowY(r), vy: 0, mode: 'rest', wait: 0}); });
   grains = []; gapA = 1;
   $('empty').classList.toggle('on', views[cur].data.every(v => v == null));
 }
@@ -170,6 +187,7 @@ function transition(intro) {
       if (k < drop) { p.ty = null; p.mode = 'fall'; p.vy = 0; p.wait = lag; }
       else {
         const ty = rowY(k - drop);
+        p.k = catAt(c, k - drop);
         p.ty = ty;
         if (Math.abs(ty - p.y) < .5) { p.y = ty; p.mode = 'rest'; }
         else if (ty > p.y) { p.mode = 'fall'; p.vy = 0; p.wait = lag; }
@@ -180,7 +198,7 @@ function transition(intro) {
     // Growing: new tiles drop one by one from above the chart and land on top of the bar, lowest first.
     for (let k = old.length; k < n; k++) {
       const y0 = T - cs * 2 - rnd() * cs * 3;
-      next.push({c, ty: rowY(k), y: y0, y0, vy: 450, mode: 'fall', drop: 1,
+      next.push({c, k: catAt(c, k), ty: rowY(k), y: y0, y0, vy: 450, mode: 'fall', drop: 1,
         wait: (intro ? barOf(c) * .016 : lagC * .8) + (k - old.length) * gapT + rnd() * .01});
     }
   });
@@ -241,6 +259,7 @@ function step(now) {
 // ---------- drawing ----------
 const colorOf = id => getComputedStyle($(id)).color;
 function draw() {
+  const cat = ['pC0', 'pC1', 'pC2'].map(colorOf), hiA = [1, .62, .34];
   const tile = colorOf('pTile'), hi = colorOf('pHi'), ink = colorOf('pInk'), muted = colorOf('pMuted'), line = colorOf('pLine'), card = colorOf('pCard');
   ctx.clearRect(0, 0, W, H);
   ctx.font = '12px Inter, system-ui, sans-serif';
@@ -285,14 +304,16 @@ function draw() {
     // they land pale and darken in place, so they never merge with the settled bar mid-flight.
     if (p.drop && p.mode === 'fall') {
       const f = Math.max(0, Math.min(1, (p.y - p.y0) / (p.ty - p.y0))), a = .04 + .36 * f * f;
-      ctx.fillStyle = tile;
+      ctx.fillStyle = cat[p.k ?? 0];
       for (let t = 3; t >= 1; t--) { ctx.globalAlpha = a * (1 - t / 4) * .6; ctx.fillRect(colX(p.c), Math.round(p.y - t * Math.min(sz * 1.5, p.vy * .008)), sz, sz); }
       ctx.globalAlpha = a; ctx.fillRect(colX(p.c), Math.round(p.y), sz, sz);
       continue;
     }
     const inSel = (sel >= 0 && p.c >= sel * slot && p.c < sel * slot + bw) || (h0 >= 0 && p.c >= h0 && p.c < h0 + bw);
-    ctx.globalAlpha = (p.a ?? 1) * (inSel ? 1 : 1 - .72 * dimA); // other bars fade back when one is selected
-    ctx.fillStyle = p.c >= h0 && p.c < h0 + bw && h0 >= 0 ? hi : tile;
+    const isHov = h0 >= 0 && p.c >= h0 && p.c < h0 + bw, k = p.k ?? 0;
+    // other bars fade back when one is selected; the hovered bar shows its categories as orange tints
+    ctx.globalAlpha = (p.a ?? 1) * (inSel ? 1 : 1 - .72 * dimA) * (isHov ? hiA[k] : 1);
+    ctx.fillStyle = isHov ? hi : cat[k];
     ctx.fillRect(colX(p.c), Math.round(p.y), sz, sz);
   }
   ctx.globalAlpha = 1; ctx.fillStyle = tile;
@@ -317,7 +338,8 @@ function gapRun(a, b, muted, card) {
 // ---------- copy ----------
 function copy() {
   const v = views[cur], has = v.data.some(n => n != null);
-  $('lgUnit').textContent = v.unit;
+  $('lgUnit').textContent = v.unit + ':';
+  $('lgCats').innerHTML = v.cats.map((c, k) => `<span><i class="sw" style="background:var(--c${k})"></i>${c}</span>`).reverse().join('');
   $('lgScale').textContent = has ? `1 square ≈ ${short(geo.max / rows)}` : '';
   $('emptyTxt').textContent = v.empty || '';
   const known = v.data.filter(n => n != null);
@@ -348,10 +370,21 @@ function pick(e) {
   if (!running) draw();
 }
 function showTip(i) {
-  const v = views[cur].data[i];
+  const V = views[cur], v = V.data[i];
   tip.innerHTML = '<b></b><span></span>';
   tip.firstChild.textContent = v == null ? 'No data' : num(v);
   tip.lastChild.textContent = f1.format(days[i]);
+  if (v != null) {
+    // breakdown, top category first to match the stack
+    const rows = document.createElement('div'); rows.className = 'rows';
+    V.cats.map((c, k) => [c, k]).reverse().forEach(([c, k]) => {
+      const sw = document.createElement('i'); sw.style.background = `var(--c${k})`;
+      const name = document.createElement('span'); name.textContent = c;
+      const val = document.createElement('em'); val.textContent = num(V.parts[i][k]);
+      rows.append(sw, name, val);
+    });
+    tip.append(rows);
+  }
   const cx = colX(i * slot), tw = tip.offsetWidth;
   tip.style.left = Math.max(0, Math.min(W - tw, cx + bw * cs + 8 + tw > W ? cx - tw - 8 : cx + bw * cs + 8)) + 'px';
   tip.style.opacity = 1;

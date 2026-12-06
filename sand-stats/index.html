@@ -206,13 +206,17 @@ function step(now) {
     if (p.mode === 'rest') continue;
     busy = true;
     if (p.wait > 0) { p.wait -= dt; continue; }
-    if (p.mode === 'fall') {
+    if (p.mode === 'settle') {
+      p.a = Math.min(1, p.a + dt / .45);
+      if (p.a >= 1) p.mode = 'rest';
+    } else if (p.mode === 'fall') {
       p.vy += G * dt; p.y += p.vy * dt;
       if (p.ty === null) { if (p.y >= B) dissolve(p); }
       else if (p.y >= p.ty) {
         p.y = p.ty;
         if (p.drop === 1 && p.vy > 300) { p.drop = 2; p.vy *= -.14; } // small bounce as it lands
-        else { p.mode = 'rest'; p.drop = 0; }
+        else if (p.drop) { p.mode = 'settle'; p.drop = 0; p.a = .4; } // lands pale, then darkens in place
+        else p.mode = 'rest';
       }
     } else {
       p.k = Math.min(1, p.k + dt / p.dur);
@@ -275,8 +279,16 @@ function draw() {
   ctx.save(); ctx.beginPath(); ctx.rect(x0 - 1, T - 2, cols * cs + 2, B - T + 2); ctx.clip();
   for (const p of P) {
     if (p.drop && p.wait > 0) continue; // queued tiles stay hidden until they start to fall
-    // Falling tiles start faint and darken as they near the bar, so they read apart from settled tiles.
-    ctx.globalAlpha = p.drop && p.mode === 'fall' ? .15 + .6 * Math.max(0, Math.min(1, (p.y - p.y0) / (p.ty - p.y0))) : p.a ?? 1;
+    // Falling tiles are a soft streak that is nearly invisible at the top and gains tone on the way down;
+    // they land pale and darken in place, so they never merge with the settled bar mid-flight.
+    if (p.drop && p.mode === 'fall') {
+      const f = Math.max(0, Math.min(1, (p.y - p.y0) / (p.ty - p.y0))), a = .04 + .36 * f * f;
+      ctx.fillStyle = tile;
+      for (let t = 3; t >= 1; t--) { ctx.globalAlpha = a * (1 - t / 4) * .6; ctx.fillRect(colX(p.c), Math.round(p.y - t * Math.min(sz * 1.5, p.vy * .008)), sz, sz); }
+      ctx.globalAlpha = a; ctx.fillRect(colX(p.c), Math.round(p.y), sz, sz);
+      continue;
+    }
+    ctx.globalAlpha = p.a ?? 1;
     ctx.fillStyle = p.c >= h0 && p.c < h0 + bw && h0 >= 0 ? hi : tile;
     ctx.fillRect(colX(p.c), Math.round(p.y), sz, sz);
   }

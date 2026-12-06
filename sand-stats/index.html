@@ -43,10 +43,10 @@ h1{font:700 clamp(26px,3.2vw,34px)/1.05 "Space Grotesk",Inter,sans-serif;letter-
 .legend span{display:inline-flex;gap:8px;align-items:center}
 .legend .end{margin-left:auto}
 .sw{width:10px;height:10px;background:var(--tile)}
-/* category marks: solid squares, horizontal dashes, small crosses - the same shapes the tiles use */
+/* category marks: solid squares, horizontal dashes, vertical dashes - the same marks the tiles use */
 .k0{background:var(--sc)}
 .k1{background:repeating-linear-gradient(to bottom,transparent 0 1px,var(--sc) 1px 2.5px,transparent 2.5px 3.5px)}
-.k2{background:linear-gradient(45deg,transparent 42%,var(--sc) 42% 58%,transparent 58%) 0 0/5px 5px,linear-gradient(-45deg,transparent 42%,var(--sc) 42% 58%,transparent 58%) 0 0/5px 5px}
+.k2{background:repeating-linear-gradient(to right,transparent 0 1px,var(--sc) 1px 2.5px,transparent 2.5px 3.5px)}
 .fig:focus-visible{outline:2px solid var(--ink);outline-offset:6px;border-radius:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sw.hi{background:var(--hi)}
@@ -268,12 +268,12 @@ function step(now) {
 // ---------- drawing ----------
 const colorOf = id => getComputedStyle($(id)).color;
 // Category is shown by shape as well as tone, so it never relies on colour alone.
+const BAND_GAP = 3; // extra px between category bands so each boundary reads as a clear break
 function tileAt(x, y, k) {
+  y -= k * BAND_GAP;
   const m = Math.floor(sz / 2);
-  if (k === 1) ctx.fillRect(x, y + m, sz, 1);          // dash
-  else if (k === 2) {                                  // x: both diagonals of the tile
-    for (let i = 0; i < sz; i++) { ctx.fillRect(x + i, y + i, 1, 1); if (i !== sz - 1 - i) ctx.fillRect(x + sz - 1 - i, y + i, 1, 1); }
-  }
+  if (k === 1) ctx.fillRect(x, y + m, sz, 1);          // horizontal dash
+  else if (k === 2) ctx.fillRect(x + m, y, 1, sz);      // vertical dash
   else ctx.fillRect(x, y, sz, sz);                     // solid
 }
 function draw() {

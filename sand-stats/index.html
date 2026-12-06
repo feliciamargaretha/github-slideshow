@@ -13,7 +13,7 @@
    COLOUR monochrome: white card on pale grey ground, near-black ink, two greys; night inverts
    TYPE Space Grotesk for the title, Inter for text
    LAYOUT title and tabs on one row, full-width chart, legend footer; tabs drop under the title below 600px */
-:root{color-scheme:light dark;--bg:light-dark(#eeeeee,#050505);--card:light-dark(#ffffff,#121212);--ink:light-dark(#0b0b0b,#f2f2f2);--muted:light-dark(#6e6e6e,#9a9a9a);--line:light-dark(#e4e4e4,#262626);--soft:light-dark(#f4f4f4,#1b1b1b);--tile:light-dark(#707070,#929292);--hi:light-dark(#ff6a00,#ff8a3d);--c0:light-dark(#161616,#f2f2f2);--c1:light-dark(#8a8a8a,#8a8a8a);--c2:light-dark(#dedede,#2f2f2f);--edge:light-dark(#6f6f6f,#a0a0a0)}
+:root{color-scheme:light dark;--bg:light-dark(#eeeeee,#050505);--card:light-dark(#ffffff,#121212);--ink:light-dark(#0b0b0b,#f2f2f2);--muted:light-dark(#6e6e6e,#9a9a9a);--line:light-dark(#e4e4e4,#262626);--soft:light-dark(#f4f4f4,#1b1b1b);--tile:light-dark(#707070,#929292);--hi:light-dark(#ff6a00,#ff8a3d);--c0:light-dark(#161616,#f2f2f2);--c1:light-dark(#5a5a5a,#a8a8a8);--c2:light-dark(#949494,#646464)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -36,7 +36,7 @@ h1{font:700 clamp(26px,3.2vw,34px)/1.05 "Space Grotesk",Inter,sans-serif;letter-
 .tip .rows i{width:9px;height:9px}
 .tip .k0{background:var(--card)}
 .tip .k1{background:color-mix(in srgb,var(--card) 50%,transparent)}
-.tip .k2{background:transparent;box-shadow:inset 0 0 0 1px var(--card)}
+.tip .k2{background:color-mix(in srgb,var(--card) 22%,transparent)}
 .tip .rows em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
 .empty{position:absolute;inset:0 0 28px 48px;display:grid;place-content:center;text-align:center;opacity:0;transition:opacity .4s;pointer-events:none;padding:16px}
 .empty.on{opacity:1;transition-delay:.9s}
@@ -46,10 +46,14 @@ h1{font:700 clamp(26px,3.2vw,34px)/1.05 "Space Grotesk",Inter,sans-serif;letter-
 .legend span{display:inline-flex;gap:8px;align-items:center}
 .legend .end{margin-left:auto}
 .sw{width:10px;height:10px;background:var(--tile)}
-/* categories: near-black, mid grey, and a pale band boxed in by an outline */
+/* categories: three solid tones in even steps, darkest at the base; the lightest still has 3:1 against the card */
 .k0{background:var(--c0)}
 .k1{background:var(--c1)}
-.k2{background:var(--c2);box-shadow:inset 0 0 0 1px var(--edge)}
+.k2{background:var(--c2)}
+.lg{display:inline-flex;gap:8px;align-items:center;font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:6px;padding:4px 8px;margin:-5px -9px;cursor:pointer}
+.lg:hover{border-color:var(--line)}
+.lg[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+.lg:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .fig:focus-visible{outline:2px solid var(--ink);outline-offset:6px;border-radius:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sw.hi{background:var(--hi)}
@@ -84,7 +88,7 @@ h1{font:700 clamp(26px,3.2vw,34px)/1.05 "Space Grotesk",Inter,sans-serif;letter-
   </footer>
 </article>
 </main>
-<i class="probe" id="pInk" style="color:var(--ink)"></i><i class="probe" id="pMuted" style="color:var(--muted)"></i><i class="probe" id="pLine" style="color:var(--line)"></i><i class="probe" id="pCard" style="color:var(--card)"></i><i class="probe" id="pTile" style="color:var(--tile)"></i><i class="probe" id="pHi" style="color:var(--hi)"></i><i class="probe" id="pC0" style="color:var(--c0)"></i><i class="probe" id="pC1" style="color:var(--c1)"></i><i class="probe" id="pC2" style="color:var(--c2)"></i><i class="probe" id="pEdge" style="color:var(--edge)"></i>
+<i class="probe" id="pInk" style="color:var(--ink)"></i><i class="probe" id="pMuted" style="color:var(--muted)"></i><i class="probe" id="pLine" style="color:var(--line)"></i><i class="probe" id="pCard" style="color:var(--card)"></i><i class="probe" id="pTile" style="color:var(--tile)"></i><i class="probe" id="pHi" style="color:var(--hi)"></i><i class="probe" id="pC0" style="color:var(--c0)"></i><i class="probe" id="pC1" style="color:var(--c1)"></i><i class="probe" id="pC2" style="color:var(--c2)"></i>
 
 <script>
 {
@@ -129,7 +133,7 @@ const $ = id => document.getElementById(id);
 const fig = $('fig'), cv = $('cv'), ctx = cv.getContext('2d'), tip = $('tip'), tabs = $('tabs');
 tabs.innerHTML = views.map((v, i) => `<button class="tab" role="tab" id="tab${i}" aria-controls="fig" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${v.label}</button>`).join('');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-let cur = 0, hover = -1, sel = -1, dimA = 0; // sel: clicked bar; dimA eases 0..1 as the other bars mute
+let cur = 0, hover = -1, sel = -1, dimA = 0, catFocus = -1; // sel: clicked bar; dimA eases 0..1 as the other bars mute
 
 // ---------- geometry: a grid of squares, each bar a few squares wide ----------
 let W = 0, H = 0, L = 48, R = 4, T = 14, B = 0, cs = 6, sz = 5, cols = 0, rows = 0, slot = 3, bw = 2, x0 = 0;
@@ -270,8 +274,8 @@ function step(now) {
 
 // ---------- drawing ----------
 const colorOf = id => getComputedStyle($(id)).color;
-// Categories differ by big steps in lightness plus structure (the top band is outlined),
-// so they never rely on colour or fine texture alone.
+// Categories differ by even steps in lightness, their place in the stack and the gaps between bands;
+// clicking a legend item isolates one category when a stronger contrast is needed.
 const BAND_GAP = 3; // extra px between category bands so each boundary reads as a clear break
 function tileAt(x, y, k) { ctx.fillRect(x, y - k * BAND_GAP, sz, sz); }
 function draw() {
@@ -314,7 +318,6 @@ function draw() {
   }
 
   ctx.save(); ctx.beginPath(); ctx.rect(x0 - 1, T - 2, cols * cs + 2, B - T + 2); ctx.clip();
-  const box = {}; // per bar: vertical extent of the settled top-category tiles, for its outline
   for (const p of P) {
     if (p.drop && p.wait > 0) continue; // queued tiles stay hidden until they start to fall
     // Falling tiles are a soft streak that is nearly invisible at the top and gains tone on the way down;
@@ -329,21 +332,9 @@ function draw() {
     const inSel = (sel >= 0 && p.c >= sel * slot && p.c < sel * slot + bw) || (h0 >= 0 && p.c >= h0 && p.c < h0 + bw);
     const isHov = h0 >= 0 && p.c >= h0 && p.c < h0 + bw, k = p.k ?? 0;
     // other bars fade back when one is selected; the hovered bar shows its categories as orange tints
-    ctx.globalAlpha = (p.a ?? 1) * (inSel ? 1 : 1 - .72 * dimA) * (isHov ? hiA[k] : 1);
+    ctx.globalAlpha = (p.a ?? 1) * (inSel ? 1 : 1 - .72 * dimA) * (isHov ? hiA[k] : 1) * (catFocus >= 0 && k !== catFocus ? .14 : 1);
     ctx.fillStyle = isHov ? hi : cat[k];
     tileAt(colX(p.c), Math.round(p.y), k);
-    if (k === 2 && p.ty !== null && (p.mode === 'rest' || p.mode === 'settle')) {
-      const b = barOf(p.c), y = Math.round(p.y) - 2 * BAND_GAP, e = box[b] || (box[b] = {t: y, b: y, a: ctx.globalAlpha / (isHov ? hiA[2] : 1), hov: isHov});
-      e.t = Math.min(e.t, y); e.b = Math.max(e.b, y + sz);
-    }
-  }
-  // Outline around the pale top band so it stands out from the card and from the band below.
-  const edge = colorOf('pEdge');
-  ctx.lineWidth = 1;
-  for (const b in box) {
-    const e = box[b], x = colX(b * slot);
-    ctx.globalAlpha = e.a; ctx.strokeStyle = e.hov ? hi : edge;
-    ctx.strokeRect(x - 1.5, e.t - 1.5, bw * cs - (cs - sz) + 3, e.b - e.t + 3);
   }
   ctx.globalAlpha = 1; ctx.fillStyle = tile;
   for (const g of grains) { ctx.globalAlpha = Math.max(0, 1 - g.t / g.life); ctx.fillRect(g.x, g.y, g.s, g.s); }
@@ -368,7 +359,7 @@ function gapRun(a, b, muted, card) {
 function copy() {
   const v = views[cur], has = v.data.some(n => n != null);
   $('lgUnit').textContent = v.unit + ':';
-  $('lgCats').innerHTML = v.cats.map((c, k) => `<span><i class="sw k${k}"></i>${c}</span>`).reverse().join('');
+  $('lgCats').innerHTML = v.cats.map((c, k) => `<button class="lg" type="button" data-k="${k}" aria-pressed="${catFocus === k}"><i class="sw k${k}"></i>${c}</button>`).reverse().join('');
   $('lgScale').textContent = has ? `1 square ≈ ${short(geo.max / rows)}` : '';
   $('emptyTxt').textContent = v.empty || '';
   const known = v.data.filter(n => n != null);
@@ -385,7 +376,7 @@ function setView(i, focus) {
   cur = i;
   [...tabs.children].forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
   if (focus) tabs.children[i].focus();
-  hover = -1; sel = -1; dimA = 0; tip.style.opacity = 0;
+  hover = -1; sel = -1; dimA = 0; catFocus = -1; tip.style.opacity = 0;
   transition(false); copy();
 }
 tabs.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) setView([...tabs.children].indexOf(b)); });
@@ -432,6 +423,15 @@ fig.addEventListener('click', e => {
   const i = barAt(e);
   sel = i < 0 || i === sel || views[cur].data.every(v => v == null) ? -1 : i;
   kick();
+});
+// Legend: click a category to isolate it in every bar; click it again to show all.
+$('lgCats').addEventListener('click', e => {
+  const b = e.target.closest('.lg'); if (!b) return;
+  const k = +b.dataset.k;
+  catFocus = catFocus === k ? -1 : k;
+  [...$('lgCats').children].forEach(x => x.setAttribute('aria-pressed', +x.dataset.k === catFocus));
+  $('live').textContent = catFocus < 0 ? 'Showing all categories.' : `Showing ${views[cur].cats[k]} only.`;
+  if (!running) draw();
 });
 // Keyboard: arrows move through the days like hovering, Enter or Space selects, Escape clears.
 const say = i => {

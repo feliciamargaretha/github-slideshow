@@ -13,7 +13,7 @@
    COLOUR monochrome: white card on pale grey ground, near-black ink, two greys; night inverts
    TYPE Space Grotesk for the title, Inter for text
    LAYOUT title and tabs on one row, full-width chart, legend footer; tabs drop under the title below 600px */
-:root{color-scheme:light dark;--bg:light-dark(#eeeeee,#050505);--card:light-dark(#ffffff,#121212);--ink:light-dark(#0b0b0b,#f2f2f2);--muted:light-dark(#6e6e6e,#9a9a9a);--line:light-dark(#e4e4e4,#262626);--soft:light-dark(#f4f4f4,#1b1b1b);--tile:light-dark(#707070,#929292);--hi:light-dark(#ff6a00,#ff8a3d);--c0:light-dark(#161616,#f2f2f2);--c1:light-dark(#5a5a5a,#a8a8a8);--c2:light-dark(#949494,#646464)}
+:root{color-scheme:light dark;--bg:light-dark(#eeeeee,#050505);--card:light-dark(#ffffff,#121212);--ink:light-dark(#0b0b0b,#f2f2f2);--muted:light-dark(#6e6e6e,#9a9a9a);--line:light-dark(#e4e4e4,#262626);--soft:light-dark(#f4f4f4,#1b1b1b);--tile:light-dark(#707070,#929292);--hi:light-dark(#ff6a00,#ff8a3d);--k0:light-dark(#ff6a00,#ff8a3d);--k1:light-dark(#0072b2,#56b4e9);--k2:light-dark(#009e73,#2ec4a0)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -44,10 +44,10 @@ h1{font:700 clamp(26px,3.2vw,34px)/1.05 "Space Grotesk",Inter,sans-serif;letter-
 .legend span{display:inline-flex;gap:8px;align-items:center}
 .legend .end{margin-left:auto}
 .sw{width:10px;height:10px;background:var(--tile)}
-/* categories: bars are one grey; a hovered or selected bar reveals its categories as three strengths of orange */
-.k0{background:var(--hi)}
-.k1{background:color-mix(in srgb,var(--hi) 62%,var(--card))}
-.k2{background:color-mix(in srgb,var(--hi) 34%,var(--card))}
+/* categories: hidden in grey until the light falls on a bar; then orange, blue and bluish green (colour-blind safe set) */
+.k0{background:var(--k0)}
+.k1{background:var(--k1)}
+.k2{background:var(--k2)}
 .lg{display:inline-flex;gap:8px;align-items:center;font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:6px;padding:4px 8px;margin:-5px -9px;cursor:pointer}
 .lg:hover{border-color:var(--line)}
 .lg[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
@@ -86,7 +86,7 @@ h1{font:700 clamp(26px,3.2vw,34px)/1.05 "Space Grotesk",Inter,sans-serif;letter-
   </footer>
 </article>
 </main>
-<i class="probe" id="pInk" style="color:var(--ink)"></i><i class="probe" id="pMuted" style="color:var(--muted)"></i><i class="probe" id="pLine" style="color:var(--line)"></i><i class="probe" id="pCard" style="color:var(--card)"></i><i class="probe" id="pTile" style="color:var(--tile)"></i><i class="probe" id="pHi" style="color:var(--hi)"></i><i class="probe" id="pC0" style="color:var(--c0)"></i><i class="probe" id="pC1" style="color:var(--c1)"></i><i class="probe" id="pC2" style="color:var(--c2)"></i>
+<i class="probe" id="pInk" style="color:var(--ink)"></i><i class="probe" id="pMuted" style="color:var(--muted)"></i><i class="probe" id="pLine" style="color:var(--line)"></i><i class="probe" id="pCard" style="color:var(--card)"></i><i class="probe" id="pTile" style="color:var(--tile)"></i><i class="probe" id="pHi" style="color:var(--hi)"></i><i class="probe" id="pK0" style="color:var(--k0)"></i><i class="probe" id="pK1" style="color:var(--k1)"></i><i class="probe" id="pK2" style="color:var(--k2)"></i>
 
 <script>
 {
@@ -131,7 +131,8 @@ const $ = id => document.getElementById(id);
 const fig = $('fig'), cv = $('cv'), ctx = cv.getContext('2d'), tip = $('tip'), tabs = $('tabs');
 tabs.innerHTML = views.map((v, i) => `<button class="tab" role="tab" id="tab${i}" aria-controls="fig" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${v.label}</button>`).join('');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-let cur = 0, hover = -1, sel = -1, dimA = 0, catFocus = -1; // sel: clicked bar; dimA eases 0..1 as the other bars mute
+let cur = 0, hover = -1, sel = -1, dimA = 0, catFocus = -1, catRev = 0;
+const rev = new Float32Array(N); // per bar: 0 = grey, 1 = colours fully revealed // sel: clicked bar; dimA eases 0..1 as the other bars mute
 
 // ---------- geometry: a grid of squares, each bar a few squares wide ----------
 let W = 0, H = 0, L = 48, R = 4, T = 14, B = 0, cs = 6, sz = 5, cols = 0, rows = 0, slot = 3, bw = 2, x0 = 0;
@@ -266,19 +267,25 @@ function step(now) {
   if (gapA < 1) { gapA = Math.min(1, gapA + dt * 1.5); busy = true; }
   const dimT = sel >= 0 ? 1 : 0;
   if (dimA !== dimT) { dimA = dimT ? Math.min(1, dimA + dt / .22) : Math.max(0, dimA - dt / .22); busy = true; }
+  for (let b = 0; b < N; b++) {
+    const t = b === hover || b === sel ? 1 : 0;
+    if (rev[b] !== t) { rev[b] = t ? Math.min(1, rev[b] + dt / .45) : Math.max(0, rev[b] - dt / .3); busy = true; }
+  }
+  const ct = catFocus >= 0 ? 1 : 0;
+  if (catRev !== ct) { catRev = ct ? Math.min(1, catRev + dt / .35) : Math.max(0, catRev - dt / .25); busy = true; }
   draw();
   if (busy) requestAnimationFrame(step); else running = false;
 }
 
 // ---------- drawing ----------
 const colorOf = id => getComputedStyle($(id)).color;
-// Bars show the total in one grey. A hovered or selected bar reveals its categories in three strengths of
-// orange (the tooltip lists the values, so the breakdown never relies on colour alone). Clicking a legend item
-// picks out one category in every bar, for comparing it across days.
+// Bars show the total in one grey. When the light falls on a bar (hover, keyboard or select), its categories
+// reveal their own colours, washing down from the top of the bar. The tooltip lists the values, so the
+// breakdown never relies on colour alone. Clicking a legend item lights one category in every bar.
 const BAND_GAP = 0; // no gaps: the bar reads as one total
 function tileAt(x, y, k) { ctx.fillRect(x, y - k * BAND_GAP, sz, sz); }
 function draw() {
-  const hiA = [1, .62, .34];
+  const kc = ['pK0', 'pK1', 'pK2'].map(colorOf), WASH = 70; // px of soft edge on the colour wash
   const tile = colorOf('pTile'), hi = colorOf('pHi'), ink = colorOf('pInk'), muted = colorOf('pMuted'), line = colorOf('pLine'), card = colorOf('pCard');
   ctx.clearRect(0, 0, W, H);
   ctx.font = '12px Inter, system-ui, sans-serif';
@@ -330,11 +337,16 @@ function draw() {
     }
     const inSel = (sel >= 0 && p.c >= sel * slot && p.c < sel * slot + bw) || (h0 >= 0 && p.c >= h0 && p.c < h0 + bw);
     const isHov = h0 >= 0 && p.c >= h0 && p.c < h0 + bw, k = p.k ?? 0;
-    const open = isHov || (sel >= 0 && p.c >= sel * slot && p.c < sel * slot + bw); // breakdown revealed
     // other bars fade back when one is selected; the hovered bar shows its categories as orange tints
-    ctx.globalAlpha = (p.a ?? 1) * (inSel ? 1 : 1 - .72 * dimA) * (open ? hiA[k] : 1) * (catFocus >= 0 && k !== catFocus ? .14 : 1);
-    ctx.fillStyle = open ? hi : tile;
+    const base = (p.a ?? 1) * (inSel ? 1 : 1 - .72 * dimA) * (catFocus >= 0 && k !== catFocus ? .14 : 1);
+    ctx.globalAlpha = base; ctx.fillStyle = tile;
     tileAt(colX(p.c), Math.round(p.y), k);
+    // colour wash: how far the light has travelled down this bar
+    const b = barOf(p.c), hb = geo.h[b];
+    let lit = 0;
+    if (hb) { const top = rowY(hb - 1), span = B - top; lit = Math.max(0, Math.min(1, (rev[b] * (span + WASH) - (p.y - top)) / WASH)); }
+    if (catFocus === k) lit = Math.max(lit, catRev);
+    if (lit > 0) { ctx.globalAlpha = base * lit; ctx.fillStyle = kc[k]; tileAt(colX(p.c), Math.round(p.y), k); }
   }
   ctx.globalAlpha = 1; ctx.fillStyle = tile;
   for (const g of grains) { ctx.globalAlpha = Math.max(0, 1 - g.t / g.life); ctx.fillRect(g.x, g.y, g.s, g.s); }
@@ -376,7 +388,7 @@ function setView(i, focus) {
   cur = i;
   [...tabs.children].forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
   if (focus) tabs.children[i].focus();
-  hover = -1; sel = -1; dimA = 0; catFocus = -1; tip.style.opacity = 0;
+  hover = -1; sel = -1; dimA = 0; catFocus = -1; catRev = 0; rev.fill(0); tip.style.opacity = 0;
   transition(false); copy();
 }
 tabs.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) setView([...tabs.children].indexOf(b)); });
@@ -389,10 +401,10 @@ tabs.addEventListener('keydown', e => {
 function pick(e) {
   const r = fig.getBoundingClientRect(), x = e.clientX - r.left;
   const i = Math.floor((x - x0) / (slot * cs));
-  if (i < 0 || i >= N || views[cur].data.every(v => v == null)) { hover = -1; tip.style.opacity = 0; if (!running) draw(); return; }
+  if (i < 0 || i >= N || views[cur].data.every(v => v == null)) { hover = -1; tip.style.opacity = 0; kick(); return; }
   hover = i;
   showTip(i);
-  if (!running) draw();
+  kick();
 }
 function showTip(i) {
   const V = views[cur], v = V.data[i];
@@ -417,7 +429,7 @@ function showTip(i) {
 const barAt = e => { const i = Math.floor((e.clientX - fig.getBoundingClientRect().left - x0) / (slot * cs)); return i >= 0 && i < N ? i : -1; };
 fig.addEventListener('pointermove', pick);
 fig.addEventListener('pointerdown', pick);
-fig.addEventListener('pointerleave', () => { hover = -1; if (sel >= 0) showTip(sel); else tip.style.opacity = 0; if (!running) draw(); });
+fig.addEventListener('pointerleave', () => { hover = -1; if (sel >= 0) showTip(sel); else tip.style.opacity = 0; kick(); });
 // Click a bar to select it and mute the rest; click it again, click empty space or press Escape to clear.
 fig.addEventListener('click', e => {
   const i = barAt(e);
@@ -428,10 +440,11 @@ fig.addEventListener('click', e => {
 $('lgCats').addEventListener('click', e => {
   const b = e.target.closest('.lg'); if (!b) return;
   const k = +b.dataset.k;
+  if (catFocus >= 0 && catFocus !== k) catRev = 0; // switching category: wash the new one in from grey
   catFocus = catFocus === k ? -1 : k;
   $('lgCats').querySelectorAll('.lg').forEach(x => x.setAttribute('aria-pressed', +x.dataset.k === catFocus));
   $('live').textContent = catFocus < 0 ? 'Showing all categories.' : `Showing ${views[cur].cats[k]} only.`;
-  if (!running) draw();
+  kick();
 });
 // Keyboard: arrows move through the days like hovering, Enter or Space selects, Escape clears.
 const say = i => {

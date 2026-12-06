@@ -13,7 +13,7 @@
    COLOUR monochrome: white card on pale grey ground, near-black ink, two greys; night inverts
    TYPE Space Grotesk for the title, Inter for text
    LAYOUT title and tabs on one row, full-width chart, legend footer; tabs drop under the title below 600px */
-:root{color-scheme:light dark;--bg:light-dark(#eeeeee,#050505);--card:light-dark(#ffffff,#121212);--ink:light-dark(#0b0b0b,#f2f2f2);--muted:light-dark(#6e6e6e,#9a9a9a);--line:light-dark(#e4e4e4,#262626);--soft:light-dark(#f4f4f4,#1b1b1b);--tile:light-dark(#707070,#929292);--hi:light-dark(#ff6a00,#ff8a3d);--k0:var(--ink);--k1:light-dark(#8c8c8c,#7c7c7c);--k2:var(--card)}
+:root{color-scheme:light dark;--bg:light-dark(#eeeeee,#050505);--card:light-dark(#ffffff,#121212);--ink:light-dark(#0b0b0b,#f2f2f2);--muted:light-dark(#6e6e6e,#9a9a9a);--line:light-dark(#e4e4e4,#262626);--soft:light-dark(#f4f4f4,#1b1b1b);--tile:light-dark(#707070,#929292);--hi:light-dark(#ff6a00,#ff8a3d)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -33,7 +33,7 @@ h1{font:700 clamp(26px,3.2vw,34px)/1.05 "Space Grotesk",Inter,sans-serif;letter-
 .tip{position:absolute;top:6px;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 14px rgb(0 0 0/.08);border-radius:6px;padding:6px 10px;font-size:13px;line-height:1.35;white-space:nowrap;opacity:0;transition:opacity .12s}
 .tip b{display:block;font:600 15px "Space Grotesk",Inter,sans-serif}
 .tip .rows{display:grid;grid-template-columns:auto auto auto;gap:2px 8px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line);align-items:center}
-.tip .rows i{width:9px;height:9px}
+.tip .rows i{display:block;width:11px;height:11px}
 
 .tip .rows em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
 .empty{position:absolute;inset:0 0 28px 48px;display:grid;place-content:center;text-align:center;opacity:0;transition:opacity .4s;pointer-events:none;padding:16px}
@@ -44,11 +44,10 @@ h1{font:700 clamp(26px,3.2vw,34px)/1.05 "Space Grotesk",Inter,sans-serif;letter-
 .legend span{display:inline-flex;gap:8px;align-items:center}
 .legend .end{margin-left:auto}
 .sw{width:10px;height:10px;background:var(--tile)}
-/* categories: hidden in grey until the orange light falls on a bar; then black, grey, and white with an outline.
-   The light is the only colour; what it reveals stays monochrome. (Inverted in dark mode.) */
-.k0{background:var(--k0)}
-.k1{background:var(--k1)}
-.k2{background:var(--k2);box-shadow:inset 0 0 0 1px var(--ink)}
+/* categories: bars are one grey; when the orange light falls on a bar its tiles turn into orange marks,
+   one shape per category: x, triangle, circle */
+.gl{width:11px;height:11px;flex:none;display:block;overflow:visible}
+.gl *{fill:none;stroke:var(--hi);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .lg{display:inline-flex;gap:8px;align-items:center;font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:6px;padding:4px 8px;margin:-5px -9px;cursor:pointer}
 .lg:hover{border-color:var(--line)}
 .lg[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
@@ -87,7 +86,7 @@ h1{font:700 clamp(26px,3.2vw,34px)/1.05 "Space Grotesk",Inter,sans-serif;letter-
   </footer>
 </article>
 </main>
-<i class="probe" id="pInk" style="color:var(--ink)"></i><i class="probe" id="pMuted" style="color:var(--muted)"></i><i class="probe" id="pLine" style="color:var(--line)"></i><i class="probe" id="pCard" style="color:var(--card)"></i><i class="probe" id="pTile" style="color:var(--tile)"></i><i class="probe" id="pHi" style="color:var(--hi)"></i><i class="probe" id="pK0" style="color:var(--k0)"></i><i class="probe" id="pK1" style="color:var(--k1)"></i><i class="probe" id="pK2" style="color:var(--k2)"></i>
+<i class="probe" id="pInk" style="color:var(--ink)"></i><i class="probe" id="pMuted" style="color:var(--muted)"></i><i class="probe" id="pLine" style="color:var(--line)"></i><i class="probe" id="pCard" style="color:var(--card)"></i><i class="probe" id="pTile" style="color:var(--tile)"></i><i class="probe" id="pHi" style="color:var(--hi)"></i>
 
 <script>
 {
@@ -207,7 +206,7 @@ function transition(intro) {
         p.ty = ty;
         if (Math.abs(ty - p.y) < .5) { p.y = ty; p.mode = 'rest'; }
         else if (ty > p.y) { p.mode = 'fall'; p.vy = 0; p.wait = lag; }
-        else { p.mode = 'lift'; p.y0 = p.y; p.k = 0; p.dur = .4; p.wait = lag; }
+        else { p.mode = 'lift'; p.y0 = p.y; p.t = 0; p.dur = .4; p.wait = lag; }
       }
       next.push(p);
     });
@@ -253,9 +252,9 @@ function step(now) {
         else p.mode = 'rest';
       }
     } else {
-      p.k = Math.min(1, p.k + dt / p.dur);
-      p.y = p.y0 + (p.ty - p.y0) * (1 - (1 - p.k) ** 3);
-      if (p.k >= 1) p.mode = 'rest';
+      p.t = Math.min(1, p.t + dt / p.dur);
+      p.y = p.y0 + (p.ty - p.y0) * (1 - (1 - p.t) ** 3);
+      if (p.t >= 1) p.mode = 'rest';
     }
   }
   P = P.filter(p => p.mode !== 'gone');
@@ -285,8 +284,27 @@ const colorOf = id => getComputedStyle($(id)).color;
 // breakdown never relies on colour alone. Clicking a legend item lights one category in every bar.
 const BAND_GAP = 0; // no gaps: the bar reads as one total
 function tileAt(x, y, k) { ctx.fillRect(x, y - k * BAND_GAP, sz, sz); }
+// How lit a point at height y in bar b is: the light washes down from the bar's top, with a soft edge.
+const WASH = 70;
+function litAt(b, k, y) {
+  const hb = geo.h[b];
+  if (!hb) return 0;
+  const top = rowY(hb - 1), span = B - top;
+  let lit = Math.max(0, Math.min(1, (rev[b] * (span + WASH) - (y - top)) / WASH));
+  if (catFocus === k) lit = Math.max(lit, catRev);
+  return lit;
+}
+// The three category marks: 0 = x, 1 = triangle, 2 = circle.
+function mark(k, x, y, r) {
+  ctx.beginPath();
+  if (k === 0) { ctx.moveTo(x - r, y - r); ctx.lineTo(x + r, y + r); ctx.moveTo(x + r, y - r); ctx.lineTo(x - r, y + r); }
+  else if (k === 1) { ctx.moveTo(x, y - r * 1.1); ctx.lineTo(x + r * 1.15, y + r * .9); ctx.lineTo(x - r * 1.15, y + r * .9); ctx.closePath(); }
+  else ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.stroke();
+}
+const GLYPH = ['<path d="M2 2 9 9M9 2 2 9"/>', '<path d="M5.5 1.5 10 9.5H1Z"/>', '<circle cx="5.5" cy="5.5" r="4"/>'];
+const glyphSvg = k => `<svg class="gl" viewBox="0 0 11 11" aria-hidden="true">${GLYPH[k]}</svg>`;
 function draw() {
-  const kc = ['pK0', 'pK1', 'pK2'].map(colorOf), WASH = 70; // px of soft edge on the colour wash
   const tile = colorOf('pTile'), hi = colorOf('pHi'), ink = colorOf('pInk'), muted = colorOf('pMuted'), line = colorOf('pLine'), card = colorOf('pCard');
   ctx.clearRect(0, 0, W, H);
   ctx.font = '12px Inter, system-ui, sans-serif';
@@ -326,7 +344,6 @@ function draw() {
   }
 
   ctx.save(); ctx.beginPath(); ctx.rect(x0 - 1, T - 2, cols * cs + 2, B - T + 2); ctx.clip();
-  const box = {}; // per bar: extent of the revealed white band, for its outline
   for (const p of P) {
     if (p.drop && p.wait > 0) continue; // queued tiles stay hidden until they start to fall
     // Falling tiles are a soft streak that is nearly invisible at the top and gains tone on the way down;
@@ -342,24 +359,31 @@ function draw() {
     const isHov = h0 >= 0 && p.c >= h0 && p.c < h0 + bw, k = p.k ?? 0;
     // other bars fade back when one is selected
     const base = (p.a ?? 1) * (inSel ? 1 : 1 - .72 * dimA) * (catFocus >= 0 && k !== catFocus ? .14 : 1);
-    ctx.globalAlpha = base; ctx.fillStyle = tile;
+    // where the light has reached, the grey tile gives way to the category's orange mark (drawn below)
+    const lit = p.mode === 'rest' ? litAt(barOf(p.c), k, p.y) : 0;
+    ctx.globalAlpha = base * (1 - lit); ctx.fillStyle = tile;
     tileAt(colX(p.c), Math.round(p.y), k);
-    // colour wash: how far the light has travelled down this bar
-    const b = barOf(p.c), hb = geo.h[b];
-    let lit = 0;
-    if (hb) { const top = rowY(hb - 1), span = B - top; lit = Math.max(0, Math.min(1, (rev[b] * (span + WASH) - (p.y - top)) / WASH)); }
-    if (catFocus === k) lit = Math.max(lit, catRev);
-    if (lit > 0) {
-      ctx.globalAlpha = base * lit; ctx.fillStyle = kc[k]; tileAt(colX(p.c), Math.round(p.y), k);
-      if (k === 2) { const y = Math.round(p.y), e = box[b] || (box[b] = {t: y, b: y + sz, a: 0}); e.t = Math.min(e.t, y); e.b = Math.max(e.b, y + sz); e.a = Math.max(e.a, base * lit); }
-    }
   }
-  // the white band gets a thin outline so it holds its shape against the card
-  ctx.lineWidth = 1; ctx.strokeStyle = ink;
-  for (const b in box) {
-    const e = box[b];
-    ctx.globalAlpha = e.a;
-    ctx.strokeRect(colX(b * slot) - 1.5, e.t - 1.5, bw * cs - (cs - sz) + 3, e.b - e.t + 3);
+  // Marks: a lit bar is redrawn as a grid of orange shapes on larger cells, one shape per category.
+  ctx.strokeStyle = hi; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const wpx = bw * cs - (cs - sz), n = Math.max(1, Math.round(wpx / 6.5)), g = wpx / n;
+  ctx.lineWidth = g > 5 ? 1.3 : 1;
+  for (let b = 0; b < N; b++) {
+    const hb = geo.h[b];
+    if (!hb || (rev[b] <= 0 && catRev <= 0)) continue;
+    const cut = [0, ...(geo.cut[b] || []), hb], xb = colX(b * slot);
+    const mult = b === hover || b === sel ? 1 : 1 - .72 * dimA;
+    for (let k = 0; k < 3; k++) {
+      if (!(cut[k + 1] > cut[k])) continue;
+      const yBot = rowY(cut[k]) + sz, yTop = rowY(cut[k + 1] - 1) - 1, segH = yBot - yTop;
+      const rowsN = Math.max(1, Math.round(segH / g)), gy = segH / rowsN, rad = Math.min(g, gy) * .34;
+      for (let j = 0; j < rowsN; j++) {
+        const cy = yBot - (j + .5) * gy, a = litAt(b, k, cy) * mult * (catFocus >= 0 && k !== catFocus ? .14 : 1);
+        if (a <= .01) continue;
+        ctx.globalAlpha = a;
+        for (let i = 0; i < n; i++) mark(k, xb + (i + .5) * g, cy, rad);
+      }
+    }
   }
   ctx.globalAlpha = 1; ctx.fillStyle = tile;
   for (const g of grains) { ctx.globalAlpha = Math.max(0, 1 - g.t / g.life); ctx.fillRect(g.x, g.y, g.s, g.s); }
@@ -384,7 +408,7 @@ function gapRun(a, b, muted, card) {
 function copy() {
   const v = views[cur], has = v.data.some(n => n != null);
   $('lgUnit').innerHTML = `<i class="sw"></i>${v.unit}`;
-  $('lgCats').innerHTML = '<span>Breakdown:</span>' + v.cats.map((c, k) => `<button class="lg" type="button" data-k="${k}" aria-pressed="${catFocus === k}"><i class="sw k${k}"></i>${c}</button>`).reverse().join('');
+  $('lgCats').innerHTML = '<span>Breakdown:</span>' + v.cats.map((c, k) => `<button class="lg" type="button" data-k="${k}" aria-pressed="${catFocus === k}">${glyphSvg(k)}${c}</button>`).reverse().join('');
   $('lgScale').textContent = has ? `1 square ≈ ${short(geo.max / rows)}` : '';
   $('emptyTxt').textContent = v.empty || '';
   const known = v.data.filter(n => n != null);
@@ -428,7 +452,7 @@ function showTip(i) {
     // breakdown, top category first to match the stack
     const rows = document.createElement('div'); rows.className = 'rows';
     V.cats.map((c, k) => [c, k]).reverse().forEach(([c, k]) => {
-      const sw = document.createElement('i'); sw.className = 'k' + k;
+      const sw = document.createElement('i'); sw.innerHTML = glyphSvg(k);
       const name = document.createElement('span'); name.textContent = c;
       const val = document.createElement('em'); val.textContent = num(V.parts[i][k]);
       rows.append(sw, name, val);

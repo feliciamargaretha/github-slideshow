@@ -13,7 +13,7 @@
    COLOUR monochrome: white card on pale grey ground, near-black ink, two greys; night inverts
    TYPE Space Grotesk for the title, Inter for text
    LAYOUT title and tabs on one row, full-width chart, legend footer; tabs drop under the title below 600px */
-:root{color-scheme:light dark;--bg:light-dark(#eeeeee,#050505);--card:light-dark(#ffffff,#121212);--ink:light-dark(#0b0b0b,#f2f2f2);--muted:light-dark(#6e6e6e,#9a9a9a);--line:light-dark(#e4e4e4,#262626);--soft:light-dark(#f4f4f4,#1b1b1b)}
+:root{color-scheme:light dark;--bg:light-dark(#eeeeee,#050505);--card:light-dark(#ffffff,#121212);--ink:light-dark(#0b0b0b,#f2f2f2);--muted:light-dark(#6e6e6e,#9a9a9a);--line:light-dark(#e4e4e4,#262626);--soft:light-dark(#f4f4f4,#1b1b1b);--tile:light-dark(#8a8a8a,#7c7c7c);--hi:light-dark(#ff6a00,#ff8a3d)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -39,7 +39,8 @@ h1{font:700 clamp(26px,3.2vw,34px)/1.05 "Space Grotesk",Inter,sans-serif;letter-
 .legend{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;border-top:1px solid var(--line);margin-top:18px;padding-top:16px;font-size:14px;color:var(--muted)}
 .legend span{display:inline-flex;gap:8px;align-items:center}
 .legend .end{margin-left:auto}
-.sw{width:10px;height:10px;background:var(--ink)}
+.sw{width:10px;height:10px;background:var(--tile)}
+.sw.hi{background:var(--hi)}
 .sw.gap{background:radial-gradient(var(--muted) 1px,transparent 1.5px) 0 0/4px 4px;outline:1px solid var(--line)}
 .probe{position:absolute;width:0;height:0;overflow:hidden}
 @media(max-width:600px){.top{display:grid}.legend .end{margin-left:0}}
@@ -67,7 +68,7 @@ h1{font:700 clamp(26px,3.2vw,34px)/1.05 "Space Grotesk",Inter,sans-serif;letter-
   </footer>
 </article>
 </main>
-<i class="probe" id="pInk" style="color:var(--ink)"></i><i class="probe" id="pMuted" style="color:var(--muted)"></i><i class="probe" id="pLine" style="color:var(--line)"></i><i class="probe" id="pCard" style="color:var(--card)"></i>
+<i class="probe" id="pInk" style="color:var(--ink)"></i><i class="probe" id="pMuted" style="color:var(--muted)"></i><i class="probe" id="pLine" style="color:var(--line)"></i><i class="probe" id="pCard" style="color:var(--card)"></i><i class="probe" id="pTile" style="color:var(--tile)"></i><i class="probe" id="pHi" style="color:var(--hi)"></i>
 
 <script>
 {
@@ -113,15 +114,15 @@ function layout() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   L = W < 520 ? 38 : 48;
   B = H - 28;
-  slot = W < 520 ? 2 : 4;             // squares per bar slot: bar + 1 square of gap
-  bw = slot - 1;
-  cs = Math.max(3, Math.min(8, Math.floor((W - L - R) / (N * slot)))); sz = cs - 1;
+  cs = W < 520 ? 4 : 5; sz = cs - 2;   // small tiles with a 2px gap between them
+  slot = Math.max(2, Math.floor((W - L - R) / (N * cs)));  // squares per bar slot
+  bw = Math.max(1, slot - Math.max(1, Math.round(slot * .3)));
   cols = slot * N;
   x0 = L + Math.floor(((W - L - R) - cols * cs) / 2);
   rows = Math.floor((B - T) / cs);
 }
 const colX = c => x0 + c * cs;
-const rowY = r => B - (r + 1) * cs + 1;
+const rowY = r => B - r * cs - sz;
 const barOf = c => Math.floor(c / slot);
 
 function build(d) {
@@ -157,6 +158,7 @@ function transition(intro) {
     // Shrinking: the bottom squares sink through the baseline and turn to dust; the rest slide down after them.
     old.forEach((p, k) => {
       const lag = lagC + rnd() * .05;
+      p.a = 1;
       if (k < drop) { p.ty = null; p.mode = 'fall'; p.vy = 0; p.wait = lag; }
       else {
         const ty = rowY(k - drop);
@@ -167,10 +169,10 @@ function transition(intro) {
       }
       next.push(p);
     });
-    // Growing: new squares pour in from above, lowest first.
     for (let k = old.length; k < n; k++) {
       const ty = rowY(k);
-      next.push({c, ty, y: ty - (B - T) * .5, vy: 0, mode: 'fall', wait: (intro ? barOf(c) * .02 : lagC) + (k - old.length) * .018 + rnd() * .03});
+      // Growing: new squares stack onto the top of the existing bar, one row after another.
+      next.push({c, ty, y: ty, vy: 0, a: 0, mode: 'grow', wait: (intro ? barOf(c) * .015 : lagC * .5) + (k - old.length) * (intro ? .012 : .022)});
     }
   });
   P = next;
@@ -195,7 +197,10 @@ function step(now) {
     if (p.mode === 'rest') continue;
     busy = true;
     if (p.wait > 0) { p.wait -= dt; continue; }
-    if (p.mode === 'fall') {
+    if (p.mode === 'grow') {
+      p.a = Math.min(1, p.a + dt / .14);
+      if (p.a >= 1) p.mode = 'rest';
+    } else if (p.mode === 'fall') {
       p.vy += G * dt; p.y += p.vy * dt;
       if (p.ty === null) { if (p.y >= B) dissolve(p); }
       else if (p.y >= p.ty) { p.y = p.ty; p.mode = 'rest'; }
@@ -220,7 +225,7 @@ function step(now) {
 // ---------- drawing ----------
 const colorOf = id => getComputedStyle($(id)).color;
 function draw() {
-  const ink = colorOf('pInk'), muted = colorOf('pMuted'), line = colorOf('pLine'), card = colorOf('pCard');
+  const tile = colorOf('pTile'), hi = colorOf('pHi'), ink = colorOf('pInk'), muted = colorOf('pMuted'), line = colorOf('pLine'), card = colorOf('pCard');
   ctx.clearRect(0, 0, W, H);
   ctx.font = '12px Inter, system-ui, sans-serif';
   const d = views[cur].data, empty = d.every(v => v == null);
@@ -236,7 +241,7 @@ function draw() {
   for (const i of ticks) {
     const xs = colX(i * slot);
     ctx.textAlign = i === 0 ? 'left' : i === N - 1 ? 'right' : 'center';
-    ctx.fillText(f0.format(days[i]), i === 0 ? xs : i === N - 1 ? xs + bw * cs - 1 : xs + bw * cs / 2, H - 8);
+    ctx.fillText(f0.format(days[i]), i === 0 ? xs : i === N - 1 ? xs + bw * cs - 2 : xs + bw * cs / 2, H - 8);
   }
 
   if (!empty && gapA > 0) {
@@ -248,11 +253,16 @@ function draw() {
     }
   }
 
-  if (hover >= 0 && !empty) { ctx.fillStyle = line; ctx.fillRect(colX(hover * slot) - 2, T, bw * cs + 3, B - T); }
+  const h0 = hover >= 0 && !empty ? hover * slot : -1;
+  if (h0 >= 0) { ctx.globalAlpha = .16; ctx.fillStyle = hi; ctx.fillRect(colX(h0) - 4, T, bw * cs - 2 + 8, B - T); ctx.globalAlpha = 1; }
 
   ctx.save(); ctx.beginPath(); ctx.rect(x0 - 1, 0, cols * cs + 2, B); ctx.clip();
-  ctx.fillStyle = ink;
-  for (const p of P) ctx.fillRect(colX(p.c), Math.round(p.y), sz, sz);
+  for (const p of P) {
+    ctx.globalAlpha = p.a ?? 1;
+    ctx.fillStyle = p.c >= h0 && p.c < h0 + bw && h0 >= 0 ? hi : tile;
+    ctx.fillRect(colX(p.c), Math.round(p.y), sz, sz);
+  }
+  ctx.globalAlpha = 1; ctx.fillStyle = tile;
   for (const g of grains) { ctx.globalAlpha = Math.max(0, 1 - g.t / g.life); ctx.fillRect(g.x, g.y, g.s, g.s); }
   ctx.globalAlpha = 1; ctx.restore();
 }

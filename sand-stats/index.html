@@ -162,7 +162,7 @@ function transition(intro) {
     const old = byCol[c].sort((a, b) => b.y - a.y); // bottom first
     const lagC = barOf(c) * .012 + jit[barOf(c)];
     const drop = Math.max(0, old.length - n), rise = Math.max(0, n - old.length);
-    const gapT = Math.min(.035, .65 / Math.max(1, rise)); // time between drops in one tile column
+    const gapT = Math.min(.012, .25 / Math.max(1, rise)); // time between drops in one tile column
     // Shrinking: the bottom squares sink through the baseline and turn to dust; the rest slide down after them.
     old.forEach((p, k) => {
       const lag = lagC + rnd() * .05;
@@ -179,8 +179,8 @@ function transition(intro) {
     });
     // Growing: new tiles drop one by one from above the chart and land on top of the bar, lowest first.
     for (let k = old.length; k < n; k++) {
-      next.push({c, ty: rowY(k), y: T - cs * 2 - rnd() * cs * 3, vy: 0, mode: 'fall', drop: 1,
-        wait: (intro ? barOf(c) * .02 : lagC) + (k - old.length) * gapT + rnd() * .012});
+      next.push({c, ty: rowY(k), y: T - cs * 2 - rnd() * cs * 3, vy: 900, mode: 'fall', drop: 1,
+        wait: (intro ? barOf(c) * .012 : lagC * .6) + (k - old.length) * gapT + rnd() * .008});
     }
   });
   P = next;
